@@ -72,6 +72,9 @@
     const coinciden = a.corridas ? (a.coinciden === a.corridas ? "ok" : "mal") : "";
     const extra = r.solo_valor !== undefined
       ? statTexto("Se resolvieron solo por valor", num(r.solo_valor) + " de " + num(r.hechas), "la tabla por presupuesto no cabía en memoria (" + num(r.ninguna_cabe) + " no cupieron en ninguna)") : "";
+    $("#p1-claro").innerHTML = a.corridas
+      ? "<b>En pocas palabras:</b> las dos formas de calcular la aceleración dieron el mismo resultado en " + num(a.coinciden) + " de " + num(a.corridas) + " casos comparados."
+      : "";
     $("#p1-stats").innerHTML =
       stat("Las dos tablas dieron lo mismo", num(a.coinciden) + " <small>de " + num(a.corridas) + "</small>",
         coinciden === "ok" ? "siempre el mismo ahorro, como se espera de dos métodos exactos" : coinciden === "mal" ? "¡hay una diferencia! algo falla" : "no se corrieron las dos", true) +
@@ -91,8 +94,8 @@
       if (g.corridas && g.celdas_presupuesto !== g.celdas_valor) {
         const menos = g.celdas_presupuesto < g.celdas_valor ? ["presupuesto", g.celdas_valor / g.celdas_presupuesto] : ["valor", g.celdas_presupuesto / g.celdas_valor];
         const tmenos = g.tiempo_presupuesto < g.tiempo_valor ? ["presupuesto", g.tiempo_valor / g.tiempo_presupuesto] : ["valor", g.tiempo_presupuesto / g.tiempo_valor];
-        lecturas.push("<b>" + clave + ":</b> la tabla por " + menos[0] + " tuvo en promedio <b>" + dec(menos[1], menos[1] < 10 ? 1 : 0) + " veces menos celdas</b> y la de " + tmenos[0] +
-          " fue en promedio " + dec(tmenos[1], tmenos[1] < 10 ? 1 : 0) + " veces más rápida.");
+        lecturas.push("<b>" + clave + ":</b> la tabla por " + menos[0] + " tuvo en promedio <b>" + dec(menos[1], menos[1] < 10 ? 1 : 0) + " veces menos celdas</b> y " + (tmenos[1] < 1.05 ? "las dos tardaron prácticamente lo mismo." :
+          "la de " + tmenos[0] + " fue en promedio " + dec(tmenos[1], tmenos[1] < 10 ? 1 : 0) + " veces más rápida."));
       }
     });
     $("#p1-tabla").innerHTML = "<thead><tr><th>Relación</th><th class=\"num\">Casos</th><th class=\"num\">Con las dos tablas</th><th class=\"num\">Celdas (presupuesto)</th><th class=\"num\">Celdas (valor)</th>" +
@@ -115,6 +118,11 @@
     const normal = combos.find((c) => c.nombre === "Voraz base");
     const hayTiempo = combos.every((c) => c.tiempo_medio_s !== undefined);
 
+    $("#p2-claro").innerHTML = base
+      ? "<b>En pocas palabras:</b> el voraz normal encontró la menor cantidad posible de interacciones en " + num(llegan(normal)) + " de " + num(base) +
+        " casos. " + (mejores.length > 1 ? "Los que más veces la encontraron (" + mejores.join("; ") + ") lo hicieron en "
+          : "El que más veces la encontró (" + mejores[0] + ") lo hizo en ") + num(mejorLlegan) + "."
+      : "";
     $("#p2-stats").innerHTML =
       stat("Casos factibles", num(d.instancias), base ? num(base) + " con mínimo real (fuerza bruta o subconjuntos de categorías)" : "sin mínimo real calculable: solo se compara contra el voraz normal", true) +
       (base ? stat("El voraz normal llegó al mínimo", num(llegan(normal)) + " <small>de " + num(base) + "</small>", dec(llegan(normal) / base * 100, 1) + " % de los casos") +
@@ -165,7 +173,7 @@
     if (!v || !v.casos) { caja.classList.add("oculto"); return; }
     caja.classList.remove("oculto");
     $(idStats).innerHTML =
-      stat("Casos", num(v.casos), v.con_parcial ? num(v.con_parcial) + " con opciones parciales; en " + num(v.con_depuracion) + " el voraz eligió la parcial y la completa de una misma interacción y se depuró" : "una sola opción por interacción", true) +
+      stat("Casos", num(v.casos), v.con_parcial ? num(v.con_parcial) + " con opciones parciales; en " + num(v.con_depuracion) + " el voraz eligió la parcial y la completa de una misma interacción; se cobra solo la completa" : "una sola opción por interacción", true) +
       (v.con_optimo ? stat("Llegó al mínimo real", num(v.optimo_ok) + " <small>de " + num(v.con_optimo) + "</small>", "razón máxima " + dec(v.razon_max, 2) + " · pasó de H(d): " + num(v.viola_cota))
         : statTexto("Mínimo real", "no calculado", "hay más de 12 opciones y r > 16")) +
       stat("Más barata que " + contra, num(v.mas_barata) + " <small>de " + num(v.casos) + "</small>", "ahorro medio " + dec(v.ahorro_medio_pct, 0) + " % · igual en " + num(v.igual) + " · más cara en " + num(v.mas_cara));
@@ -275,7 +283,7 @@
     } else {
       const errores = estado.resumen.filter((f) => f.resultado.indexOf("ERROR") === 0).length;
       const sin1 = (e.sin_parte1 || []).length, sin2 = (e.sin_parte2 || []).length;
-      mostrarResultados("Las dos partes y la variante, con todos los enfoques",
+      mostrarResultados("Resultados de la última corrida guardada: las dos partes y la variante, con todos los enfoques",
         "<b>" + plural(e.casos || estado.casos.length, "caso", "casos") + "</b> probados con <span class=\"mono\">run_all.py</span>" +
         (sin1 || sin2 ? " · " + (sin1 ? plural(sin1, "caso sin Parte 1", "casos sin Parte 1") : "") + (sin1 && sin2 ? " y " : "") + (sin2 ? plural(sin2, "caso sin Parte 2", "casos sin Parte 2") : "") + " (no aplica, no es un error)" : "") +
         (errores ? " · <b>" + plural(errores, "fila con ERROR", "filas con ERROR") + "</b> (ver el caso en detalle)" : "") + ".");
@@ -298,7 +306,7 @@
     $("#form-completo").classList.toggle("oculto", modo !== "completo");
     $("#form-pd").classList.toggle("oculto", modo !== "pd");
     $("#form-voraz").classList.toggle("oculto", modo !== "voraz");
-    $("#explica-modo").innerHTML = EXPLICACION[modo];
+    $("#explica-modo").innerHTML = '<details class="plegable"><summary>Cómo funciona (detalle técnico)</summary>' + EXPLICACION[modo] + "</details>";
     error("");
     $("#panel-resultados").classList.add("oculto");
     if (modo === "completo") pedir("/api/aleatorios/estado").then(dibujarCompleto).catch((e) => error(e.message));

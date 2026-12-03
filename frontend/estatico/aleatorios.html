@@ -23,6 +23,7 @@
         <a href="/">Inicio</a>
         <a href="/aceleracion">Parte 1 · Aceleración</a>
         <a href="/auditoria">Parte 2 · Auditoría</a>
+        <a href="/paralelo">Variante 3 · En paralelo</a>
         <a href="/aleatorios" aria-current="page">Pruebas aleatorias</a>
       </nav>
       <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
@@ -72,7 +73,7 @@
         <label>Categorías r (mín.)<input type="number" id="al-rmin" min="1" max="60" value="6"></label>
         <label>Categorías r (máx.)<input type="number" id="al-rmax" min="1" max="60" value="15"></label>
         <fieldset class="densidades">
-          <legend>Densidad (cuánto cubre cada interacción)</legend>
+          <legend>Densidad: cuántos riesgos cubre cada interacción (ralo = pocos, denso = muchos)</legend>
           <label><input type="checkbox" name="densidad" value="ralo" checked> ralo</label>
           <label><input type="checkbox" name="densidad" value="medio" checked> medio</label>
           <label><input type="checkbox" name="densidad" value="denso" checked> denso</label>
@@ -80,7 +81,7 @@
         <button class="btn grande" id="al-generar" type="button">Generar casos</button>
         <button class="btn primario grande" id="al-probar" type="button" disabled>Probar los casos</button>
       </div>
-      <p class="nota">Se compara además contra el mínimo real: por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16. Los casos se escriben en <span class="mono">pruebas/casos_temporales/</span> y las evidencias en <span class="mono">pruebas/resultados_temporales/</span>; las dos carpetas se vacían en cada corrida y no se suben a git.</p>
+      <details class="plegable"><summary>Detalle técnico: cómo se comprueba y dónde quedan los archivos</summary><p class="nota">Se compara además contra el mínimo real: por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16. Los casos se escriben en <span class="mono">pruebas/casos_temporales/</span> y las evidencias en <span class="mono">pruebas/resultados_temporales/</span>; las dos carpetas se vacían en cada corrida y no se suben a git.</p></details>
 
       <div class="subida" id="zona-subida">
         <h3 class="subtitulo-pruebas">¿Tienes tus propios casos? (por ejemplo, los de la profesora)</h3>
@@ -153,6 +154,7 @@
 
     <div id="res-p1" class="bloque-parte oculto">
       <h3 class="subtitulo-parte"><span class="etiqueta-parte">Parte 1</span> Aceleración de la cadena: DP por presupuesto y DP por valor</h3>
+      <p class="respuesta" id="p1-claro"></p>
       <div class="resumen" id="p1-stats"></div>
       <h4 class="subtitulo-pruebas">Según la relación entre B y D (la suma de los ahorros)</h4>
       <div style="overflow-x:auto"><table class="tabla-cmp tabla-pruebas" id="p1-tabla"></table></div>
@@ -162,6 +164,7 @@
 
     <div id="res-p2" class="bloque-parte oculto">
       <h3 class="subtitulo-parte"><span class="etiqueta-parte">Parte 2</span> Cobertura de auditoría: los ocho enfoques del voraz</h3>
+      <p class="respuesta" id="p2-claro"></p>
       <div class="resumen" id="p2-stats"></div>
       <h4 class="subtitulo-pruebas">Cada enfoque contra el mínimo real y contra el voraz normal</h4>
       <div style="overflow-x:auto"><table class="tabla-cmp tabla-pruebas" id="p2-tabla"></table></div>

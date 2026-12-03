@@ -1,0 +1,58 @@
+/* Visor de la Variante 3 (etapas en paralelo). Usa la paleta "Arena y oliva" de estilos.css. */
+
+#panel-resultado, .salida-paralelo { display: flex; flex-direction: column; gap: 20px; }
+.ejemplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ejemplo {
+  cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px 18px;
+  border-radius: 16px; border: 2px solid var(--borde); background: var(--panel); color: var(--texto);
+}
+.ejemplo:hover { border-color: var(--primario); background: var(--primario-suave); }
+.ejemplo b { font-size: 17px; }
+.ejemplo span { font-size: 14px; color: var(--texto-2); }
+.plegable textarea { width: 100%; margin: 12px 0; }
+#zona-archivo { min-height: 0; padding: 22px; }
+.nota-estado { font-weight: 700; color: var(--ambar); }
+
+.ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.idea { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 18px; background: var(--panel-2); font-size: 15px; }
+.detalle-tecnico { margin-top: auto; }
+.detalle-tecnico summary { cursor: pointer; font-weight: 650; color: var(--texto-2); }
+.formula { margin-top: 8px; font: 650 15px var(--mono); color: var(--acento-tinta); background: var(--acento-suave); padding: 8px 12px; border-radius: 12px; }
+
+.tarjeta { display: flex; flex-direction: column; gap: 16px; }
+.vistas, .botones-paso { display: flex; flex-wrap: wrap; gap: 8px; }
+.vistas .btn-ing { border: 2px solid var(--primario); background: var(--panel); color: var(--tinta-int); }
+.vistas .btn-ing[aria-pressed="true"] { background: var(--primario); color: #fff; }
+.vistas .btn-ing:disabled { opacity: .45; cursor: not-allowed; }
+#reproductor { display: flex; flex-direction: column; gap: 12px; }
+.paso-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.frase { font-size: 21px; }
+.medidas { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 17px; }
+.medidas b { font: 800 24px var(--mono); color: var(--tinta-int); }
+
+.leyenda-grafo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; }
+.leyenda-grafo li { display: flex; align-items: center; gap: 8px; }
+.muestra { width: 24px; height: 18px; border-radius: 6px; background: #fff; border: 1.5px solid var(--borde); }
+.muestra.critica { border: 3px solid var(--rojo); }
+.muestra.acelerada { background: var(--acento); }
+.muestra.candidata { border: 2px dashed var(--ambar); background: var(--ambar-suave); }
+.muestra.elegida { border: 4px solid var(--texto); }
+
+.zona-grafo { overflow: auto; max-height: 640px; border-radius: 18px; background: var(--panel-2); padding: 8px; }
+.zona-grafo svg { display: block; margin: 0 auto; }
+.arista { fill: none; stroke: var(--punteado); stroke-width: 1.8; }
+.arista.critica { stroke: var(--rojo); stroke-width: 4; }
+.punta { fill: var(--punteado); }
+.punta.critica { fill: var(--rojo); }
+.nodo rect { fill: #fff; stroke: var(--borde); stroke-width: 1.5; }
+.nodo.acelerada rect { fill: var(--acento); }
+.nodo.candidata rect { fill: var(--ambar-suave); stroke: var(--ambar); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.nodo.critica rect { stroke: var(--rojo); stroke-width: 3.5; }
+.nodo.candidata.critica rect { stroke: var(--ambar); }
+.nodo.elegida rect { stroke: var(--texto); stroke-width: 5; stroke-dasharray: none; }
+.nodo text { text-anchor: middle; fill: var(--texto); font-family: var(--mono); }
+.nodo .id { font-size: 14px; font-weight: 800; }
+.nodo .dur { font-size: 22px; font-weight: 800; }
+.nodo .cd { font-size: 12px; fill: var(--texto-2); }
+
+.evidencia pre { white-space: pre-wrap; }

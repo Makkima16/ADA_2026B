@@ -61,6 +61,7 @@ from auditoria.enfoques.comparacion.ablacion import COMBINACIONES, ablacion_deta
 from auditoria.enfoques.comparacion.experimento import FAMILIAS  # noqa: E402
 from aceleracion.verificacion import N_MAX_FUERZA_BRUTA as N_MAX_FB_ACELERACION  # noqa: E402
 from aceleracion.verificacion import fuerza_bruta as fuerza_bruta_aceleracion  # noqa: E402
+import visor_paralelo  # noqa: E402  (Variante 3: etapas en paralelo; mismo directorio)
 from generacion_casos import carpetas as carpetas_temporales  # noqa: E402  (casos aleatorios y su prueba)
 from generacion_casos import generador as generador_casos  # noqa: E402
 from generacion_casos import probar as probar_casos  # noqa: E402
@@ -88,6 +89,9 @@ TIPOS_ESTATICOS = {
     "variante.js": "application/javascript; charset=utf-8",
     "aleatorios.html": "text/html; charset=utf-8",
     "aleatorios.js": "application/javascript; charset=utf-8",
+    "paralelo.html": "text/html; charset=utf-8",
+    "paralelo.js": "application/javascript; charset=utf-8",
+    "paralelo.css": "text/css; charset=utf-8",
 }
 
 # Generar y probar casos aleatorios usa las mismas dos carpetas de la raíz: de a un pedido por vez.
@@ -99,6 +103,7 @@ PAGINAS = {
     "/aceleracion": "aceleracion.html",
     "/auditoria": "index.html",
     "/aleatorios": "aleatorios.html",
+    "/paralelo": "paralelo.html",
 }
 
 
@@ -374,6 +379,8 @@ class Visor(BaseHTTPRequestHandler):
         ruta = self.path.split("?", 1)[0].rstrip("/") or "/"
         if ruta in PAGINAS:
             self._servir_estatico(PAGINAS[ruta])
+        elif ruta == "/api/paralelo/ejemplos":
+            self._json(200, {"ejemplos": visor_paralelo.ejemplos()})
         elif ruta.startswith("/api/aleatorios/"):
             self._api_aleatorios_get(ruta)
         elif ruta.startswith("/index"):
@@ -398,6 +405,8 @@ class Visor(BaseHTTPRequestHandler):
             self._api_aceleracion(resolver=True)
         elif self.path == "/api/aceleracion/previsualizar":
             self._api_aceleracion(resolver=False)
+        elif self.path == "/api/paralelo/resolver":
+            self._api_paralelo()
         elif self.path == "/api/aleatorios/solo-voraz":
             self._api_experimento_auditoria()
         elif self.path == "/api/aleatorios/solo-pd":
@@ -666,6 +675,19 @@ class Visor(BaseHTTPRequestHandler):
             return
         self._json(200, _resultado_aceleracion_a_json(rc, enfoque))
 
+    def _api_paralelo(self) -> None:
+        """Variante 3: lee el caso del DAG con la lectura del proyecto y lo resuelve (exacto y heurística)."""
+        pedido = self._leer_pedido()
+        if pedido is None:
+            return
+        texto, nombre, _ = pedido
+        try:
+            self._json(200, visor_paralelo.analizar(texto, _nombre_seguro(nombre)))
+        except ValueError as e:  # errores de lectura, de ciclo o de tamaño
+            self._json(400, {"error": str(e)})
+        except OSError as e:
+            self._json(500, {"error": "no se pudo guardar el caso: %s" % e})
+
     def _cargar_instancia(self):
         """Parte 2: recibe {texto, nombre}, lo lee con `leer_instancia` y devuelve la Instancia.
 
@@ -710,7 +732,7 @@ def main(argv=None) -> int:
 
     servidor = ThreadingHTTPServer(("127.0.0.1", args.puerto), Visor)
     url = "http://127.0.0.1:%d" % args.puerto
-    print("Visor del proyecto (inicio, Parte 1 y Parte 2) en %s  (Ctrl+C para detener)" % url)
+    print("Visor del proyecto (inicio, Parte 1, Parte 2 y Variante 3) en %s  (Ctrl+C para detener)" % url)
     if not args.no_abrir:
         abrir_navegador(url)
     try:
