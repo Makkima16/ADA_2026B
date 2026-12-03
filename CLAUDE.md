@@ -9,8 +9,9 @@ Si dos fuentes se contradicen, manda la de mayor prioridad:
 
 1. `Guia_Primera_Entrega_ADAG_2026B_Resumen.md` (también existe el .docx): la guía de la primera entrega.
 2. `Proyecto-2026B.md`.
-3. `Proyecto ADA Grupo 3 — Tareas por integrante (primera entrega).md`: reparto de tareas.
-4. `Proyecto_ADAG3.md`: enunciado completo. Léelo antes de tocar algoritmos o escribir pruebas formales (@context/Proyecto_ADAG3.md).
+3. `Proyecto ADA Grupo 3 — Tareas por integrante (entrega final, v2).pdf`: reparto de tareas y decisiones de la entrega final.
+4. `Proyecto ADA Grupo 3 — Tareas por integrante (primera entrega).md`: reparto de tareas de la primera entrega.
+5. `Proyecto_ADAG3.md`: enunciado completo. Léelo antes de tocar algoritmos o escribir pruebas formales (@context/Proyecto_ADAG3.md).
 
 La documentación vive en `docs/`, con dos carpetas: `docs/entregables/` (lo que se entrega: `informe.docx` y `Manual técnico.docx`, siempre de la misma versión) y `docs/documentacion/` (documentos de apoyo de cada integrante, estudios y versiones anteriores; no se entregan).
 
@@ -40,9 +41,7 @@ Entregables: informe, repositorio, manual técnico y evidencias. Todo debe corre
   - Traza Parte 2: elección en cada paso del voraz y cobertura final.
 - **Por ser grupo de 3:** además implementar la **variante 1 — auditoría ponderada por costo** (cubrir todas las categorías con costo total mínimo; el voraz elige la interacción de menor costo por categoría nueva cubierta; la cota H(d) se conserva, Chvátal 1979). Incluir resultados, tiempos, traza de elecciones y análisis de complejidad.
 
-**Fuera de alcance por ahora:** variante de presupuesto conjunto, variante de etapas en paralelo (DAG), validación experimental con gráficas de crecimiento. Son de entregas posteriores; no las implementes sin que se pida.
-
-**Formato de los casos:** llegó un ejemplo (`entrada_G3_mochila_20_nodos.json`) y se lee tal cual para las dos partes y la variante. Si los casos finales cambian, se adapta solo la lectura. Se ignoran, por ser de entregas posteriores, `flujo`, `presupuesto_conjunto_aceleracion_y_auditoria` y la `importancia` de las categorías (esta última se lee y se guarda, sin usar).
+**Formato de los casos:** llegó un ejemplo (`entrada_G3_mochila_20_nodos.json`) y se lee tal cual para las dos partes y la variante. Si los casos finales cambian, se adapta solo la lectura. `flujo` (aristas del DAG, V3) y `presupuesto_conjunto_aceleracion_y_auditoria` (V2) ahora se leen; la `importancia` de las categorías se lee y se guarda, sin usar.
 **Variante 1, parcial y completa:** la profesora no ha confirmado cuál usar y ningún documento define «parcial», así que se miden **las dos versiones**: «solo completas» (un costo a_j por interacción, la definición de la variante y la versión principal, fila `variante1`) y «con parciales» (cada variación es una opción con su costo; extensión, fila `variante1_parcial`). La extensión se compara contra la versión principal del mismo caso.
 
 ## Estructura del repositorio (convención)
@@ -58,9 +57,11 @@ src/aceleracion/enfoques/ # enfoques aparte de la DP base (Parte 1): DP por valo
 src/auditoria/        # Parte 2 completa: voraz, fuerza bruta, lectura de casos, resolución, traza y variante ponderada; verificacion_exacta.py (mínimo real por subconjuntos de categorías) y experimento_ponderada.py (verificación experimental de la variante)
 src/auditoria/enfoques/  # enfoques aparte del voraz base (Parte 2) y su experimento; no reemplazan a src/auditoria/auditoria.py
 src/generacion_casos/ # generador de casos aleatorios (formato JSON de la profesora), vaciado seguro de las carpetas temporales y prueba vía run_all.py
-frontend/             # visor local de apoyo (inicio, Parte 1, Parte 2 y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/ y src/generacion_casos/
+src/cadena_paralela/  # Variante 3 (DAG): lectura del DAG, ruta más larga, exacto por enumeración, heurística, traza y búsqueda de contraejemplos
+frontend/             # visor local de apoyo (inicio, Parte 1, Parte 2, Variante 3 y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/, src/cadena_paralela/ y src/generacion_casos/
 casos/                # casos de la profesora (SOLO LECTURA)
 resultados/           # salida, tiempo y traza por caso (se regenera completo)
+  mediciones/         #   JSON de mediciones por experimento (con indice.json); se vacía y reescribe completa en cada corrida
 pruebas/              # material del grupo: casos y evidencias propios y temporales (no confundir con casos/ y resultados/ de la entrega oficial)
   casos_propios/      #   casos propios fijos: pd/ (Parte 1) y voraz/ (Parte 2); se versionan
   casos_temporales/   #   casos aleatorios del visor o de probar_aleatorios.py (se vacía y reescribe en cada generación; en .gitignore)
@@ -79,7 +80,7 @@ tests/                # pruebas (DP vs fuerza bruta, voraz vs óptimo y cota H(d
 - Fuerza bruta solo para verificar, con n ≤ ~12. Con n mayor y r ≤ 16, el mínimo real se obtiene por subconjuntos de categorías (`verificacion_exacta.py`), también solo para verificar: no es un algoritmo de la entrega ni un enfoque del voraz.
 - Separar siempre algoritmo, lectura de entrada y escritura de traza, para poder reutilizarlos en las variantes.
 - **Costo de los algoritmos** (`src/aceleracion/aceleracion.py` para la DP y `src/auditoria/auditoria.py` para el voraz): sin comentarios de costo línea por línea. Al final de cada uno de esos archivos va un bloque corto con el costo de cada función (T(n, B) o T(n, r)) y **por qué** sale ese costo. Los demás archivos (lectura, traza, verificación) no llevan análisis de costo; `resolver.py` solo una nota breve. Son comentarios: no cambian la lógica.
-- Notación única en todo el proyecto: n, B, r, t_i, c_i, d_i, S_j, a_j (costo de auditar j), A (etapas aceleradas), J (interacciones auditadas).
+- Notación única en todo el proyecto: n, B, r, t_i, c_i, d_i, S_j, a_j (costo de auditar j), A (etapas aceleradas), J (interacciones auditadas), m (aristas del DAG), q (opciones de auditoría contando las parciales).
 
 ## Comandos
 
