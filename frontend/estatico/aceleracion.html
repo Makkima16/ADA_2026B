@@ -23,7 +23,8 @@
         <a href="/">Inicio</a>
         <a href="/aceleracion" aria-current="page">Parte 1 · Aceleración</a>
         <a href="/auditoria">Parte 2 · Auditoría</a>
-        <a href="/aleatorios">Casos aleatorios</a>
+        <a href="/paralelo">Variante 3 · En paralelo</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
       </nav>
       <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
     </div>
@@ -310,7 +311,6 @@
             </div>
           </div>
 
-          <div class="hitos" id="hitos"></div>
           <div class="deslizador">
             <input type="range" id="slider-paso" min="0" max="0" value="0" aria-label="Paso">
             <span class="nota">también con ← →</span>
@@ -325,6 +325,11 @@
             <div class="barra-lineal" aria-hidden="true"><div class="barra-relleno" id="barra-relleno"></div></div>
             <span class="por-que" id="por-que"></span>
           </div>
+
+          <details class="plegable">
+            <summary>Ver todos los pasos</summary>
+            <div class="hitos" id="hitos"></div>
+          </details>
         </div>
 
         <div class="columna-matriz">
@@ -337,6 +342,7 @@
               <ul class="leyenda" aria-label="Leyenda" id="leyenda-tabla">
                 <li><span class="celda c-nuevo">7</span>conviene acelerar</li>
                 <li><span class="celda c-igual">4</span>igual que arriba</li>
+                <li><span class="celda c-mejoro">7</span>ahí convino acelerar</li>
                 <li><span class="celda c-cubierto"></span>ya calculada</li>
                 <li><span class="celda c-pendiente">·</span>pendiente</li>
                 <li><span class="celda c-camino">7</span>camino de la solución</li>
@@ -349,11 +355,11 @@
             <div class="matriz-cab">
               <div>
                 <h3>La cadena de etapas</h3>
-                <p class="nota">En orden, de la primera a la última</p>
+                <p class="nota">En orden, de la primera a la última. Si no caben todas, desliza dentro del recuadro.</p>
               </div>
               <ul class="leyenda" aria-label="Leyenda de la cadena">
                 <li><span class="celda c-nuevo"></span>se acelera</li>
-                <li><span class="celda c-cubierto"></span>no se acelera</li>
+                <li><span class="celda c-noacel"></span>no se acelera</li>
                 <li><span class="celda c-pendiente"></span>sin decidir</li>
               </ul>
             </div>
