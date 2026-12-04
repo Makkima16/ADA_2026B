@@ -89,6 +89,15 @@
     fijar(Math.min(S.pos, x.pasos.length));
   }
 
+  /* Si otra opción cuesta lo mismo por riesgo nuevo, se dice: gana la primera de la lista (menor número). */
+  function empate(p) {
+    const otras = p.candidatas.filter((c) => c.opcion !== p.opcion && Math.abs(c.razon - p.razon) < 1e-9).map((c) => esc(c.opcion));
+    const total = " de las " + p.n_candidatas + " opciones que todavía aportan";
+    return otras.length
+      ? "empatada con " + otras.join(", ") + " como la más barata" + total + "; se elige " + esc(p.opcion) + " porque va primero en la lista"
+      : "la más barata" + total;
+  }
+
   function tarjetas(x) {
     const d = S.datos;
     const stat = (clave, grande, pie, destacada) => '<div class="stat' + (destacada ? " destacada" : "") + '"><span class="clave">' + clave + '</span><span class="grande">' + grande + '</span><span class="pie">' + pie + "</span></div>";
@@ -96,18 +105,20 @@
     const razon = x.optimo_costo ? x.costo_real / x.optimo_costo : null;
     let t = stat("Costo total a pagar", num(x.costo_real), "auditando " + x.conservadas.map(esc).join(", "), true);
     t += x.optimo_costo !== null && x.optimo_costo !== undefined
-      ? statTexto("Mínimo real", num(x.optimo_costo), "por " + esc(x.optimo_metodo) + " · el voraz pagó " + dec(razon, 2) + " veces el mínimo")
+      ? statTexto("Mínimo real", num(x.optimo_costo), "comprobado por " + esc(x.optimo_metodo) + " · el voraz pagó " + dec(razon, 2) + " veces el mínimo")
       : statTexto("Mínimo real", "no calculado", "hay más de 12 opciones y más de 16 riesgos");
-    t += statTexto("Garantía teórica", "H(d) ≈ " + dec(x.cota, 2), "nunca paga más de " + dec(x.cota, 2) + " veces el mínimo (Chvátal, 1979)");
+    t += statTexto("Peor caso asegurado", "Nunca más de " + dec(x.cota, 2) + " veces el mínimo", "garantía teórica H(d) (Chvátal, 1979)");
     if (d.parte2) {
       t += statTexto("Contra el voraz normal (Parte 2)", num(d.parte2.costo) + " <small>" + (d.parte2.costo > x.costo_real ? "→ " + num(x.costo_real) : "") + "</small>",
         "el conjunto del voraz normal (" + d.parte2.tamano + " interacciones) costaría " + num(d.parte2.costo) + " con estos costos");
     }
     if (S.version === "parciales" && d.completas.factible) {
       const dif = d.completas.costo_real - x.costo_real;
-      t += stat("Contra solo completas", dif > 0 ? "−" + num(dif) : (dif < 0 ? "+" + num(-dif) : "igual"), "solo completas paga " + num(d.completas.costo_real) + (x.descartadas.length ? " · se depuró " + x.descartadas.map(esc).join(", ") + " (parcial y completa de la misma interacción)" : ""));
+      t += stat("Contra solo completas", dif > 0 ? "Ahorra " + num(dif) : (dif < 0 ? "Paga " + num(-dif) + " más" : "Igual"), "solo completas paga " + num(d.completas.costo_real) + (x.descartadas.length ? " · no se cobra " + x.descartadas.map(esc).join(", ") + ": ya se paga la auditoría completa de esa misma interacción" : ""));
     }
-    $("#var-tarjetas").innerHTML = t;
+    const respuesta = "<b>Respuesta:</b> para revisar todos los riesgos se paga <b>" + num(x.costo_real) + "</b>." +
+      (!razon ? "" : razon <= 1 ? " No se puede pagar menos." : " Lo mínimo posible era " + num(x.optimo_costo) + ".");
+    $("#var-tarjetas").innerHTML = '<p class="respuesta">' + respuesta + "</p>" + t;
   }
 
   function fijar(pos) {
@@ -135,7 +146,7 @@
       const p = x.pasos[S.pos - 1];
       const mejores = p.candidatas.map((c, i) => "<tr" + (i === 0 ? ' class="fila-elegida"' : "") + "><td>" + esc(c.opcion) + '</td><td class="num">' + num(c.costo) + '</td><td class="num">' + c.nuevas + '</td><td class="num"><b>' + dec(c.razon, 2) + "</b></td></tr>").join("");
       $("#var-paso").innerHTML = '<div class="paso-var"><h4>Paso ' + S.pos + ": elige " + esc(p.opcion) + "</h4>" +
-        "<p>Cuesta <b>" + num(p.costo) + "</b> y cubre <b>" + plural(p.nuevas.length, "riesgo nuevo", "riesgos nuevos") + " (" + p.nuevas.map(cat).join(", ") + ")</b>: <b>" + dec(p.razon, 2) + "</b> por riesgo nuevo, la más barata de las " + p.n_candidatas + " opciones que todavía aportan." +
+        "<p>Cuesta <b>" + num(p.costo) + "</b> y cubre <b>" + plural(p.nuevas.length, "riesgo nuevo", "riesgos nuevos") + " (" + p.nuevas.map(cat).join(", ") + ")</b>: <b>" + dec(p.razon, 2) + "</b> por riesgo nuevo, " + empate(p) + "." +
         " Llevas gastado <b>" + num(p.acumulado) + "</b>" + (p.faltan.length ? " y faltan " + plural(p.faltan.length, "riesgo", "riesgos") + "." : " y ya no falta ningún riesgo.") + "</p>" +
         '<div style="overflow-x:auto"><table class="tabla-cmp tabla-pruebas"><thead><tr><th>Mejores opciones en este paso</th><th class="num">Costo</th><th class="num">Riesgos nuevos</th><th class="num">Costo por riesgo nuevo</th></tr></thead><tbody>' + mejores + "</tbody></table></div></div>";
     }

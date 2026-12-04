@@ -271,8 +271,8 @@ async function analizar(texto, nombre, desdeFormulario) {
   dibujarSalida();
   if (window.alAnalizar) window.alAnalizar();                 // variante.js: actualiza la vista de la variante ponderada
   if (!window.vistaVariante || !window.vistaVariante()) {
-    $("#panel-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
-    if (datos.factible) reproducir();
+    /* Se baja hasta el selector "Qué quieres ver" para que la variante ponderada quede a la vista. */
+    $("#vista-selector").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
@@ -431,16 +431,16 @@ function dibujarResumen(res) {
       '<span class="pie">' + (cubre ? (res.r === 1 ? "y así se revisa el único riesgo ✓" : "y así se revisan los " + res.r + " riesgos ✓") : "pero NO quedan todos los riesgos revisados") +
       "</span></div>",
     '<div class="stat ancha"><span class="clave">En este orden</span><div class="orden">' + orden + "</div></div>",
-    '<div class="stat"><span class="clave">Garantía teórica</span>' +
+    '<div class="stat"><span class="clave">Peor caso asegurado</span>' +
       (conGarantia
-        ? '<span class="medio">H(' + d + ") ≈ " + coma(res.cota, 2) + "</span>" +
-          '<span class="pie">nunca usa más de ' + coma(res.cota, 2) + " veces lo mínimo</span>"
+        ? '<span class="texto">Nunca más de ' + coma(res.cota, 2) + " veces el mínimo</span>" +
+          '<span class="pie">garantía teórica: H(' + d + ") ≈ " + coma(res.cota, 2) + "</span>"
         : '<span class="texto">Ninguna garantía demostrada</span><span class="pie">no existe garantía matemática para este método; solo se ha medido</span>') + "</div>",
     '<div class="stat"><span class="clave">Mínimo real</span>' +
       (tieneOptimo
         ? '<span class="texto">' + res.optimo.length + (res.optimo.length === 1 ? " interacción" : " interacciones") + "</span>" +
           '<span class="pie">' + res.optimo.map((j) => nombreInteraccion(j)).join(", ") + "</span>"
-        : '<span class="texto">No se calcula</span><span class="pie">solo con 12 interacciones o menos</span>') +
+        : '<span class="texto">No se calcula</span><span class="pie">el caso es demasiado grande para comprobarlo</span>') +
       "</div>",
     '<div class="stat"><span class="clave">Comparado con el mínimo</span>' +
       (tieneOptimo
@@ -451,7 +451,11 @@ function dibujarResumen(res) {
     '<div class="stat"><span class="clave">Tiempo</span><span class="medio">' +
       coma(m.tiempo_s * 1000, 3) + " ms</span></div>",
   ];
-  $("#resumen").innerHTML = tarjetas.join("");
+  const respuesta = "<b>Respuesta:</b> " + (cubre
+    ? "auditando " + J.length + " de " + res.n + (res.n === 1 ? " interacción" : " interacciones") + " se revisan todos los riesgos." +
+      (!tieneOptimo ? "" : razon === 1 ? " No se puede hacer con menos." : " Se podría hacer con " + res.optimo.length + ".")
+    : "con estas interacciones no quedan todos los riesgos revisados.");
+  $("#resumen").innerHTML = '<p class="respuesta">' + respuesta + "</p>" + tarjetas.join("");
 }
 
 function dibujarFuerzaBruta(res) {
@@ -542,7 +546,9 @@ function dibujarComparacion(res) {
   if (!cmp) { caja.innerHTML = ""; return; }
   const m = cmp.metodos;
   const base = m[""].J.length;
-  const opt = cmp.optimo ? cmp.optimo.length : null;
+  /* La fuerza bruta solo corre con n <= 12; con más, el mínimo es el mismo que muestran las tarjetas (res.optimo). */
+  const minimo = cmp.optimo || res.optimo;
+  const opt = minimo ? minimo.length : null;
   const orden = (J) => J.map((j) => nombreInteraccion(j)).join(" → ");
 
   let filas = "";
@@ -555,10 +561,10 @@ function dibujarComparacion(res) {
       '</td><td class="num">' + msTexto(x.tiempo_s) + "</td><td>" + costoTeorico(clave) + "</td></tr>";
   }
   if (opt !== null) {
-    filas += '<tr class="optimo"><td>Mínimo real (fuerza bruta)</td><td class="num">' + opt + "</td><td>" + orden(cmp.optimo) +
-      '</td><td>—</td><td>—</td><td class="num">' + msTexto(cmp.tiempo_optimo_s) + "</td><td>O(2^n·n·r)</td></tr>";
+    filas += '<tr class="optimo"><td>Mínimo real (' + (cmp.optimo ? "fuerza bruta" : "comprobación exacta por subconjuntos de riesgos") + ')</td><td class="num">' + opt + "</td><td>" + orden(minimo) +
+      '</td><td>—</td><td>—</td><td class="num">' + (cmp.optimo ? msTexto(cmp.tiempo_optimo_s) : "—") + "</td><td>" + (cmp.optimo ? "O(2^n·n·r)" : "—") + "</td></tr>";
   } else {
-    filas += '<tr class="optimo"><td colspan="7">Mínimo real: no se calcula con más de 12 interacciones (la fuerza bruta es exponencial en n). ' +
+    filas += '<tr class="optimo"><td colspan="7">Mínimo real: no se calcula con más de 12 interacciones y más de 16 riesgos (comprobarlo tardaría demasiado). ' +
       "Lo único que se sabe del mínimo es que no baja de " + cmp.cota_inferior + " (cota inferior ⌈r / d⌉).</td></tr>";
   }
 
@@ -791,7 +797,7 @@ function dibujarCosto(res) {
   let compara;
   if (res.optimo) compara = k === res.optimo.length ? "El mínimo real es " + res.optimo.length + ": este método lo alcanza."
     : "El mínimo real es " + res.optimo.length + ": este método usa " + (k - res.optimo.length) + " de más.";
-  else compara = "No hay mínimo real calculado (n > 12); lo único seguro es que hacen falta al menos " + res.comparacion.cota_inferior + " (cota inferior ⌈r / d⌉).";
+  else compara = "No hay mínimo real calculado (el caso es demasiado grande); lo único seguro es que hacen falta al menos " + res.comparacion.cota_inferior + " (cota inferior ⌈r / d⌉).";
 
   /* --- costo del algoritmo: cada intersección o unión de conjuntos de a lo sumo r riesgos cuesta r comparaciones --- */
   const conteo = (b.e || b.r) ? sumaS : 0;
@@ -817,7 +823,7 @@ function dibujarCosto(res) {
     ": se llegaría a ella si hubiera min(n, r) pasos.";
 
   caja.innerHTML =
-    "<h3>Costo total · " + nombreCombinacion(clave) + "</h3>" +
+    '<details class="cuentas"><summary>Cuentas técnicas: costo de la solución y del algoritmo · ' + nombreCombinacion(clave) + "</summary>" +
     '<div class="cols-costo">' +
       '<div class="bloque-costo"><h4>Costo de la solución</h4>' +
         '<p class="ecuacion">|J| = ' + (k === 1 ? "<b>1</b> interacción" : unos + " = <b>" + k + "</b> interacciones") + "</p>" +
@@ -828,7 +834,7 @@ function dibujarCosto(res) {
         '<p class="ecuacion">' + numeros + " = " + miles(total) + " <small>comparaciones de riesgos</small></p>" +
         "<p>¿Por qué? " + razones.join(" ") + "</p>" +
         '<p class="nota-cmp">' + cotaTxt + " Es una estimación por conteo de operaciones (n = " + n + ", r = " + r + ", k = " + k + "), no un tiempo medido.</p></div>" +
-    "</div>";
+    "</div></details>";
 }
 
 /* ------------------------- decisión paso a paso ------------------------ */
@@ -987,7 +993,7 @@ function dibujarCobertura(res) {
   $("#tabla-cobertura").innerHTML = coberturaDe(datosMetodo(res))
     .map((fila) =>
       '<span class="par-cobertura" title="' + descripcionRiesgo(fila.categoria) + '"><span class="r">' +
-      nombreRiesgo(fila.categoria) + '</span><span class="f">→</span><span class="e">' +
+      nombreRiesgo(fila.categoria) + (nombreCorto(fila.categoria) ? " " + nombreCorto(fila.categoria) : "") + '</span><span class="f">→</span><span class="e">' +
       nombreInteraccion(fila.interaccion) + "</span></span>")
     .join("");
 }

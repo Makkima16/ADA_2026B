@@ -9,6 +9,24 @@ Sirve para explicar y defender el algoritmo con lenguaje entendible para cualqui
 El visor **no es un entregable** ni reemplaza las evidencias: las evidencias de la entrega salen de
 `resolver_caso` y de la traza de `src/auditoria/`. Está en el repositorio como herramienta de demostración.
 
+## Variante 3: etapas en paralelo (`/paralelo`)
+
+Se entra desde la página de inicio o con el selector de arriba. Carga un caso (`.json` con `flujo`, arrastrando, como texto o con los tres ejemplos: los dos contraejemplos de la heurística y el caso de la profesora) y muestra:
+
+- tarjetas con la duración sin acelerar, la de la heurística, la del exacto y la brecha;
+- el grafo con la ruta crítica, las etapas aceleradas y las candidatas, en tres vistas: sin acelerar, heurística paso a paso (elegir y volver a medir) y solución exacta;
+- la evidencia en texto.
+
+El exacto solo se corre con n ≤ 20 y la página admite hasta 200 etapas. El servidor (`visor_paralelo.py`) usa `leer_instancia`, `resolver_caso` y `formatear_resultado` de `src/cadena_paralela/`; solo calcula la columna de cada etapa para dibujarla. Pruebas en `tests/test_frontend_paralelo.py`.
+
+## Pensado para quien no sabe de algoritmos (2026-11-28)
+
+- Cada resultado abre con una frase **Respuesta** en palabras sencillas.
+- Las fórmulas, costos y rutas de archivos están plegadas («Cuentas técnicas», «Detalle técnico»); se abren con un clic.
+- La animación no arranca sola; la lista de pasos está plegada en «Ver todos los pasos».
+- Los empates se dicen en la explicación de cada paso.
+- El agente `revisor-ux` (`.claude/agents/revisor-ux.md`) revisa el visor como una persona ajena al tema; solo informa.
+
 ## Cómo se ejecuta
 
 Desde la raíz del proyecto (solo librería estándar de Python, sin instalar nada):

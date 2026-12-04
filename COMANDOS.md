@@ -1,7 +1,7 @@
 # Comandos del proyecto
 
 > Documento vivo: se agrega una fila cada vez que el proyecto suma un comando nuevo.
-> Última actualización: 2026-11-06 (`run_all.py --partes` y `--sin-enfoques`; vista de la variante ponderada paso a paso en `/auditoria`).
+> Última actualización: 2026-12-02 (gráficas de la Parte 2 con `experimento_graficas.py` y conversión a PNG; validación del informe con LibreOffice y pdftotext); antes, 2026-11-28: pruebas, contraejemplos y visor de la Variante 3; antes, 2026-11-06: (`run_all.py --partes` y `--sin-enfoques`; vista de la variante ponderada paso a paso en `/auditoria`).
 > Salvo que se indique otra cosa, todos los comandos se ejecutan **desde la raíz del proyecto** (la carpeta que contiene `README.md`).
 
 ## Entorno virtual
@@ -18,6 +18,15 @@
 | Comando | Ruta desde donde se ejecuta | Para qué sirve |
 | --- | --- | --- |
 | `python3 -m pytest tests/` | Raíz, con el venv activo | Corre las pruebas (voraz contra fuerza bruta y cota H(d), traza, factibilidad). Requiere pytest instalado. |
+| `python3 -m pytest tests/test_cadena_paralela.py` | Raíz, con el venv activo | Pruebas de la Variante 3: lectura del DAG, detección de ciclos, ruta más larga, exacto, heurística y traza (contra referencias independientes con semilla fija y contra la DP de la Parte 1 en cadenas). |
+
+## Variante 3: etapas en paralelo (`src/cadena_paralela/`)
+
+| Comando | Desde | Para qué |
+| --- | --- | --- |
+| `python3 src/cadena_paralela/contraejemplo.py [--intentos N] [--semilla S]` | Raíz | Busca instancias pequeñas (n ≤ 8) donde la heurística no llega al óptimo y muestra resultado y traza: una cualquiera y una con ramas paralelas. Por defecto semilla 2026 y 20 000 intentos por n; tarda ≈ 1,5 s. |
+| `python3 frontend/servidor.py` y abrir `http://127.0.0.1:8765/paralelo` | Raíz | Visor de la Variante 3: grafo, heurística paso a paso y comparación con el exacto. |
+| `python3 -m pytest tests/test_frontend_paralelo.py` | Raíz, con el venv activo | Pruebas de la página y las rutas de la Variante 3. |
 
 ## Resolver un caso con el voraz de la entrega
 
@@ -73,12 +82,26 @@ Imprime las etapas aceleradas, costo, ahorro, duración final, tiempo de la DP, 
 
 | `python3 pruebas/casos_propios/voraz/convertir_a_json.py` | Raíz | **Ya sin entrada (2026-11-06):** convertía los `.txt` de `txt_originales/` a `.json`, pero esos `.txt` se borraron por decisión del grupo; quedan solo los 20 `.json` de `pruebas/casos_propios/voraz/`. El script se conserva por historia (pendiente decidir si se elimina). |
 
+## Gráficas de la Parte 2
+
+| Comando | Ruta desde donde se ejecuta | Para qué sirve |
+| --- | --- | --- |
+| `python3 src/auditoria/experimento_graficas.py [--instancias N] [--semilla S] [--salida CARPETA]` | Raíz | Genera las 9000 instancias de la Parte 2 (3 familias × 3000, semilla 2026), compara el voraz con el mínimo real y con H(d), mide el tiempo del voraz en seis tamaños (n = 20 a 320, mejor de 3 corridas) y escribe en `pruebas/resultados_propios/parte2_graficas/`: `datos_9000.csv`, `resumen.json`, `tiempos.csv`, `figura_razon.svg`, `figura_tiempo.svg` y `vista_previa.html`. Las cifras coinciden con la Tabla 3 del informe. |
+| `soffice --headless --convert-to png --outdir pruebas/resultados_propios/parte2_graficas pruebas/resultados_propios/parte2_graficas/figura_tiempo.svg pruebas/resultados_propios/parte2_graficas/figura_razon.svg` | Raíz | Convierte las dos figuras SVG a PNG (1801 × 1121) para insertarlas en el informe. Requiere LibreOffice. |
+
 ## Visor (`frontend/`, se versiona)
 
 | Comando | Ruta desde donde se ejecuta | Para qué sirve |
 | --- | --- | --- |
 | `python3 frontend/servidor.py` | Raíz | Levanta el visor local en `http://127.0.0.1:8765`: **página de inicio** para elegir la Parte 1 (`/aceleracion`: tabla de la programación dinámica paso a paso, con caso por archivo `.json`, formulario o texto, y selector entre la tabla por presupuesto y la tabla por valor) o la Parte 2 (`/auditoria`, voraz): página para subir un caso (`.json` o `.txt`), crearlo en el formulario o pegarlo como texto y ver la decisión paso a paso con lenguaje no técnico. Incluye un botón de voraz normal y tres botones de ingredientes combinables (esenciales / rareza / parejas) que cambian todo el paso a paso, la comparación entre las ocho combinaciones, el porqué de cada elección y el cuadro de costo total. Opciones: `--puerto N`, `--no-abrir`. Detener con Ctrl+C. Solo librería estándar y un navegador. Herramienta de demostración: no es un entregable (ver `frontend/README.md`). |
 | `python3 frontend/fuerza_bruta_demo.py CASO [CASO ...]` | Raíz | Demostración de la fuerza bruta sobre uno o varios casos (`.json` o `.txt`): prueba las combinaciones por tamaño, muestra cuántas revisó de 2^n, el mínimo real, el tiempo y lo compara con el voraz. Solo con n ≤ 12; con más interacciones o si el caso no es factible avisa y no ejecuta. |
+
+## Validación de documentos
+
+| Comando | Ruta desde donde se ejecuta | Para qué sirve |
+| --- | --- | --- |
+| `soffice --headless --convert-to pdf --outdir /tmp/opencode docs/entregables/informe.docx` | Raíz | Convierte el informe a PDF para comprobar que el `.docx` abre y revisar la paginación y las tablas. Requiere LibreOffice. No forma parte de la entrega. |
+| `pdftotext -layout /tmp/opencode/informe.pdf -` | Cualquiera | Extrae el texto del PDF conservando el diseño para verificar títulos, numeración de tablas y referencias. Requiere `poppler-utils`. No forma parte de la entrega. |
 
 ## Pendiente
 

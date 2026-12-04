@@ -192,7 +192,6 @@ async function analizar(texto, nombre) {
   estado.celda = null;
   dibujarSalida();
   $("#panel-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
-  reproducir();
 }
 
 async function obtener(enfoque) {
@@ -226,7 +225,6 @@ async function cambiarEnfoqueSim(enfoque) {
   estado.pos = 0;
   estado.celda = null;
   dibujarSim();
-  reproducir();
 }
 
 function mostrarError(mensaje) {
@@ -382,7 +380,11 @@ function dibujarResumen(res) {
   const pieComprobacion = fb
     ? (fb.ahorro === res.ahorro ? "coincide con la fuerza bruta" : "NO coincide con la fuerza bruta (ahorro " + fb.ahorro + ")")
     : "la fuerza bruta solo se corre con n ≤ 12";
-  $("#resumen").innerHTML =
+  const respuesta = k
+    ? "<b>Respuesta:</b> conviene acelerar " + k + (k === 1 ? " etapa" : " etapas") + ". Con " + num(res.costo) + " de " + num(res.B) +
+      " de presupuesto, la cadena pasa de durar " + num(res.duracion_original) + " a " + num(res.duracion_final) + "."
+    : "<b>Respuesta:</b> con este presupuesto no conviene acelerar ninguna etapa: la cadena sigue durando " + num(res.duracion_original) + ".";
+  $("#resumen").innerHTML = '<p class="respuesta">' + respuesta + "</p>" +
     '<div class="stat destacada"><span class="clave">Etapas aceleradas</span><span class="grande">' + k +
     " <small>de " + res.n + '</small></span><span class="pie">' + (k ? ids : "ninguna") + "</span></div>" +
     '<div class="stat"><span class="clave">Presupuesto usado</span><span class="grande">' + num(res.costo) +
@@ -391,8 +393,8 @@ function dibujarResumen(res) {
     '</span><span class="pie">es el máximo posible con ese presupuesto</span></div>' +
     '<div class="stat"><span class="clave">Duración final de la cadena</span><span class="grande">' + num(res.duracion_final) +
     '</span><span class="pie">antes: ' + num(res.duracion_original) + "</span></div>" +
-    '<div class="stat"><span class="clave">Lo que tardó la DP</span><span class="medio">' + msTexto(res.tiempo_s) +
-    '</span><span class="pie">solo el algoritmo</span></div>' +
+    '<div class="stat"><span class="clave">Tiempo de cálculo</span><span class="medio">' + msTexto(res.tiempo_s) +
+    '</span><span class="pie">lo que tardó la programación dinámica</span></div>' +
     '<div class="stat"><span class="clave">Celdas de la tabla</span><span class="grande">' + num(res.celdas) +
     '</span><span class="pie">' + num(res.n + 1) + " filas × " + num(anchoTabla(res) + 1) + " columnas (" +
     (res.enfoque === "valor" ? "por valor" : "por presupuesto") + ") · ≈ " + memoriaTabla(res.celdas) +
@@ -416,13 +418,13 @@ function dibujarCosto(res) {
   const letra = valor ? "D" : "B";
   const quien = valor ? "ahorro máximo posible D = Σ d_i = " + num(D) : "presupuesto B = " + num(B);
   $("#tarjeta-costo").innerHTML =
-    "<h3>Costo total</h3>" +
+    '<details class="cuentas"><summary>Cuentas técnicas: cuánto cuesta calcular esta respuesta</summary>' +
     '<div class="cols-costo">' +
     '<div class="bloque-costo"><h4>Costo de la solución</h4>' +
     '<p class="ecuacion">Σ costos = ' + lista(res.c) + num(sumaC) + " ≤ B = " + num(B) + "</p>" +
     '<p class="ecuacion">Σ ahorros = ' + lista(res.d) + num(sumaD) + "</p>" +
     '<p class="ecuacion">Duración final = ' + num(res.duracion_original) + " − " + num(sumaD) + " = " + num(res.duracion_final) + "</p>" +
-    "<p>Se acelera lo que más ahorra sin pasarse del presupuesto: ese es el trabajo del algoritmo.</p></div>" +
+    "<p>Se acelera el grupo de etapas que, sumado, más tiempo ahorra sin pasarse del presupuesto. No son necesariamente las que más ahorran por separado.</p></div>" +
     '<div class="bloque-costo"><h4>Costo del algoritmo (' + (valor ? "por valor" : "por presupuesto") + ") con los números del caso</h4>" +
     '<p class="ecuacion">celdas de la tabla = (n+1)·(' + letra + "+1) = " + num(n + 1) + " · " + num(ancho + 1) + " = " + num(res.celdas) + "</p>" +
     '<p class="ecuacion">cálculos de celda = n·(' + letra + "+1) = " + num(calculos) + "</p>" +
@@ -432,7 +434,7 @@ function dibujarCosto(res) {
     " bits. Con 10 bits más, la tabla sería unas 1.024 veces más grande.</p>" +
     "<p><b>Contra la otra tabla:</b> por presupuesto tendría " + num(res.celdas_presupuesto) + " celdas y por valor " + num(res.celdas_valor) +
     ". Entre las dos se paga Θ(n·mín(B, D)) (" + quien + ").</p></div>" +
-    "</div>";
+    "</div></details>";
 }
 
 function dibujarFuerzaBruta(res) {
@@ -717,10 +719,9 @@ function dibujarTabla(f, centrar) {
       else {
         txt = fmt(T[i][b]);
         if (T[i][b] === Infinity) cls0 = " inf";
-        const mejora = actual && (valor ? T[i][b] < T[i - 1][b] : T[i][b] > T[i - 1][b]);
-        if (mejora) cls = "c-nuevo";
-        else if (actual) cls = "c-igual";
-        else cls = "c-cubierto";
+        const mejora = i > 0 && (valor ? T[i][b] < T[i - 1][b] : T[i][b] > T[i - 1][b]);
+        if (actual) cls = mejora ? "c-nuevo" : "c-igual";
+        else cls = mejora ? "c-mejoro" : "c-cubierto";
       }
       if (camino.has(clave)) cls += " c-camino";
       if (clave === ahora) cls += " c-ahora";
@@ -755,7 +756,7 @@ function dibujarCadena(f) {
     let cls = "pend", extra = "";
     if (decididas.has(i)) {
       cls = decididas.get(i) ? "acel" : "noacel";
-      if (decididas.get(i)) extra = '<span class="linea">pasa a durar <b>' + (t - d) + "</b></span>";
+      extra = decididas.get(i) ? '<span class="linea">se acelera: pasa a durar <b>' + (t - d) + "</b></span>" : '<span class="linea">no se acelera</span>';
     }
     html += '<div class="eta ' + cls + (i === ahora ? " ahora" : "") + '"><b>' + nombreEtapa(i) + "</b>" +
       '<span class="linea">dura ' + t + "</span>" +
