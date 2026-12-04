@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 900 560">
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Variante 2: Pérdida real de ahorro vs cota teórica barriendo B</text>
+<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Diferencia de ahorro entre pagar a* = 14 (óptimo) y usar el voraz ponderado (costo = 17, H(d) = 2.283)</text>
+<rect x="95" y="82" width="770" height="396" fill="#fbfbfb" stroke="#cccccc"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="95.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">13</text>
+<line x1="95.00" y1="478.00" x2="865.00" y2="478.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="482.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0.0</text>
+<line x1="249.00" y1="478.00" x2="249.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="249.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">29</text>
+<line x1="95.00" y1="398.80" x2="865.00" y2="398.80" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="402.80" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">14.9</text>
+<line x1="403.00" y1="478.00" x2="403.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="403.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">46</text>
+<line x1="95.00" y1="319.60" x2="865.00" y2="319.60" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="323.60" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">29.8</text>
+<line x1="557.00" y1="478.00" x2="557.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="557.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">63</text>
+<line x1="95.00" y1="240.40" x2="865.00" y2="240.40" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="244.40" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">44.6</text>
+<line x1="711.00" y1="478.00" x2="711.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="711.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">80</text>
+<line x1="95.00" y1="161.20" x2="865.00" y2="161.20" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="165.20" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">59.5</text>
+<line x1="865.00" y1="478.00" x2="865.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="865.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">97</text>
+<line x1="95.00" y1="82.00" x2="865.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="86.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">74.4</text>
+<line x1="95.00" y1="478.00" x2="865.00" y2="478.00" stroke="#888888" stroke-width="1.20"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#888888" stroke-width="1.20"/>
+<text x="480.00" y="548.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333">Presupuesto conjunto B</text>
+<text x="24.00" y="280.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" transform="rotate(-90 24.00 280.00)">Pérdida de ahorro (unidades de tiempo)</text>
+<line x1="107.83" y1="478.00" x2="162.83" y2="403.48" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="162.83" y1="403.48" x2="217.83" y2="259.77" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="217.83" y1="259.77" x2="272.83" y2="148.00" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="272.83" y1="148.00" x2="327.83" y2="153.32" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="327.83" y1="153.32" x2="382.83" y2="206.55" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="382.83" y1="206.55" x2="437.83" y2="275.74" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="437.83" y1="275.74" x2="492.83" y2="254.45" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="492.83" y1="254.45" x2="547.83" y2="302.35" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="547.83" y1="302.35" x2="602.83" y2="265.10" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="602.83" y1="265.10" x2="657.83" y2="313.00" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="657.83" y1="313.00" x2="712.83" y2="334.29" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="712.83" y1="334.29" x2="767.83" y2="371.55" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="767.83" y1="371.55" x2="822.83" y2="403.48" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<circle cx="107.83" cy="478.00" r="3.8" fill="#C0392B"/>
+<circle cx="162.83" cy="403.48" r="3.8" fill="#C0392B"/>
+<circle cx="217.83" cy="259.77" r="3.8" fill="#C0392B"/>
+<circle cx="272.83" cy="148.00" r="3.8" fill="#C0392B"/>
+<circle cx="327.83" cy="153.32" r="3.8" fill="#C0392B"/>
+<circle cx="382.83" cy="206.55" r="3.8" fill="#C0392B"/>
+<circle cx="437.83" cy="275.74" r="3.8" fill="#C0392B"/>
+<circle cx="492.83" cy="254.45" r="3.8" fill="#C0392B"/>
+<circle cx="547.83" cy="302.35" r="3.8" fill="#C0392B"/>
+<circle cx="602.83" cy="265.10" r="3.8" fill="#C0392B"/>
+<circle cx="657.83" cy="313.00" r="3.8" fill="#C0392B"/>
+<circle cx="712.83" cy="334.29" r="3.8" fill="#C0392B"/>
+<circle cx="767.83" cy="371.55" r="3.8" fill="#C0392B"/>
+<circle cx="822.83" cy="403.48" r="3.8" fill="#C0392B"/>
+<line x1="107.83" y1="478.00" x2="162.83" y2="446.06" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="162.83" y1="446.06" x2="217.83" y2="403.48" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="217.83" y1="403.48" x2="272.83" y2="435.42" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="272.83" y1="435.42" x2="327.83" y2="435.42" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="327.83" y1="435.42" x2="382.83" y2="408.81" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="382.83" y1="408.81" x2="437.83" y2="478.00" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="437.83" y1="478.00" x2="492.83" y2="435.42" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="492.83" y1="435.42" x2="547.83" y2="467.35" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="547.83" y1="467.35" x2="602.83" y2="435.42" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="602.83" y1="435.42" x2="657.83" y2="435.42" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="657.83" y1="435.42" x2="712.83" y2="456.71" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="712.83" y1="456.71" x2="767.83" y2="435.42" stroke="#2F6DB2" stroke-width="2.40"/>
+<line x1="767.83" y1="435.42" x2="822.83" y2="467.35" stroke="#2F6DB2" stroke-width="2.40"/>
+<circle cx="107.83" cy="478.00" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="162.83" cy="446.06" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="217.83" cy="403.48" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="272.83" cy="435.42" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="327.83" cy="435.42" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="382.83" cy="408.81" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="437.83" cy="478.00" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="492.83" cy="435.42" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="547.83" cy="467.35" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="602.83" cy="435.42" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="657.83" cy="435.42" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="712.83" cy="456.71" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="767.83" cy="435.42" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="822.83" cy="467.35" r="4.5" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="111.00" y1="102.00" x2="139.00" y2="102.00" stroke="#C0392B" stroke-width="2.20" stroke-dasharray="7 5"/>
+<text x="147.00" y="106.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Cota superior teórica de pérdida (por H(d))</text>
+<line x1="111.00" y1="124.00" x2="139.00" y2="124.00" stroke="#2F6DB2" stroke-width="2.40"/>
+<text x="147.00" y="128.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Pérdida real medida (ahorro óptimo − ahorro con voraz)</text>
+</svg>
