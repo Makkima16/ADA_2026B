@@ -6,7 +6,8 @@ Genera, con semilla fija y sin dependencias externas (cero matplotlib):
 2. Parte 1 — Barrido en B (con n fijo): tiempo medido (mediana) vs B y T_teorico = n * B.
 3. Parte 1 — Cociente T_medido / (n * B) para ambos barridos (verifica comportamiento constante).
 4. Variante 2 — Barrido en B conjunto: perdida real de ahorro (por usar voraz en vez de a*)
-   contra la cota teorica maxima, evaluado tanto con solo completas como con parciales.
+   contra la cota teorica maxima, en la instancia sintetica de brecha y en el caso de la
+   profesora medido con sus dos versiones (solo completas y con parciales).
 5. Exporta figuras SVG de alta resolucion, CSV, JSON (y JSON en resultados/mediciones/)
    y una vista_previa.html.
 
@@ -36,6 +37,7 @@ from aceleracion.resolver import InstanciaAceleracion                           
 from aceleracion.variante2 import resolver_variante2                            # noqa: E402
 from auditoria.lectura_ponderada import OpcionesAuditoria, TIPO_UNICA           # noqa: E402
 from auditoria.resolver import Instancia as InstanciaAuditoria                  # noqa: E402
+from registro_mediciones import guardar                                        # noqa: E402
 
 SALIDA_DEFAULT = Path("pruebas/resultados_propios/parte1_v2_graficas")
 MEDICIONES_DEFAULT = Path("resultados/mediciones")
@@ -54,6 +56,8 @@ COLORES = {
     "teorico": "#777777",
     "perdida_real": "#2F6DB2",
     "cota_teorica": "#C0392B",
+    "prof_completas": "#7D3C98",
+    "prof_parciales": "#B7791F",
 }
 
 
@@ -127,10 +131,16 @@ def medir_parte1_vs_b(semilla: int, repeticiones: int = REPETICIONES) -> List[di
 # --------------------------------------------------------------- mediciones V2
 
 def _instancia_sintetica_v2_brecha(semilla: int = 2026) -> Tuple[InstanciaAceleracion, OpcionesAuditoria]:
-    """Instancia de Variante 2 donde el voraz ponderado suboptima respecto a a*.
+    """Instancia sintetica de Variante 2 donde el voraz ponderado pierde frente a a*.
 
-    Construccion clasica donde el voraz elige una opcion con mejor ratio inicial
-    pero termina gastando mas que a*, permitiendo observar la perdida real vs cota.
+    Cuatro opciones de auditoria sobre 6 categorias (las interacciones 1..4):
+    1. {1,2,3,4,5} con costo 11: mejor ratio inicial (11/5 = 2.20), asi que el voraz
+       la elige primero, pero deja la categoria 6 sin cubrir.
+    2. {1,2,3} con costo 7 y 3. {4,5,6} con costo 7: juntas cubren {1..6}.
+    4. {6} con costo 6: tras la opcion 1 solo aporta la categoria 6 (ratio 6 > 7/3).
+    El optimo combina las opciones 2 y 3 (7 + 7 = 14), asi que a* = 14; el voraz
+    paga 11 + 6 = 17 > 14. Esa brecha permite observar la perdida real de ahorro
+    frente a la cota teorica por H(d).
     """
     rng = random.Random(semilla)
     n = 12
@@ -145,14 +155,13 @@ def _instancia_sintetica_v2_brecha(semilla: int = 2026) -> Tuple[InstanciaAceler
         B=50,
         ids_etapa=tuple("E%02d" % i for i in range(1, n + 1)),
     )
-    # 6 categorias; opciones 1..5 cubren {1..5} con costos bajos pero dejan {6} suelta,
-    # mientras una opcion grande cubre {1..5} a ratio ligeramente mejor que el optimo global.
+    # 6 categorias; las cuatro opciones y sus costos se describen en el docstring.
     r = 6
     S = [
-        {1, 2, 3, 4, 5},  # ratio 11/5 = 2.20 (el voraz la elige primero!)
-        {1, 2, 3},        # costo 7
-        {4, 5, 6},        # costo 7 -> opt = {2, 3} -> 7 + 7 = 14!
-        {6},              # costo 6 -> voraz termina pagando 11 + 6 = 17 > 14
+        {1, 2, 3, 4, 5},  # opcion 1, costo 11 (ratio 11/5 = 2.20, la mejor inicial)
+        {1, 2, 3},        # opcion 2, costo 7
+        {4, 5, 6},        # opcion 3, costo 7
+        {6},              # opcion 4, costo 6
     ]
     costos = [11, 7, 7, 6]
     inst_aud = InstanciaAuditoria(
@@ -203,28 +212,33 @@ def medir_variante2_barrido_B(semilla: int = 2026) -> List[dict]:
     if ruta_prof.exists():
         inst_prof = leer_instancia_variante2(ruta_prof)
         if inst_prof is not None:
-            for B in range(25, 136, 10):
-                res = resolver_variante2(
-                    inst_prof.instancia_p1,
-                    inst_prof.opciones_auditoria,
-                    B,
-                )
-                if not res.hay_solucion:
-                    continue
-                perdida_r = res.perdida_real if res.perdida_real is not None else res.ahorro_exacto
-                filas.append({
-                    "caso": "caso_profesora_parciales",
-                    "B": B,
-                    "a_estrella": res.a_estrella,
-                    "costo_voraz": res.costo_voraz_auditoria,
-                    "hay_solucion_voraz": res.hay_solucion_voraz,
-                    "ahorro_exacto": res.ahorro_exacto,
-                    "ahorro_con_voraz": res.ahorro_con_voraz if res.ahorro_con_voraz is not None else 0,
-                    "perdida_real": perdida_r,
-                    "cota_teorica": res.perdida_teorica_max,
-                    "H_d": res.cota_Hd,
-                    "tiempo_s": res.tiempo_s,
-                })
+            versiones = (
+                ("caso_profesora_completas", inst_prof.opciones_auditoria.solo_completas()),
+                ("caso_profesora_parciales", inst_prof.opciones_auditoria),
+            )
+            for nombre_caso, opciones in versiones:
+                for B in range(25, 136, 10):
+                    res = resolver_variante2(
+                        inst_prof.instancia_p1,
+                        opciones,
+                        B,
+                    )
+                    if not res.hay_solucion:
+                        continue
+                    perdida_r = res.perdida_real if res.perdida_real is not None else res.ahorro_exacto
+                    filas.append({
+                        "caso": nombre_caso,
+                        "B": B,
+                        "a_estrella": res.a_estrella,
+                        "costo_voraz": res.costo_voraz_auditoria,
+                        "hay_solucion_voraz": res.hay_solucion_voraz,
+                        "ahorro_exacto": res.ahorro_exacto,
+                        "ahorro_con_voraz": res.ahorro_con_voraz if res.ahorro_con_voraz is not None else 0,
+                        "perdida_real": perdida_r,
+                        "cota_teorica": res.perdida_teorica_max,
+                        "H_d": res.cota_Hd,
+                        "tiempo_s": res.tiempo_s,
+                    })
     return filas
 
 
@@ -351,7 +365,7 @@ def figura_cociente(filas_n: Sequence[dict], filas_b: Sequence[dict], destino: P
 
     partes = _svg_inicio(
         "Cociente T_medido / (n · B) en la DP de la Parte 1",
-        "Nanosegundos por celda de la tabla DP; una tendencia horizontal confirma T(n, B) = Θ(n · B)",
+        "Nanosegundos por celda de la tabla DP; Θ(n · B) exige que el cociente se mantenga acotado",
     )
     partes.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#fbfbfb" stroke="#cccccc"/>'
                   % (left, top, p1x - p0x, p0y - top))
@@ -416,8 +430,8 @@ def figura_variante2_perdida(filas_v2: Sequence[dict], destino: Path) -> None:
 
     partes = _svg_inicio(
         "Variante 2: Pérdida real de ahorro vs cota teórica barriendo B",
-        "Diferencia de ahorro entre pagar a* = 14 (óptimo) y usar el voraz ponderado (costo = 17, H(d) = %.3f)"
-        % serie[0]["H_d"],
+        "Diferencia de ahorro entre pagar a* = %g (óptimo) y usar el voraz ponderado (costo = %g, H(d) = %.3f)"
+        % (serie[0]["a_estrella"], serie[0]["costo_voraz"], serie[0]["H_d"]),
     )
     partes.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#fbfbfb" stroke="#cccccc"/>'
                   % (left, top, p1x - p0x, p0y - top))
@@ -464,6 +478,87 @@ def figura_variante2_perdida(filas_v2: Sequence[dict], destino: Path) -> None:
     destino.write_text("\n".join(partes) + "\n", encoding="utf-8")
 
 
+def figura_v2_perdida_profesora(filas_v2: Sequence[dict], destino: Path) -> None:
+    """Dibuja perdida real vs cota teorica del caso de la profesora en sus dos versiones.
+
+    Cuatro series: por version de la auditoria (solo completas y con parciales),
+    la perdida real (linea continua) y la cota teorica por H(d) (linea discontinua).
+    Si no hay filas del caso de la profesora, no se genera el archivo.
+    """
+    versiones = (
+        ("caso_profesora_completas", COLORES["prof_completas"], "Solo completas"),
+        ("caso_profesora_parciales", COLORES["prof_parciales"], "Con parciales"),
+    )
+    series = [(caso, color, nombre, [f for f in filas_v2 if f["caso"] == caso])
+              for caso, color, nombre in versiones]
+    series = [(caso, color, nombre, filas_caso) for caso, color, nombre, filas_caso in series if filas_caso]
+    if not series:
+        return
+
+    left, right, top, bottom = 95, 35, 82, 82
+    p0x, p1x = left, 900 - right
+    p0y, p1y = 560 - bottom, top
+
+    bs = [float(f["B"]) for _, _, _, filas_caso in series for f in filas_caso]
+    valores = [float(v) for _, _, _, filas_caso in series for f in filas_caso
+               for v in (f["perdida_real"], f["cota_teorica"])]
+    xmin, xmax = min(bs) * 0.9, max(bs) * 1.05
+    ymin, ymax = 0.0, max(valores + [1.0]) * 1.2
+
+    partes = _svg_inicio(
+        "Variante 2, caso de la profesora: pérdida real vs cota teórica barriendo B",
+        "Las dos versiones de la auditoría; línea continua = pérdida real, discontinua = cota teórica",
+    )
+    partes.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#fbfbfb" stroke="#cccccc"/>'
+                  % (left, top, p1x - p0x, p0y - top))
+
+    for k in range(6):
+        vx = xmin + (xmax - xmin) * k / 5.0
+        px = _escala_lin(vx, xmin, xmax, p0x, p1x)
+        partes.append(_linea(px, p0y, px, p1y, "#e5e7eb", 1.0))
+        partes.append(_texto(px, p0y + 18, "%d" % round(vx), 11, "middle", "#555555"))
+
+        vy = ymax * k / 5.0
+        py = _escala_lin(vy, ymin, ymax, p0y, p1y)
+        partes.append(_linea(p0x, py, p1x, py, "#e5e7eb", 1.0))
+        partes.append(_texto(p0x - 10, py + 4, "%.1f" % vy, 11, "end", "#555555"))
+
+    partes.append(_linea(p0x, p0y, p1x, p0y, "#888888", 1.2))
+    partes.append(_linea(p0x, p0y, p0x, p1y, "#888888", 1.2))
+    partes.append(_texto((p0x + p1x) / 2, 548, "Presupuesto conjunto B", 13, "middle"))
+    partes.append(_texto(24, (p0y + p1y) / 2, "Pérdida de ahorro (unidades de tiempo)", 13, "middle", rotar=True))
+
+    idx_leg = 0
+    leg_x, leg_y = p0x + 420, top + 175      # zona libre entre las cotas (arriba) y las pérdidas (abajo)
+    for _, color, nombre, filas_caso in series:
+        bs_c = [float(f["B"]) for f in filas_caso]
+        cotas = [float(f["cota_teorica"]) for f in filas_caso]
+        reales = [float(f["perdida_real"]) for f in filas_caso]
+
+        c_teo = [(_escala_lin(b, xmin, xmax, p0x, p1x), _escala_lin(c, ymin, ymax, p0y, p1y))
+                 for b, c in zip(bs_c, cotas)]
+        for (x1, y1), (x2, y2) in zip(c_teo, c_teo[1:]):
+            partes.append(_linea(x1, y1, x2, y2, color, 2.2, "7 5"))
+
+        c_real = [(_escala_lin(b, xmin, xmax, p0x, p1x), _escala_lin(r, ymin, ymax, p0y, p1y))
+                  for b, r in zip(bs_c, reales)]
+        for (x1, y1), (x2, y2) in zip(c_real, c_real[1:]):
+            partes.append(_linea(x1, y1, x2, y2, color, 2.4))
+        for x, y in c_real:
+            partes.append('<circle cx="%.2f" cy="%.2f" r="4.5" fill="%s" stroke="#ffffff" stroke-width="1.3"/>'
+                          % (x, y, color))
+
+        partes.append(_linea(leg_x, leg_y + 22 * idx_leg, leg_x + 28, leg_y + 22 * idx_leg, color, 2.4))
+        partes.append(_texto(leg_x + 36, leg_y + 4 + 22 * idx_leg, "%s: pérdida real" % nombre, 12))
+        idx_leg += 1
+        partes.append(_linea(leg_x, leg_y + 22 * idx_leg, leg_x + 28, leg_y + 22 * idx_leg, color, 2.2, "7 5"))
+        partes.append(_texto(leg_x + 36, leg_y + 4 + 22 * idx_leg, "%s: cota teórica" % nombre, 12))
+        idx_leg += 1
+
+    partes.append("</svg>")
+    destino.write_text("\n".join(partes) + "\n", encoding="utf-8")
+
+
 # --------------------------------------------------------------- salidas
 
 def _escribir_csv(filas: Sequence[dict], destino: Path) -> None:
@@ -483,8 +578,7 @@ def _exportar_json_mediciones(
     carpeta: Path,
     semilla: int,
 ) -> None:
-    """Guarda los JSON estandar y el indice.json en resultados/mediciones/ para el visor."""
-    carpeta.mkdir(parents=True, exist_ok=True)
+    """Guarda los JSON de mediciones (con version del codigo) y los registra en indice.json."""
     archivos = {
         "parte1_tiempo_vs_n.json": {
             "algoritmo": "DP_Parte1_vs_n",
@@ -511,14 +605,7 @@ def _exportar_json_mediciones(
         },
     }
     for nombre, contenido in archivos.items():
-        (carpeta / nombre).write_text(json.dumps(contenido, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    indice = {
-        "generado_por": "experimento_graficas.py (Integrante 1)",
-        "semilla": semilla,
-        "experimentos": list(archivos.keys()),
-    }
-    (carpeta / "indice.json").write_text(json.dumps(indice, ensure_ascii=False, indent=2), encoding="utf-8")
+        guardar(carpeta, nombre, contenido)
 
 def _escribir_html(
     filas_n: Sequence[dict],
@@ -527,6 +614,7 @@ def _escribir_html(
     destino: Path,
 ) -> None:
     filas_v2_sint = [f for f in filas_v2 if f["caso"] == "sintetico_brecha"]
+    filas_v2_prof = [f for f in filas_v2 if f["caso"].startswith("caso_profesora_")]
     tr_n = "\n".join(
         "<tr><td>%d</td><td>%d</td><td>%d</td><td>%.6f</td><td>%.3e</td></tr>"
         % (f["n"], f["B"], f["trabajo"], f["tiempo_s"], f["cociente"])
@@ -546,6 +634,21 @@ def _escribir_html(
         )
         for f in filas_v2_sint
     )
+    tr_v2_prof = "\n".join(
+        "<tr><td>%s</td><td>%d</td><td>%g</td><td>%g</td><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td></tr>"
+        % (
+            f["caso"], f["B"], f["a_estrella"], f["costo_voraz"],
+            "sí" if f["hay_solucion_voraz"] else "NO (excede B)",
+            f["ahorro_exacto"], f["ahorro_con_voraz"], f["perdida_real"], f["cota_teorica"],
+        )
+        for f in filas_v2_prof
+    )
+    seccion_prof = ""
+    if filas_v2_prof:
+        seccion_prof = """
+<h2>5. Variante 2, caso de la profesora: pérdida real vs cota teórica (completas y parciales)</h2>
+<table><tr><th>Caso</th><th>B</th><th>a*</th><th>Costo voraz</th><th>¿Voraz cabe?</th><th>Ahorro óptimo</th><th>Ahorro voraz</th><th>Pérdida real</th><th>Cota teórica</th></tr>__TR_V2_PROF__</table>
+<img src="figura_v2_perdida_profesora.svg" alt="Variante 2, caso de la profesora: pérdida real vs cota teórica">"""
     html = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>Parte 1 y Variante 2: gráficas</title>
 <style>
@@ -568,6 +671,7 @@ img{max-width:100%;border:1px solid #e5e7eb;margin:8px 0 18px}
 <h2>4. Variante 2: Pérdida real vs cota teórica barriendo B</h2>
 <table><tr><th>B</th><th>a*</th><th>Costo voraz</th><th>¿Voraz cabe?</th><th>Ahorro óptimo</th><th>Ahorro voraz</th><th>Pérdida real</th><th>Cota teórica</th></tr>__TR_V2__</table>
 <img src="figura_v2_perdida_B.svg" alt="Variante 2 pérdida real vs cota teórica">
+__SECCION_PROF__
 </body></html>"""
     html = (
         html.replace("__B_FIJO__", str(B_FIJO))
@@ -575,6 +679,8 @@ img{max-width:100%;border:1px solid #e5e7eb;margin:8px 0 18px}
         .replace("__TR_N__", tr_n)
         .replace("__TR_B__", tr_b)
         .replace("__TR_V2__", tr_v2)
+        .replace("__SECCION_PROF__", seccion_prof)
+        .replace("__TR_V2_PROF__", tr_v2_prof)
     )
     destino.write_text(html, encoding="utf-8")
 
@@ -614,6 +720,7 @@ def main(argv=None) -> int:
     )
     figura_cociente(filas_n, filas_b, args.salida / "figura_p1_cociente.svg")
     figura_variante2_perdida(filas_v2, args.salida / "figura_v2_perdida_B.svg")
+    figura_v2_perdida_profesora(filas_v2, args.salida / "figura_v2_perdida_profesora.svg")
 
     _exportar_json_mediciones(filas_n, filas_b, filas_v2, args.mediciones, args.semilla)
     _escribir_html(filas_n, filas_b, filas_v2, args.salida / "vista_previa.html")

@@ -5,7 +5,7 @@ Genera, con semilla fija:
   1. Las 9000 instancias de la Tabla 3 (3 familias x 3000) y guarda, por instancia,
      n, r, d, optimo, |J| del voraz, razon |J|/optimo y H(d).
   2. Tiempos del voraz en dos familias: aleatoria (n = r) y de peor caso
-     (n = r, r = 2n - 1, cada S_j de tamano n y una categoria nueva por interaccion).
+     (r = 2n - 1, cada S_j de tamano n y una categoria nueva por interaccion).
   3. Dos figuras SVG: tiempo contra n*r*min(n, r) y razon contra H(d).
   4. Una vista previa HTML y los CSV/JSON de evidencia.
 
@@ -46,7 +46,7 @@ from auditoria.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instan
 
 SALIDA = Path("pruebas/resultados_propios/parte2_graficas")
 TAMANOS_TIEMPO = (20, 40, 80, 120, 160, 320)
-REPETICIONES = 3
+REPETICIONES = 7
 COLORES = {
     "ralo": "#2F6DB2",
     "medio": "#3A7D44",
@@ -174,8 +174,8 @@ def medir_tiempos(semilla: int, repeticiones: int = REPETICIONES) -> List[dict]:
             "r": n,
             "pasos": pasos,
             "trabajo": trabajo,
-            "tiempo_s": min(tiempos),
-            "tiempo_por_trabajo": min(tiempos) / trabajo,
+            "tiempo_s": statistics.median(tiempos),
+            "tiempo_por_trabajo": statistics.median(tiempos) / trabajo,
         })
 
         r, S = peor_caso_tiempos(n)
@@ -196,8 +196,8 @@ def medir_tiempos(semilla: int, repeticiones: int = REPETICIONES) -> List[dict]:
             "r": r,
             "pasos": pasos,
             "trabajo": trabajo,
-            "tiempo_s": min(tiempos),
-            "tiempo_por_trabajo": min(tiempos) / trabajo,
+            "tiempo_s": statistics.median(tiempos),
+            "tiempo_por_trabajo": statistics.median(tiempos) / trabajo,
         })
         print("  tiempo n = %d (r = %d): aleatorio %.6f s, peor %.6f s"
               % (n, r, filas[-2]["tiempo_s"], filas[-1]["tiempo_s"]), file=sys.stderr, flush=True)
@@ -300,7 +300,7 @@ def figura_tiempo(filas: Sequence[dict], destino: Path) -> None:
     ymin, ymax = min(tiempos) * 0.55, max(tiempos) * 1.8
     partes = _svg_inicio(
         "Tiempo del voraz frente a n · r · min(n, r)",
-        "Mejor de %d corridas; ejes logarítmicos; n = r en el caso aleatorio y r = 2n − 1 en el peor caso"
+        "Mediana de %d corridas; ejes logarítmicos; n = r en el caso aleatorio y r = 2n − 1 en el peor caso"
         % REPETICIONES,
     )
     partes.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#fbfbfb" stroke="#cccccc"/>'
@@ -320,7 +320,7 @@ def figura_tiempo(filas: Sequence[dict], destino: Path) -> None:
     partes.append(_texto((p0x + p1x) / 2, 548, "Trabajo teórico n · r · min(n, r)", 13, "middle"))
     partes.append(_texto(24, (p0y + p1y) / 2, "Tiempo (ms)", 13, "middle", rotar=True))
 
-    for familia, nombre in (("aleatoria", "Aleatorio (n = r)"), ("peor", "Peor caso (n = r, r = 2n − 1)")):
+    for familia, nombre in (("aleatoria", "Aleatorio (n = r)"), ("peor", "Peor caso (r = 2n − 1)")):
         puntos = [f for f in filas if f["familia"] == familia]
         coords = [(_escala_log(f["trabajo"], xmin, xmax, p0x, p1x),
                    _escala_log(max(f["tiempo_s"] * 1000.0, 1e-6), ymin, ymax, p0y, p1y)) for f in puntos]
@@ -344,7 +344,7 @@ def figura_tiempo(filas: Sequence[dict], destino: Path) -> None:
                          _escala_log(x_ref2, xmin, xmax, p0x, p1x),
                          _escala_log(y_ref2, ymin, ymax, p0y, p1y),
                          COLORES["referencia"], 1.8, "6 4"))
-    partes.append(_texto(p1x - 8, top + 24,
+    partes.append(_texto(p1x - 8, p0y - 12,
                          "Ajuste potencial: pendiente %s (≤ 1)" % (("%.2f" % b).replace(".", ",")),
                          11, "end", "#555555"))
     partes += _svg_fin()

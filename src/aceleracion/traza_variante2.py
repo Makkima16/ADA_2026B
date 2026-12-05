@@ -40,8 +40,8 @@ def formatear_variante2(rv2: ResultadoVariante2) -> str:
         "   - Costo mínimo a*: %s   (método: %s)" % (_g(rv2.a_estrella), rv2.metodo_a_estrella),
         "   - Interacciones auditadas (óptimo): %s" % aud_opt_txt,
         "   - Costo del voraz ponderado (depurado): %s   (%s)" % (_g(rv2.costo_voraz_auditoria), aud_voraz_txt),
-        "   - Cota teórica H(d): %.4f   (sobrecosto máximo garantizado: %s * a* = %s)"
-        % (rv2.cota_Hd, _g(rv2.a_estrella), _g(rv2.cota_Hd * rv2.a_estrella)),
+        "   - Cota teórica H(d): %.4f   (costo máximo garantizado del voraz: H(d) * a* = %s)"
+        % (rv2.cota_Hd, _g(rv2.cota_Hd * rv2.a_estrella)),
         "",
         "2. Aceleración con presupuesto restante B_dp = B - a* = %d:" % rv2.B_restante_exacto,
         "   - Etapas aceleradas: %s   (%s)" % (rv2.aceleradas, acel_txt),

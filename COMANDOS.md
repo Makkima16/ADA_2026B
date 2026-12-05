@@ -1,7 +1,7 @@
 # Comandos del proyecto
 
 > Documento vivo: se agrega una fila cada vez que el proyecto suma un comando nuevo.
-> Última actualización: 2026-12-02 (gráficas de la Parte 2 con `experimento_graficas.py` y conversión a PNG; validación del informe con LibreOffice y pdftotext); antes, 2026-11-28: pruebas, contraejemplos y visor de la Variante 3; antes, 2026-11-06: (`run_all.py --partes` y `--sin-enfoques`; vista de la variante ponderada paso a paso en `/auditoria`).
+> Última actualización: 2026-12-05 (gráficas de la Variante 3 y sus pruebas); antes, 2026-12-05 (gráficas de la Parte 1 y la Variante 2, del integrante 1, y sus pruebas); antes, 2026-12-02 (gráficas de la Parte 2 con `experimento_graficas.py` y conversión a PNG; validación del informe con LibreOffice y pdftotext); antes, 2026-11-28: pruebas, contraejemplos y visor de la Variante 3; antes, 2026-11-06: (`run_all.py --partes` y `--sin-enfoques`; vista de la variante ponderada paso a paso en `/auditoria`).
 > Salvo que se indique otra cosa, todos los comandos se ejecutan **desde la raíz del proyecto** (la carpeta que contiene `README.md`).
 
 ## Entorno virtual
@@ -86,8 +86,29 @@ Imprime las etapas aceleradas, costo, ahorro, duración final, tiempo de la DP, 
 
 | Comando | Ruta desde donde se ejecuta | Para qué sirve |
 | --- | --- | --- |
-| `python3 src/auditoria/experimento_graficas.py [--instancias N] [--semilla S] [--salida CARPETA]` | Raíz | Genera las 9000 instancias de la Parte 2 (3 familias × 3000, semilla 2026), compara el voraz con el mínimo real y con H(d), mide el tiempo del voraz en seis tamaños (n = 20 a 320, mejor de 3 corridas) y escribe en `pruebas/resultados_propios/parte2_graficas/`: `datos_9000.csv`, `resumen.json`, `tiempos.csv`, `figura_razon.svg`, `figura_tiempo.svg` y `vista_previa.html`. Las cifras coinciden con la Tabla 3 del informe. |
+| `python3 src/auditoria/experimento_graficas.py [--instancias N] [--semilla S] [--salida CARPETA]` | Raíz | Genera las 9000 instancias de la Parte 2 (3 familias × 3000, semilla 2026), compara el voraz con el mínimo real y con H(d), mide el tiempo del voraz en seis tamaños (n = 20 a 320, mediana de 7 corridas) y escribe en `pruebas/resultados_propios/parte2_graficas/`: `datos_9000.csv`, `resumen.json`, `tiempos.csv`, `figura_razon.svg`, `figura_tiempo.svg` y `vista_previa.html`. Las cifras coinciden con la Tabla 3 del informe. |
 | `soffice --headless --convert-to png --outdir pruebas/resultados_propios/parte2_graficas pruebas/resultados_propios/parte2_graficas/figura_tiempo.svg pruebas/resultados_propios/parte2_graficas/figura_razon.svg` | Raíz | Convierte las dos figuras SVG a PNG (1801 × 1121) para insertarlas en el informe. Requiere LibreOffice. |
+
+## Gráficas de la Parte 1 y la Variante 2 (del integrante 1)
+
+| Comando | Ruta desde donde se ejecuta | Para qué sirve |
+| --- | --- | --- |
+| `python3 src/aceleracion/experimento_graficas.py [--semilla S] [--salida CARPETA] [--mediciones CARPETA]` | Raíz | Mide la DP de la Parte 1 barriendo n y B (mediana de 7 corridas) y la pérdida de la Variante 2 al barrer el presupuesto conjunto (instancia sintética y caso de la profesora, solo completas y con parciales). Sin opciones **sobrescribe** `pruebas/resultados_propios/parte1_v2_graficas/` y `resultados/mediciones/`. Los tiempos dependen de la máquina. |
+| `python3 -m pytest tests/test_variante2.py tests/test_generador_dag.py` | Raíz, con el venv activo | Pruebas de la Variante 2 y del generador de DAG. |
+
+## Gráficas de la Variante 3
+
+| Comando | Ruta desde donde se ejecuta | Para qué sirve |
+| --- | --- | --- |
+| `python3 src/cadena_paralela/experimento_graficas.py [--semilla S] [--salida CARPETA] [--mediciones CARPETA] [--rapido]` | Raíz | Mide el exacto (n de 8 a 18) y la heurística (n de 50 a 800) y compara los dos en 200 instancias por tamaño (n de 6 a 14). Escribe CSV, SVG y vista previa en `pruebas/resultados_propios/parte3_graficas/` y los JSON `v3_*.json` en `resultados/mediciones/`. `--rapido` usa tamaños menores, solo para probar. Tarda alrededor de un minuto. |
+| `python3 -m pytest tests/test_experimento_graficas_v3.py` | Raíz, con el venv activo | Pruebas del experimento de la Variante 3. |
+| `soffice --headless --convert-to png --outdir CARPETA CARPETA/figura.svg` | Raíz | Convierte una figura SVG a PNG para insertarla en el informe. Requiere LibreOffice. |
+
+## Codificación asistida con Command Code
+
+| Comando | Ruta desde donde se ejecuta | Para qué sirve |
+| --- | --- | --- |
+| `cmd -p "INSTRUCCIONES" -m zai-org/glm-5.3 --effort low --trust --skip-onboarding` | Raíz | Pide cambios a Command Code sin interfaz. En este modo no puede editar archivos ni usar la consola: se le piden los cambios como texto y se aplican y prueban aparte. `cmd --list-models` lista los modelos. |
 
 ## Visor (`frontend/`, se versiona)
 
