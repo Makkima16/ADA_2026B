@@ -17,6 +17,11 @@ El trabajo descrito aquí parte de la rama `integrante2-entrega-final`: conviene
 | 4 | **Página de gráficas en el visor:** leer los JSON, dibujar tiempo contra tamaño, curva teórica y cociente, y exportar la imagen. | No está. | Todos |
 | 5 | **Gráficas de la Variante 1:** voraz ponderado contra n·r·min(n, r) y razón contra H(d), con parciales y completas. | `experimento_ponderada.py` imprime tablas, sin figuras ni JSON. | — |
 
+### Datos de la segunda entrega (`data/data-segunda-entrega/g3/`)
+
+- `run_all.py` los lee para la Parte 1, la Parte 2 y la Variante 1; falta que ejecute las Variantes 2 y 3 sobre ellos.
+- En `variante_3.json` y `variante_4.json` (DAG que no son cadena) la Parte 1 trata las etapas como una cadena (por ejemplo, 127 → 99, cuando la ruta más larga sin acelerar es 69 y 75). Esa fila no describe el flujo: `run_all.py` debe marcarla o presentar la Variante 3.
+
 ## 2. Funciones que ya existen para conectar
 
 | Parte | Lectura | Resolución | Traza |

@@ -104,6 +104,13 @@ Imprime las etapas aceleradas, costo, ahorro, duración final, tiempo de la DP, 
 | `python3 -m pytest tests/test_experimento_graficas_v3.py` | Raíz, con el venv activo | Pruebas del experimento de la Variante 3. |
 | `soffice --headless --convert-to png --outdir CARPETA CARPETA/figura.svg` | Raíz | Convierte una figura SVG a PNG para insertarla en el informe. Requiere LibreOffice. |
 
+## Datos de la segunda entrega
+
+| Comando | Ruta desde donde se ejecuta | Para qué sirve |
+| --- | --- | --- |
+| `python3 run_all.py --casos data/data-segunda-entrega/g3 --salida CARPETA` | Raíz | Corre la Parte 1, la Parte 2 y la Variante 1 sobre los datos del grupo 3 y escribe las evidencias en CARPETA (usar una carpeta aparte, no `resultados/`). Todavía no ejecuta las Variantes 2 y 3. |
+| `python3 -m pytest tests/test_lectura_presupuesto_conjunto.py` | Raíz, con el venv activo | Pruebas de lectura de los casos que solo traen el presupuesto conjunto. |
+
 ## Codificación asistida con Command Code
 
 | Comando | Ruta desde donde se ejecuta | Para qué sirve |

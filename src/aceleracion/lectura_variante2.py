@@ -72,7 +72,9 @@ def leer_instancia_variante2(ruta: Union[str, Path]) -> Optional[InstanciaVarian
             % (nombre, CAMPO_PRESUPUESTO_CONJUNTO, b_conj)
         )
 
-    inst_p1 = lectura_p1.leer_instancia(camino)
+    # El B de la instancia de la Parte 1 no se usa en la Variante 2; si el caso no lo trae, se pasa el conjunto.
+    propio = parametros.get("presupuesto_aceleracion_B")
+    inst_p1 = lectura_p1.leer_instancia(camino, presupuesto=b_conj if propio is None else None)
     inst_p2 = lectura_p2.leer_instancia(camino)
     opciones = leer_opciones(camino, inst_p2)
     if opciones is None:
