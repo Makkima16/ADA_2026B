@@ -1,4 +1,8 @@
-"""Óptimo exacto por subconjuntos de categorías. SOLO para verificar; no es un algoritmo de la entrega.
+"""Óptimo exacto por subconjuntos de categorías.
+
+En las Partes 1/2 y la Variante 1 se usa SOLO para verificar; no es el algoritmo de esas partes. La Variante 2, en
+cambio, usa `optimo_de_referencia` como paso exacto para calcular a*: es exponencial en r y, con q > 12 opciones,
+requiere r <= 16.
 
 La fuerza bruta (`auditoria.fuerza_bruta`, `ponderada.fuerza_bruta_ponderada`) recorre los 2^n subconjuntos de
 interacciones, así que solo sirve con n <= 12. Esta verificación recorre en cambio los subconjuntos de CATEGORÍAS ya

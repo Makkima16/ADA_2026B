@@ -12,9 +12,10 @@
   const dec = (x, d) => Number(x).toFixed(d).replace(".", ",");
   const plural = (n, uno, varios) => num(n) + " " + (n === 1 ? uno : varios);
 
-  const S = { vista: "voraz", datos: null, version: "completas", pos: 0, temporizador: null, pedido: 0 };
+  const S = { vista: "voraz", datos: null, version: "completas", pos: 0, temporizador: null, pedido: 0, desdeAnalizar: false };
   const params = new URLSearchParams(location.search);
   let vistaInicial = params.get("modo") === "variante" ? "variante" : null;       // desde /aleatorios: «ver la variante paso a paso»
+  window.pedirVariantePonderada = function () { vistaInicial = "variante"; };     // app.js: abrir la variante cuando el caso trae costos
 
   const cat = (c) => esc(S.datos && S.datos.ids_categoria ? S.datos.ids_categoria[c - 1] : c);
   const v = () => (S.datos ? (S.version === "parciales" && S.datos.parciales ? S.datos.parciales : S.datos.completas) : null);
@@ -35,7 +36,8 @@
   window.alAnalizar = function () {
     S.datos = null;
     detener();
-    if (vistaInicial) { const quiere = vistaInicial; vistaInicial = null; activarVista(quiere); return; }
+    S.desdeAnalizar = true;                       // se acaba de analizar un caso nuevo (no es un clic en la pestaña)
+    if (vistaInicial) { const quiere = vistaInicial; vistaInicial = null; S.desdeAnalizar = false; activarVista(quiere); return; }
     if (S.vista === "variante") cargar();
   };
 
@@ -50,6 +52,10 @@
     } catch (e) { ok = false; datos = { error: "No se pudo contactar el servidor local. ¿Sigue corriendo?" }; }
     if (mio !== S.pedido) return;                                                   // llegó tarde: ya se pidió otro caso
     if (!ok) { mostrarVacio(datos.error || "Error desconocido del servidor."); return; }
+    /* Si el caso recién analizado no trae costos, se vuelve a la vista normal (voraz y enfoques). */
+    const volverAVistaNormal = S.desdeAnalizar && datos.sin_costos;
+    S.desdeAnalizar = false;
+    if (volverAVistaNormal) { activarVista("voraz"); return; }
     datos.__texto = estado.caso.texto;
     S.datos = datos;
     S.version = "completas";
@@ -105,12 +111,18 @@
     const razon = x.optimo_costo ? x.costo_real / x.optimo_costo : null;
     let t = stat("Costo total a pagar", num(x.costo_real), "auditando " + x.conservadas.map(esc).join(", "), true);
     t += x.optimo_costo !== null && x.optimo_costo !== undefined
-      ? statTexto("Mínimo real", num(x.optimo_costo), "comprobado por " + esc(x.optimo_metodo) + " · el voraz pagó " + dec(razon, 2) + " veces el mínimo")
+      ? statTexto("Mínimo real", num(x.optimo_costo), "comprobado por " + esc(String(x.optimo_metodo || "fuerza bruta").replace("categorías", "riesgos")) + " · el voraz pagó " + dec(razon, 2) + " veces el mínimo")
       : statTexto("Mínimo real", "no calculado", "hay más de 12 opciones y más de 16 riesgos");
     t += statTexto("Peor caso asegurado", "Nunca más de " + dec(x.cota, 2) + " veces el mínimo", "garantía teórica H(d) (Chvátal, 1979)");
     if (d.parte2) {
-      t += statTexto("Contra el voraz normal (Parte 2)", num(d.parte2.costo) + " <small>" + (d.parte2.costo > x.costo_real ? "→ " + num(x.costo_real) : "") + "</small>",
-        "el conjunto del voraz normal (" + d.parte2.tamano + " interacciones) costaría " + num(d.parte2.costo) + " con estos costos");
+      const interTxt = d.parte2.tamano === 1 ? " interacción" : " interacciones";
+      const comparo = d.parte2.costo > x.costo_real
+        ? "Con la regla de la Parte 2: " + num(d.parte2.costo) + ". Con esta: " + num(x.costo_real)
+        : d.parte2.costo < x.costo_real
+          ? "En este caso la otra regla salió más barata: " + num(d.parte2.costo) + " frente a " + num(x.costo_real)
+          : "Las dos reglas cuestan lo mismo: " + num(x.costo_real);
+      t += statTexto("Contra el voraz normal (Parte 2)", comparo,
+        "el conjunto del voraz normal (" + d.parte2.tamano + interTxt + ") cuesta " + num(d.parte2.costo) + " con estos costos");
     }
     if (S.version === "parciales" && d.completas.factible) {
       const dif = d.completas.costo_real - x.costo_real;
@@ -141,7 +153,7 @@
     // explicación del paso actual
     if (S.pos === 0) {
       $("#var-paso").innerHTML = '<div class="paso-var"><h4>Antes de empezar</h4><p>Hay ' + plural(r, "riesgo", "riesgos") + " por cubrir y " + plural(x.n_opciones, "opción", "opciones") +
-        " para auditar, cada una con su costo. Pulsa <b>›</b> o <b>Reproducir</b> para ver qué elige el voraz en cada paso.</p></div>";
+        " para auditar, cada una con su costo. Pulsa <b>›</b> o <b>Reproducir</b> para ver, paso a paso, qué elige el voraz y así gastar lo menos posible.</p></div>";
     } else {
       const p = x.pasos[S.pos - 1];
       const mejores = p.candidatas.map((c, i) => "<tr" + (i === 0 ? ' class="fila-elegida"' : "") + "><td>" + esc(c.opcion) + '</td><td class="num">' + num(c.costo) + '</td><td class="num">' + c.nuevas + '</td><td class="num"><b>' + dec(c.razon, 2) + "</b></td></tr>").join("");

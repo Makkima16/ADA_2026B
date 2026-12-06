@@ -28,7 +28,7 @@ Variables: n = etapas del caso, L = caracteres del archivo.
 
 import json
 from pathlib import Path
-from typing import List, Union
+from typing import List, Optional, Union
 
 from .resolver import InstanciaAceleracion
 
@@ -38,6 +38,12 @@ class ErrorDeLectura(ValueError):
 
 
 CAMPOS_PARTE1 = ("duracion_normal", "costo_aceleracion", "reduccion_tiempo_si_acelera")
+
+
+def solo_presupuesto_conjunto(parametros) -> bool:
+    """True si el caso trae el presupuesto conjunto de la Variante 2 y no el de la Parte 1."""
+    return (isinstance(parametros, dict) and "presupuesto_aceleracion_B" not in parametros
+            and "presupuesto_conjunto_aceleracion_y_auditoria" in parametros)
 
 
 def trae_datos(ruta: Union[str, Path]) -> bool:
@@ -60,6 +66,8 @@ def trae_datos(ruta: Union[str, Path]) -> bool:
     parametros, etapas = datos.get("parametros"), datos.get("etapas")
     if isinstance(parametros, dict) and "presupuesto_aceleracion_B" in parametros:
         return True
+    if solo_presupuesto_conjunto(parametros):   # caso propio de la Variante 2: no hay B para la Parte 1
+        return False
     return isinstance(etapas, list) and any(
         isinstance(e, dict) and any(c in e for c in CAMPOS_PARTE1) for e in etapas)
 
@@ -69,8 +77,12 @@ def _entero(valor, minimo: int = 0) -> bool:
     return isinstance(valor, int) and not isinstance(valor, bool) and valor >= minimo
 
 
-def leer_instancia(ruta: Union[str, Path]) -> InstanciaAceleracion:
-    """Lee un caso `.json` de la Parte 1.  T = O(n)."""
+def leer_instancia(ruta: Union[str, Path], presupuesto: Optional[int] = None) -> InstanciaAceleracion:
+    """Lee un caso `.json` de la Parte 1.  T = O(n).
+
+    Si se indica `presupuesto`, se usa como B y el archivo no necesita `presupuesto_aceleracion_B`
+    (así lee la Variante 2 los casos que solo traen el presupuesto conjunto).
+    """
     camino = Path(ruta)
     nombre = camino.stem
     if camino.suffix.lower() != ".json":
@@ -87,9 +99,11 @@ def leer_instancia(ruta: Union[str, Path]) -> InstanciaAceleracion:
         raise ErrorDeLectura("%s: el JSON debe ser un objeto con 'parametros' y 'etapas'" % nombre)
 
     parametros = datos.get("parametros")
-    if not isinstance(parametros, dict) or not _entero(parametros.get("presupuesto_aceleracion_B")):
+    if not isinstance(parametros, dict):
+        raise ErrorDeLectura("%s: falta 'parametros' o no es un objeto" % nombre)
+    B = parametros.get("presupuesto_aceleracion_B") if presupuesto is None else presupuesto
+    if not _entero(B):
         raise ErrorDeLectura("%s: falta 'parametros.presupuesto_aceleracion_B' o no es un entero >= 0" % nombre)
-    B = parametros["presupuesto_aceleracion_B"]
 
     etapas = datos.get("etapas")
     if not isinstance(etapas, list) or not etapas:

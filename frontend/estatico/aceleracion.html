@@ -23,7 +23,9 @@
         <a href="/">Inicio</a>
         <a href="/aceleracion" aria-current="page">Parte 1 · Aceleración</a>
         <a href="/auditoria">Parte 2 · Auditoría</a>
+        <a href="/conjunto">Variante 2 · Conjunto</a>
         <a href="/paralelo">Variante 3 · En paralelo</a>
+        <a href="/graficas">Gráficas</a>
         <a href="/aleatorios">Pruebas aleatorias</a>
       </nav>
       <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
@@ -144,11 +146,13 @@
     <div class="encabezado-seccion">
       <span class="num-paso" aria-hidden="true">2</span>
       <div>
-        <h2 id="titulo-enfoques">Cómo funciona cada enfoque</h2>
+        <h2 id="titulo-enfoques">Cómo funciona (opcional)</h2>
         <p class="ayuda-corta">Dos maneras de llegar a la misma respuesta: qué hace cada una y cuándo conviene</p>
       </div>
     </div>
 
+    <details class="plegable">
+      <summary>Abrir la explicación de los enfoques</summary>
     <div class="intro-explicacion">
       <p><strong>El problema.</strong> Tienes una cadena de etapas, una detrás de otra. Cada etapa <em>dura</em> un tiempo y se puede
         <em>acelerar</em> pagando un costo, y al acelerarla <em>ahorras</em> parte de ese tiempo. Solo hay un presupuesto <b>B</b>
@@ -229,6 +233,7 @@
         <li>Las dos tablas llegan al mismo resultado: ahorro 10, aceleradas E1 y E3.</li>
       </ul>
     </details>
+    </details>
 
   </section>
 
@@ -241,6 +246,8 @@
         <p class="ayuda-corta">Cómo se llena la tabla y qué etapas se aceleran para ahorrar lo máximo con el presupuesto</p>
       </div>
     </div>
+
+    <div class="avisos" id="avisos-tipo"></div>
 
     <div class="vacio" id="vacio">
       <div class="mini-tabla" aria-hidden="true">
@@ -255,7 +262,7 @@
     <div class="oculto" id="salida">
       <div class="barra-metodo" id="barra-enfoque-res">
         <div class="grupo-ing">
-          <span class="rotulo">Ver el resultado de</span>
+          <span class="rotulo">Cambiar las cifras de la respuesta</span>
           <div id="enfoques-res" role="group" aria-label="Enfoque del resultado">
             <button class="btn-ing" type="button" data-enf="presupuesto" aria-pressed="false">Por presupuesto <small>(tabla base)</small></button>
             <button class="btn-ing" type="button" data-enf="valor" aria-pressed="false">Por valor</button>
@@ -276,7 +283,7 @@
 
       <div class="barra-metodo" id="barra-enfoque">
         <div class="grupo-ing">
-          <span class="rotulo">Enfoque de la simulación (elige uno)</span>
+          <span class="rotulo">Cambiar la animación de abajo</span>
           <div id="enfoques" role="group" aria-label="Enfoque de la programación dinámica">
             <button class="btn-ing" type="button" data-enf="presupuesto" aria-pressed="false">Por presupuesto <small>(tabla base)</small></button>
             <button class="btn-ing" type="button" data-enf="valor" aria-pressed="false">Por valor</button>
@@ -340,9 +347,9 @@
                 <p class="nota" id="nota-tabla"></p>
               </div>
               <ul class="leyenda" aria-label="Leyenda" id="leyenda-tabla">
-                <li><span class="celda c-nuevo">7</span>conviene acelerar</li>
+                <li><span class="celda c-nuevo">7</span>recién calculada: conviene acelerar</li>
                 <li><span class="celda c-igual">4</span>igual que arriba</li>
-                <li><span class="celda c-mejoro">7</span>ahí convino acelerar</li>
+                <li><span class="celda c-mejoro">7</span>calculada antes: convino acelerar</li>
                 <li><span class="celda c-cubierto"></span>ya calculada</li>
                 <li><span class="celda c-pendiente">·</span>pendiente</li>
                 <li><span class="celda c-camino">7</span>camino de la solución</li>
@@ -389,6 +396,7 @@
 </div>
 
 <script src="/estatico/explicacion.js"></script>
+<script src="/estatico/tipo_caso.js"></script>
 <script src="/estatico/aceleracion.js"></script>
 </body>
 </html>

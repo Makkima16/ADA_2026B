@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 900 560">
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Variante 2, caso de la profesora: pérdida real vs cota teórica barriendo B</text>
+<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Las dos versiones de la auditoría; línea continua = pérdida real, discontinua = cota teórica</text>
+<rect x="95" y="82" width="770" height="396" fill="#fbfbfb" stroke="#cccccc"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="95.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">22</text>
+<line x1="95.00" y1="478.00" x2="865.00" y2="478.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="482.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0.0</text>
+<line x1="249.00" y1="478.00" x2="249.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="249.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">46</text>
+<line x1="95.00" y1="398.80" x2="865.00" y2="398.80" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="402.80" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">5.5</text>
+<line x1="403.00" y1="478.00" x2="403.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="403.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">70</text>
+<line x1="95.00" y1="319.60" x2="865.00" y2="319.60" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="323.60" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">11.0</text>
+<line x1="557.00" y1="478.00" x2="557.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="557.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">94</text>
+<line x1="95.00" y1="240.40" x2="865.00" y2="240.40" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="244.40" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">16.6</text>
+<line x1="711.00" y1="478.00" x2="711.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="711.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">118</text>
+<line x1="95.00" y1="161.20" x2="865.00" y2="161.20" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="165.20" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">22.1</text>
+<line x1="865.00" y1="478.00" x2="865.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="865.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">142</text>
+<line x1="95.00" y1="82.00" x2="865.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="86.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">27.6</text>
+<line x1="95.00" y1="478.00" x2="865.00" y2="478.00" stroke="#888888" stroke-width="1.20"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#888888" stroke-width="1.20"/>
+<text x="480.00" y="548.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333">Presupuesto conjunto B</text>
+<text x="24.00" y="280.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" transform="rotate(-90 24.00 280.00)">Pérdida de ahorro (unidades de tiempo)</text>
+<line x1="175.71" y1="377.57" x2="240.28" y2="277.13" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="240.28" y1="277.13" x2="304.85" y2="162.35" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="304.85" y1="162.35" x2="369.42" y2="148.00" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="369.42" y1="148.00" x2="433.99" y2="162.35" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="433.99" y1="162.35" x2="498.56" y2="162.35" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="498.56" y1="162.35" x2="563.13" y2="162.35" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="563.13" y1="162.35" x2="627.70" y2="162.35" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="627.70" y1="162.35" x2="692.27" y2="176.70" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="692.27" y1="176.70" x2="756.84" y2="162.35" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="756.84" y1="162.35" x2="821.42" y2="176.70" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="175.71" y1="463.65" x2="240.28" y2="478.00" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="240.28" y1="478.00" x2="304.85" y2="463.65" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="304.85" y1="463.65" x2="369.42" y2="463.65" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="369.42" y1="463.65" x2="433.99" y2="463.65" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="433.99" y1="463.65" x2="498.56" y2="463.65" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="498.56" y1="463.65" x2="563.13" y2="478.00" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="563.13" y1="478.00" x2="627.70" y2="463.65" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="627.70" y1="463.65" x2="692.27" y2="478.00" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="692.27" y1="478.00" x2="756.84" y2="463.65" stroke="#7D3C98" stroke-width="2.40"/>
+<line x1="756.84" y1="463.65" x2="821.42" y2="478.00" stroke="#7D3C98" stroke-width="2.40"/>
+<circle cx="175.71" cy="463.65" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="240.28" cy="478.00" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="304.85" cy="463.65" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="369.42" cy="463.65" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="433.99" cy="463.65" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="498.56" cy="463.65" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="563.13" cy="478.00" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="627.70" cy="463.65" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="692.27" cy="478.00" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="756.84" cy="463.65" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="821.42" cy="478.00" r="4.5" fill="#7D3C98" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="515.00" y1="257.00" x2="543.00" y2="257.00" stroke="#7D3C98" stroke-width="2.40"/>
+<text x="551.00" y="261.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Solo completas: pérdida real</text>
+<line x1="515.00" y1="279.00" x2="543.00" y2="279.00" stroke="#7D3C98" stroke-width="2.20" stroke-dasharray="7 5"/>
+<text x="551.00" y="283.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Solo completas: cota teórica</text>
+<line x1="111.14" y1="478.00" x2="175.71" y2="363.22" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="175.71" y1="363.22" x2="240.28" y2="248.43" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="240.28" y1="248.43" x2="304.85" y2="191.04" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="304.85" y1="191.04" x2="369.42" y2="191.04" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="369.42" y1="191.04" x2="433.99" y2="191.04" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="433.99" y1="191.04" x2="498.56" y2="205.39" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="498.56" y1="205.39" x2="563.13" y2="191.04" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="563.13" y1="191.04" x2="627.70" y2="205.39" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="627.70" y1="205.39" x2="692.27" y2="191.04" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="692.27" y1="191.04" x2="756.84" y2="205.39" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="756.84" y1="205.39" x2="821.42" y2="191.04" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<line x1="111.14" y1="478.00" x2="175.71" y2="463.65" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="175.71" y1="463.65" x2="240.28" y2="449.30" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="240.28" y1="449.30" x2="304.85" y2="449.30" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="304.85" y1="449.30" x2="369.42" y2="463.65" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="369.42" y1="463.65" x2="433.99" y2="449.30" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="433.99" y1="449.30" x2="498.56" y2="463.65" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="498.56" y1="463.65" x2="563.13" y2="449.30" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="563.13" y1="449.30" x2="627.70" y2="463.65" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="627.70" y1="463.65" x2="692.27" y2="449.30" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="692.27" y1="449.30" x2="756.84" y2="463.65" stroke="#B7791F" stroke-width="2.40"/>
+<line x1="756.84" y1="463.65" x2="821.42" y2="449.30" stroke="#B7791F" stroke-width="2.40"/>
+<circle cx="111.14" cy="478.00" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="175.71" cy="463.65" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="240.28" cy="449.30" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="304.85" cy="449.30" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="369.42" cy="463.65" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="433.99" cy="449.30" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="498.56" cy="463.65" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="563.13" cy="449.30" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="627.70" cy="463.65" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="692.27" cy="449.30" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="756.84" cy="463.65" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="821.42" cy="449.30" r="4.5" fill="#B7791F" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="515.00" y1="301.00" x2="543.00" y2="301.00" stroke="#B7791F" stroke-width="2.40"/>
+<text x="551.00" y="305.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Con parciales: pérdida real</text>
+<line x1="515.00" y1="323.00" x2="543.00" y2="323.00" stroke="#B7791F" stroke-width="2.20" stroke-dasharray="7 5"/>
+<text x="551.00" y="327.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Con parciales: cota teórica</text>
+</svg>

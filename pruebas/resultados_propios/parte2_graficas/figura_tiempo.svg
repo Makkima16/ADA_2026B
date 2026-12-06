@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 900 560">
 <rect width="900" height="560" fill="#ffffff"/>
 <text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Tiempo del voraz frente a n · r · min(n, r)</text>
-<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Mejor de 3 corridas; ejes logarítmicos; n = r en el caso aleatorio y r = 2n − 1 en el peor caso</text>
+<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Mediana de 7 corridas; ejes logarítmicos; n = r en el caso aleatorio y r = 2n − 1 en el peor caso</text>
 <rect x="95" y="82" width="775" height="396" fill="#fbfbfb" stroke="#cccccc"/>
 <line x1="134.63" y1="478.00" x2="134.63" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
 <text x="134.63" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^4</text>
@@ -14,44 +14,44 @@
 <text x="670.51" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^7</text>
 <line x1="849.13" y1="478.00" x2="849.13" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
 <text x="849.13" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^8</text>
-<line x1="95.00" y1="422.33" x2="870.00" y2="422.33" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="426.33" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0,1</text>
-<line x1="95.00" y1="323.31" x2="870.00" y2="323.31" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="327.31" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1</text>
-<line x1="95.00" y1="224.30" x2="870.00" y2="224.30" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="228.30" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10</text>
-<line x1="95.00" y1="125.28" x2="870.00" y2="125.28" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="129.28" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100</text>
+<line x1="95.00" y1="438.06" x2="870.00" y2="438.06" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="442.06" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0,1</text>
+<line x1="95.00" y1="340.42" x2="870.00" y2="340.42" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="344.42" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1</text>
+<line x1="95.00" y1="242.78" x2="870.00" y2="242.78" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="246.78" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10</text>
+<line x1="95.00" y1="145.14" x2="870.00" y2="145.14" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="149.14" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100</text>
 <line x1="95.00" y1="478.00" x2="870.00" y2="478.00" stroke="#888888" stroke-width="1.20"/>
 <line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#888888" stroke-width="1.20"/>
 <text x="482.50" y="548.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333">Trabajo teórico n · r · min(n, r)</text>
 <text x="24.00" y="280.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" transform="rotate(-90 24.00 280.00)">Tiempo (ms)</text>
-<line x1="117.32" y1="452.29" x2="278.63" y2="419.56" stroke="#2F6DB2" stroke-width="2.00"/>
-<line x1="278.63" y1="419.56" x2="439.95" y2="357.56" stroke="#2F6DB2" stroke-width="2.00"/>
-<line x1="439.95" y1="357.56" x2="534.31" y2="323.83" stroke="#2F6DB2" stroke-width="2.00"/>
-<line x1="534.31" y1="323.83" x2="601.26" y2="307.79" stroke="#2F6DB2" stroke-width="2.00"/>
-<line x1="601.26" y1="307.79" x2="762.58" y2="221.15" stroke="#2F6DB2" stroke-width="2.00"/>
-<circle cx="117.32" cy="452.29" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="278.63" cy="419.56" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="439.95" cy="357.56" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="534.31" cy="323.83" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="601.26" cy="307.79" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="762.58" cy="221.15" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="117.32" y1="452.65" x2="278.63" y2="416.59" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="278.63" y1="416.59" x2="439.95" y2="356.48" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="439.95" y1="356.48" x2="534.31" y2="322.26" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="534.31" y1="322.26" x2="601.26" y2="308.31" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="601.26" y1="308.31" x2="762.58" y2="217.31" stroke="#2F6DB2" stroke-width="2.00"/>
+<circle cx="117.32" cy="452.65" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="278.63" cy="416.59" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="439.95" cy="356.48" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="534.31" cy="322.26" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="601.26" cy="308.31" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="762.58" cy="217.31" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
 <line x1="109.00" y1="100.00" x2="137.00" y2="100.00" stroke="#2F6DB2" stroke-width="2.40"/>
 <text x="143.00" y="104.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Aleatorio (n = r)</text>
-<line x1="169.12" y1="417.32" x2="331.43" y2="333.97" stroke="#C0392B" stroke-width="2.00"/>
-<line x1="331.43" y1="333.97" x2="493.23" y2="278.37" stroke="#C0392B" stroke-width="2.00"/>
-<line x1="493.23" y1="278.37" x2="587.76" y2="230.36" stroke="#C0392B" stroke-width="2.00"/>
-<line x1="587.76" y1="230.36" x2="654.79" y2="167.69" stroke="#C0392B" stroke-width="2.00"/>
-<line x1="654.79" y1="167.69" x2="816.23" y2="107.28" stroke="#C0392B" stroke-width="2.00"/>
-<circle cx="169.12" cy="417.32" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="331.43" cy="333.97" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="493.23" cy="278.37" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="587.76" cy="230.36" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="654.79" cy="167.69" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="816.23" cy="107.28" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="169.12" y1="417.10" x2="331.43" y2="332.59" stroke="#C0392B" stroke-width="2.00"/>
+<line x1="331.43" y1="332.59" x2="493.23" y2="277.47" stroke="#C0392B" stroke-width="2.00"/>
+<line x1="493.23" y1="277.47" x2="587.76" y2="226.33" stroke="#C0392B" stroke-width="2.00"/>
+<line x1="587.76" y1="226.33" x2="654.79" y2="167.01" stroke="#C0392B" stroke-width="2.00"/>
+<line x1="654.79" y1="167.01" x2="816.23" y2="106.92" stroke="#C0392B" stroke-width="2.00"/>
+<circle cx="169.12" cy="417.10" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="331.43" cy="332.59" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="493.23" cy="277.47" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="587.76" cy="226.33" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="654.79" cy="167.01" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="816.23" cy="106.92" r="4.2" fill="#C0392B" stroke="#ffffff" stroke-width="1.2"/>
 <line x1="109.00" y1="122.00" x2="137.00" y2="122.00" stroke="#C0392B" stroke-width="2.40"/>
-<text x="143.00" y="126.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Peor caso (n = r, r = 2n − 1)</text>
-<line x1="126.45" y1="457.33" x2="838.55" y2="145.28" stroke="#777777" stroke-width="1.80" stroke-dasharray="6 4"/>
-<text x="862.00" y="106.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">Ajuste potencial: pendiente 0,79 (≤ 1)</text>
+<text x="143.00" y="126.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Peor caso (r = 2n − 1)</text>
+<line x1="126.45" y1="456.62" x2="838.55" y2="143.31" stroke="#777777" stroke-width="1.80" stroke-dasharray="6 4"/>
+<text x="862.00" y="466.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">Ajuste potencial: pendiente 0,80 (≤ 1)</text>
 </svg>

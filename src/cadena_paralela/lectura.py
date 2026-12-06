@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Tuple, Union
 
-from aceleracion.lectura import ErrorDeLectura
+from aceleracion.lectura import ErrorDeLectura, solo_presupuesto_conjunto
 from aceleracion.lectura import leer_instancia as leer_etapas
 
 from .ruta import ErrorDeCiclo, orden_topologico
@@ -50,7 +50,9 @@ def trae_datos(ruta: Union[str, Path]) -> bool:
             datos = json.load(f)
     except (OSError, ValueError):
         return True
-    return isinstance(datos, dict) and "flujo" in datos
+    if not isinstance(datos, dict) or "flujo" not in datos:
+        return False
+    return not solo_presupuesto_conjunto(datos.get("parametros"))   # esos casos son de la Variante 2
 
 
 def leer_instancia(ruta: Union[str, Path]) -> InstanciaDAG:

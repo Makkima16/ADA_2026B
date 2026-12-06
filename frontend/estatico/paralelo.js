@@ -22,6 +22,23 @@ const tiempo = (s) => (s < 1 ? (s * 1000).toFixed(3) + " ms" : s.toFixed(2) + " 
 
 async function analizar(texto, nombreCaso) {
   $("#banner-error").classList.add("oculto");
+  TipoCaso.limpiarAvisos("#avisos-tipo");
+  const tipo = TipoCaso.detectar(texto);
+  if (tipo && tipo.conjunto && !tipo.aceleracion) {
+    /* Solo trae el presupuesto conjunto (Variante 2): la Variante 3 no aplica y no se manda el pedido. */
+    TipoCaso.guardarCasoEnSesion(texto, nombreCaso);
+    TipoCaso.aviso("#avisos-tipo", {
+      texto: "Este caso usa un solo presupuesto para auditar y acelerar (Variante 2).",
+      href: "/conjunto?caso=sesion",
+      enlace: "Ábrelo en «Un presupuesto para todo»",
+      detalle: "El archivo trae parametros.presupuesto_conjunto_aceleracion_y_auditoria y no trae " +
+        "parametros.presupuesto_aceleracion_B; esta página resuelve la Variante 3, que necesita este último.",
+    });
+    $("#salida").classList.add("oculto");
+    $("#vacio").classList.remove("oculto");
+    $("#panel-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
   $("#calculando").classList.remove("oculto");
   $("#calculando").scrollIntoView({ behavior: "smooth", block: "center" });
   let respuesta, datos;
@@ -65,6 +82,7 @@ function mostrarError(mensaje) {
 }
 
 function leerArchivo(archivo) {
+  TipoCaso.limpiarAvisos("#avisos-tipo");
   if (!archivo) return;
   const lector = new FileReader();
   lector.onload = () => {
@@ -193,7 +211,7 @@ function cuadroActual() {
 
 /* ------------------------- dibujo del grafo ---------------------------- */
 
-const ANCHO = 96, ALTO = 70, SEP_X = 54, SEP_Y = 26, MARGEN = 20;
+const ANCHO = 140, ALTO = 70, SEP_X = 54, SEP_Y = 26, MARGEN = 20;
 
 function posiciones() {
   /* Una columna por nivel de precedencia; cada columna se centra en vertical. */
@@ -239,11 +257,14 @@ function dibujarGrafo(cuadro) {
     const duracion = r.t[i - 1] - (acelerada ? r.d[i - 1] : 0);
     const cx = pos[i].x + ANCHO / 2, y = pos[i].y;
     svg += '<g class="' + clases + '"><rect x="' + pos[i].x + '" y="' + y + '" width="' + ANCHO + '" height="' + ALTO + '" rx="12"/>' +
-      '<text class="id" x="' + cx + '" y="' + (y + 18) + '">' + nombre(i) + "</text>" +
+      '<text class="id" x="' + cx + '" y="' + (y + 18) + '">' + nombre(i) + (acelerada ? " · acelerada" : "") + "</text>" +
       '<text class="dur" x="' + cx + '" y="' + (y + 43) + '">' + duracion + "</text>" +
-      '<text class="cd" x="' + cx + '" y="' + (y + 60) + '">c' + r.c[i - 1] + " · d" + r.d[i - 1] + "</text></g>";
+      '<text class="cd" x="' + cx + '" y="' + (y + 60) + '">cuesta ' + r.c[i - 1] + " · ahorra " + r.d[i - 1] + "</text></g>";
   }
   $("#grafo").innerHTML = svg + "</svg>";
+  const zonaGrafo = $("#grafo");
+  $("#aviso-deslizar").classList.toggle("oculto",
+    zonaGrafo.scrollWidth <= zonaGrafo.clientWidth && zonaGrafo.scrollHeight <= zonaGrafo.clientHeight);
 }
 
 /* ------------------------- vistas y controles -------------------------- */
@@ -321,3 +342,12 @@ zona.addEventListener("drop", (e) => {
   leerArchivo(e.dataTransfer.files[0]);
 });
 cargarEjemplos();
+
+/* Si se llega desde otra página del visor, la dirección trae ?caso=sesion: el caso viene en sessionStorage. */
+(function cargarCasoDeOtraPagina() {
+  if (new URLSearchParams(location.search).get("caso") !== "sesion") return;
+  const guardado = TipoCaso.casoDeSesion();
+  if (!guardado) return;
+  $("#entrada-texto").value = guardado.texto;
+  analizar(guardado.texto, guardado.nombre);
+})();

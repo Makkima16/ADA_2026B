@@ -15,12 +15,14 @@
   const plural = (n, uno, varios) => num(n) + " " + (n === 1 ? uno : varios);
 
   const NOMBRES = ["Voraz base", "Esenciales", "Rareza", "Parejas", "Esenciales + rareza", "Esenciales + parejas", "Rareza + parejas", "Los tres (enfoque D)"];
-  const mostrar = (n) => (n === "Voraz base" ? "Voraz normal" : n);
+  const mostrar = (n) => (n === "Voraz base" ? "Voraz normal"
+    : n === "Los tres (enfoque D)" || n === "Todo junto" ? "Los tres juntos" : n);
   const FAMILIAS = { ralo: "Ralo", medio: "Medio", denso: "Denso" };
-  const REGIONES = [["B menor que D", "B menor que D <small>(conviene presupuesto)</small>"],
-    ["B igual a D", "B igual a D <small>(empate)</small>"], ["B mayor que D", "B mayor que D <small>(conviene valor)</small>"]];
+  const REGIONES = [["B menor que D", "B menor que D <small>(hay menos presupuesto que ahorro posible: conviene la tabla por presupuesto)</small>"],
+    ["B igual a D", "B igual a D <small>(empate: las dos tablas son del mismo tamaño)</small>"],
+    ["B mayor que D", "B mayor que D <small>(hay más presupuesto que ahorro posible: conviene la tabla por valor)</small>"]];
   const ENFOQUES_P2 = [["parte2_voraz", "Voraz base"], ["parte2_esenciales", "Esenciales"], ["parte2_rareza", "Rareza"], ["parte2_parejas", "Parejas"],
-    ["parte2_esenciales_rareza", "Esenciales + rareza"], ["parte2_esenciales_parejas", "Esenciales + parejas"], ["parte2_rareza_parejas", "Rareza + parejas"], ["parte2_todo", "Todo junto"]];
+    ["parte2_esenciales_rareza", "Esenciales + rareza"], ["parte2_esenciales_parejas", "Esenciales + parejas"], ["parte2_rareza_parejas", "Rareza + parejas"], ["parte2_todo", "Los tres juntos"]];
   const PRESETS_PD = {
     parecidos: { nmin: 5, nmax: 30, cmin: 1, cmax: 30, dmin: 1, dmax: 30, pct: 50 },
     costosgrandes: { nmin: 5, nmax: 30, cmin: 1000, cmax: 9999, dmin: 1, dmax: 9, pct: 50 },
@@ -143,7 +145,7 @@
         (hayTiempo ? '<td class="num">' + ms(c.tiempo_medio_s) + "</td>" : "") + "</tr>";
     });
     $("#p2-tabla").innerHTML = "<thead><tr><th>Método</th><th class=\"num\">Llega al mínimo</th><th class=\"num\">No llega</th><th class=\"num\">Mejor que el voraz normal</th>" +
-      "<th class=\"num\">Igual</th><th class=\"num\">Peor</th><th class=\"num\">Razón máxima</th><th class=\"num\">Pasa H(d)</th>" + (hayTiempo ? "<th class=\"num\">Tiempo medio</th>" : "") + "</tr></thead><tbody>" + filas + "</tbody>";
+      "<th class=\"num\">Igual</th><th class=\"num\">Peor</th><th class=\"num\">Razón máxima</th><th class=\"num\">Pasa la cota H(d)</th>" + (hayTiempo ? "<th class=\"num\">Tiempo medio</th>" : "") + "</tr></thead><tbody>" + filas + "</tbody>";
 
     const fams = Object.keys(d.por_familia).filter((f) => FAMILIAS[f]);
     let cab = "<thead><tr><th>Método</th>" + fams.map((f) => '<th class="num">' + FAMILIAS[f] + (d.casos_por_familia ? " <small>(" + num(d.casos_por_familia[f] || 0) + " casos)</small>" : "") + "</th>").join("") + "</tr></thead><tbody>";
@@ -174,7 +176,7 @@
     caja.classList.remove("oculto");
     $(idStats).innerHTML =
       stat("Casos", num(v.casos), v.con_parcial ? num(v.con_parcial) + " con opciones parciales; en " + num(v.con_depuracion) + " el voraz eligió la parcial y la completa de una misma interacción; se cobra solo la completa" : "una sola opción por interacción", true) +
-      (v.con_optimo ? stat("Llegó al mínimo real", num(v.optimo_ok) + " <small>de " + num(v.con_optimo) + "</small>", "razón máxima " + dec(v.razon_max, 2) + " · pasó de H(d): " + num(v.viola_cota))
+      (v.con_optimo ? stat("Llegó al mínimo real", num(v.optimo_ok) + " <small>de " + num(v.con_optimo) + "</small>", "razón máxima " + dec(v.razon_max, 2) + " · superó la cota H(d): " + num(v.viola_cota))
         : statTexto("Mínimo real", "no calculado", "hay más de 12 opciones y r > 16")) +
       stat("Más barata que " + contra, num(v.mas_barata) + " <small>de " + num(v.casos) + "</small>", "ahorro medio " + dec(v.ahorro_medio_pct, 0) + " % · igual en " + num(v.igual) + " · más cara en " + num(v.mas_cara));
   }
@@ -271,7 +273,7 @@
     $("#res-resumen").innerHTML = resumen;
   }
 
-  function dibujarCompleto(estado) {
+  function dibujarCompleto(estado, esCorridaNueva) {
     const e = estado.enfoques || {};
     const hayResultados = (estado.resumen || []).length > 0;
     hayCasos = (estado.casos || []).length > 0;
@@ -283,13 +285,14 @@
     } else {
       const errores = estado.resumen.filter((f) => f.resultado.indexOf("ERROR") === 0).length;
       const sin1 = (e.sin_parte1 || []).length, sin2 = (e.sin_parte2 || []).length;
-      mostrarResultados("Resultados de la última corrida guardada: las dos partes y la variante, con todos los enfoques",
+      mostrarResultados(esCorridaNueva ? "Resultados de esta corrida: las dos partes y la variante, con todos los enfoques"
+        : "Resultados de una corrida anterior (" + plural(e.casos || estado.casos.length, "caso", "casos") + ")",
         "<b>" + plural(e.casos || estado.casos.length, "caso", "casos") + "</b> probados con <span class=\"mono\">run_all.py</span>" +
         (sin1 || sin2 ? " · " + (sin1 ? plural(sin1, "caso sin Parte 1", "casos sin Parte 1") : "") + (sin1 && sin2 ? " y " : "") + (sin2 ? plural(sin2, "caso sin Parte 2", "casos sin Parte 2") : "") + " (no aplica, no es un error)" : "") +
         (errores ? " · <b>" + plural(errores, "fila con ERROR", "filas con ERROR") + "</b> (ver el caso en detalle)" : "") + ".");
       dibujarP1(e.parte1);
       dibujarP2(e.parte2);
-      dibujarVariante(e.variante, "#res-var", "#var-stats", "el J de la Parte 2");
+      dibujarVariante(e.variante, "#res-var", "#var-stats", "lo elegido en la Parte 2");
       dibujarVariante(e.variante_parcial, "#res-varp", "#varp-stats", "la versión solo completas");
     }
     dibujarSelector(estado);
@@ -347,7 +350,7 @@
     $("#al-subir").click();
   });
 
-  $("#al-probar").addEventListener("click", () => con($("#al-probar"), "Probando…", async () => dibujarCompleto(await pedir("/api/aleatorios/probar", {}))));
+  $("#al-probar").addEventListener("click", () => con($("#al-probar"), "Probando…", async () => dibujarCompleto(await pedir("/api/aleatorios/probar", {}), true)));
 
   document.addEventListener("click", async (ev) => {
     const caso = ev.target.closest(".al-ver-caso"), tr = ev.target.closest(".al-ver-traza");

@@ -1,0 +1,46 @@
+{
+  "algoritmo": "DP_Parte1_vs_B",
+  "semilla": 2026,
+  "parametro_fijo": {
+    "n": 200
+  },
+  "puntos": [
+    {
+      "tamano": 50,
+      "tiempo_s": 0.0032328570014215074,
+      "valor_teorico": 10000,
+      "cociente": 3.2328570014215076e-07
+    },
+    {
+      "tamano": 100,
+      "tiempo_s": 0.006685193999146577,
+      "valor_teorico": 20000,
+      "cociente": 3.3425969995732886e-07
+    },
+    {
+      "tamano": 200,
+      "tiempo_s": 0.013743985997280106,
+      "valor_teorico": 40000,
+      "cociente": 3.4359964993200266e-07
+    },
+    {
+      "tamano": 400,
+      "tiempo_s": 0.028998027002671733,
+      "valor_teorico": 80000,
+      "cociente": 3.624753375333967e-07
+    },
+    {
+      "tamano": 800,
+      "tiempo_s": 0.06092205700042541,
+      "valor_teorico": 160000,
+      "cociente": 3.807628562526588e-07
+    },
+    {
+      "tamano": 1600,
+      "tiempo_s": 0.1258890999997675,
+      "valor_teorico": 320000,
+      "cociente": 3.9340343749927345e-07
+    }
+  ],
+  "version": "f5456aa+cambios"
+}

@@ -10,7 +10,7 @@
 .ejemplo b { font-size: 17px; }
 .ejemplo span { font-size: 14px; color: var(--texto-2); }
 .plegable textarea { width: 100%; margin: 12px 0; }
-#zona-archivo { min-height: 0; padding: 22px; }
+#zona-archivo { min-height: 0; padding: 12px 16px; }
 .nota-estado { font-weight: 700; color: var(--ambar); }
 
 .ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
@@ -20,6 +20,8 @@
 .formula { margin-top: 8px; font: 650 15px var(--mono); color: var(--acento-tinta); background: var(--acento-suave); padding: 8px 12px; border-radius: 12px; }
 
 .tarjeta { display: flex; flex-direction: column; gap: 16px; }
+/* Las tarjetas se reparten el ancho: así no queda un hueco grande antes de «Diferencia». */
+.salida-paralelo .resumen { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 .vistas, .botones-paso { display: flex; flex-wrap: wrap; gap: 8px; }
 .vistas .btn-ing { border: 2px solid var(--primario); background: var(--panel); color: var(--tinta-int); }
 .vistas .btn-ing[aria-pressed="true"] { background: var(--primario); color: #fff; }
@@ -53,6 +55,6 @@
 .nodo text { text-anchor: middle; fill: var(--texto); font-family: var(--mono); }
 .nodo .id { font-size: 14px; font-weight: 800; }
 .nodo .dur { font-size: 22px; font-weight: 800; }
-.nodo .cd { font-size: 12px; fill: var(--texto-2); }
+.nodo .cd { font-size: 11px; fill: var(--texto-2); }
 
 .evidencia pre { white-space: pre-wrap; }

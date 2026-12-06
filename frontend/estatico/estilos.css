@@ -276,11 +276,11 @@ textarea {
 #salida { display: flex; flex-direction: column; gap: 20px; }
 .respuesta { grid-column: 1 / -1; font-size: 22px; line-height: 1.4; padding: 18px 22px; border-radius: 18px; background: var(--primario); color: #fff; }
 .respuesta:empty { display: none; }
-#resumen > .stat:last-child { grid-column: auto / -1; }
+#resumen > .stat:last-child { grid-column: span 2; }
 #var-salida:not(.oculto) { display: flex; flex-direction: column; gap: 20px; }
 .cuentas > summary { cursor: pointer; font-size: 17px; font-weight: 700; color: var(--texto-2); }
 .cuentas[open] > summary { margin-bottom: 14px; }
-.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .stat {
   background: var(--panel); box-shadow: var(--sombra); border-radius: 20px; padding: 16px 18px;
   display: flex; flex-direction: column; gap: 2px;
@@ -413,6 +413,8 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
   .cifras { grid-template-columns: 1fr; }
   .vp-listas { grid-template-columns: 1fr; }
   .stat.ancha { grid-column: span 1; }
+  .resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #resumen > .stat:last-child { grid-column: span 1; }
   .tarjeta-paso { position: static; max-width: none; }
   .paso-titulo { font-size: 30px; }
 }
@@ -494,6 +496,8 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
 
 /* Sección "Cómo funciona cada enfoque" (Parte 1 y Parte 2) */
 .panel-explicacion { gap: 22px; }
+.panel-explicacion > details.plegable { display: flex; flex-direction: column; gap: 18px; }
+.panel-explicacion > details.plegable > summary { font-size: 16px; }
 .intro-explicacion { display: flex; flex-direction: column; gap: 10px; max-width: 980px; font-size: 17px; color: var(--texto-2); }
 .intro-explicacion strong { color: var(--texto); }
 .cards-enfoque { display: grid; grid-template-columns: minmax(0, 980px); gap: 16px; }
@@ -615,3 +619,13 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
 .lista-pasos-var { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--texto-2); }
 .lista-pasos-var li { padding: 8px 12px; border-radius: 10px; background: var(--panel-2); }
 .lista-pasos-var li.actual { background: var(--acento-suave); font-weight: 650; color: var(--texto); }
+
+/* Avisos de tipo de caso (tipo_caso.js): visibles encima del resultado de cada página */
+.aviso { flex-wrap: wrap; }
+.aviso a { font-weight: 750; color: inherit; }
+.aviso details { flex-basis: 100%; }
+.aviso details summary { cursor: pointer; font-size: 14px; color: var(--texto-2); }
+.aviso details pre {
+  margin: 8px 0 0; font: 500 13px/1.5 var(--mono); color: var(--texto-2);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}

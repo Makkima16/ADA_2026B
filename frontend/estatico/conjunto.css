@@ -1,0 +1,69 @@
+/* Visor de la Variante 2 (presupuesto conjunto). Usa la paleta "Arena y oliva" de estilos.css. */
+
+#panel-resultado, .salida-conjunto { display: flex; flex-direction: column; gap: 20px; }
+.ejemplos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ejemplo {
+  cursor: pointer; display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 14px 18px;
+  border-radius: 16px; border: 2px solid var(--borde); background: var(--panel); color: var(--texto);
+}
+.ejemplo:hover { border-color: var(--primario); background: var(--primario-suave); }
+.ejemplo b { font-size: 17px; }
+.ejemplo span { font-size: 14px; color: var(--texto-2); }
+.plegable textarea { width: 100%; margin: 12px 0; }
+#zona-archivo { flex: none; min-height: 0; padding: 18px; }
+.nota-estado { font-weight: 700; color: var(--ambar); }
+
+.tarjeta h3 { font-size: 21px; font-weight: 750; }
+.tarjeta p { font-size: 16px; color: var(--texto-2); }
+.tarjeta p b { color: var(--texto); }
+
+/* Barra de presupuesto: cada tramo lleva su etiqueta y su cifra (no solo color). */
+.barra-presupuesto { display: flex; border-radius: 14px; overflow: hidden; min-height: 58px; background: var(--panel-2); }
+.segmento { display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 8px 12px; min-width: 0; overflow: hidden; }
+.segmento .titulo { font: 650 12px var(--sans); opacity: .9; white-space: nowrap; }
+.segmento .valor { font: 800 22px var(--mono); white-space: nowrap; }
+.seg-aud { background: var(--primario); color: #fff; }
+.seg-acel { background: var(--acento); color: var(--acento-tinta); }
+.seg-sobra { background: repeating-linear-gradient(135deg, var(--raya-1) 0 5px, var(--raya-2) 5px 10px); color: var(--texto-2); }
+.leyenda-barra { font-size: 15px; color: var(--texto-2); margin: 0; }
+.leyenda-barra b { color: var(--texto); }
+
+/* Paso 1: interacciones auditadas */
+.lista-auditoria { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.item-aud { font: 700 15px var(--mono); color: var(--tinta-int); background: var(--panel-2); border-radius: 999px; padding: 6px 14px; }
+
+/* Selector de versión (solo completas / con parciales) */
+.barra-version { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.barra-version .rotulo { font-size: 13px; font-weight: 700; color: var(--texto-2); }
+.barra-version .vistas { display: flex; flex-wrap: wrap; gap: 8px; }
+.barra-version .btn-ing { min-height: 40px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
+  border: 2px solid var(--primario); background: var(--panel); color: var(--tinta-int); }
+.barra-version .btn-ing[aria-pressed="true"] { background: var(--primario); color: #fff; }
+.barra-version .nota { font-size: 14px; }
+
+/* Sin solución */
+.sin-solucion h3 { font-size: 24px; font-weight: 800; color: #7E2E1A; }
+.sin-solucion p { font-size: 17px; }
+
+/* Tabla DP pequeña */
+.tabla-dp { border-collapse: collapse; font: 650 13px var(--mono); color: var(--texto); }
+.tabla-dp th, .tabla-dp td { border: 1px solid var(--borde); padding: 3px 8px; text-align: right; }
+.tabla-dp thead th { position: sticky; top: 0; background: var(--panel-2); }
+.tabla-dp tbody th { background: var(--panel-2); }
+.tabla-dp td.camino { background: var(--acento-suave); font-weight: 800; color: var(--exito-texto); }
+
+.cuerpo-formulas { display: flex; flex-direction: column; gap: 10px; }
+.cuerpo-formulas p { margin: 0; font-size: 16px; color: var(--texto-2); }
+.cuerpo-formulas p b { color: var(--texto); }
+.formula { font: 650 15px var(--mono); color: var(--acento-tinta); background: var(--acento-suave); padding: 8px 12px; border-radius: 12px; }
+
+.evidencia pre { white-space: pre-wrap; }
+
+/* La tabla de la programación dinámica grande se desliza dentro de su recuadro, sin ensanchar la página. */
+.desplazable { overflow: auto; max-width: 100%; }
+
+/* En pantallas anchas las cinco tarjetas del resultado caben en una sola fila (Duración no queda sola en otra fila). */
+@media (min-width: 1200px) {
+  #resumen { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #resumen > .stat:last-child { grid-column: auto; }
+}
