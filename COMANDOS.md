@@ -124,6 +124,8 @@ Imprime las etapas aceleradas, costo, ahorro, duración final, tiempo de la DP, 
 | `python3 frontend/servidor.py` | Raíz | Levanta el visor local en `http://127.0.0.1:8765`: **página de inicio** para elegir la Parte 1 (`/aceleracion`: tabla de la programación dinámica paso a paso, con caso por archivo `.json`, formulario o texto, y selector entre la tabla por presupuesto y la tabla por valor) o la Parte 2 (`/auditoria`, voraz): página para subir un caso (`.json` o `.txt`), crearlo en el formulario o pegarlo como texto y ver la decisión paso a paso con lenguaje no técnico. Incluye un botón de voraz normal y tres botones de ingredientes combinables (esenciales / rareza / parejas) que cambian todo el paso a paso, la comparación entre las ocho combinaciones, el porqué de cada elección y el cuadro de costo total. Opciones: `--puerto N`, `--no-abrir`. Detener con Ctrl+C. Solo librería estándar y un navegador. Herramienta de demostración: no es un entregable (ver `frontend/README.md`). |
 | `python3 frontend/fuerza_bruta_demo.py CASO [CASO ...]` | Raíz | Demostración de la fuerza bruta sobre uno o varios casos (`.json` o `.txt`): prueba las combinaciones por tamaño, muestra cuántas revisó de 2^n, el mínimo real, el tiempo y lo compara con el voraz. Solo con n ≤ 12; con más interacciones o si el caso no es factible avisa y no ejecuta. |
 
+El visor incluye además las páginas `/conjunto` (Variante 2) y `/graficas` (mediciones ya guardadas). Pruebas: `python3 -m pytest tests/test_visor_conjunto.py tests/test_visor_tipo_caso.py tests/test_visor_graficas.py` desde la raíz (la detección del tipo de caso usa `node` si está instalado).
+
 ## Validación de documentos
 
 | Comando | Ruta desde donde se ejecuta | Para qué sirve |

@@ -178,7 +178,14 @@ function actualizarRevision() {
     panel.textContent = "";
     return;
   }
-  if (!faltan.length) {
+  const sinRiesgos = [];
+  for (const fila of todasLasFilas()) if (!riesgosMarcados(fila).length) sinRiesgos.push(fila.dataset.j);
+  if (!faltan.length && sinRiesgos.length) {
+    panel.className = "estado-cobertura aviso";
+    panel.textContent = "Vista previa: todos los riesgos tienen quién los revise, pero " +
+      (sinRiesgos.length === 1 ? "la interacción " + sinRiesgos[0] + " no marca" : "las interacciones " + sinRiesgos.join(", ") + " no marcan") +
+      " ningún riesgo.";
+  } else if (!faltan.length) {
     panel.className = "estado-cobertura ok";
     panel.textContent = r === 1 ? "Vista previa: el riesgo ya tiene al menos una interacción que lo revisa." : "Vista previa: los " + r + " riesgos ya tienen al menos una interacción que los revisa.";
   } else {
@@ -260,6 +267,23 @@ async function pedir(ruta, texto, nombre) {
 
 async function analizar(texto, nombre, desdeFormulario) {
   ocultarError();
+  TipoCaso.limpiarAvisos("#avisos-tipo");
+  const tipo = TipoCaso.detectar(texto);
+  if (tipo && tipo.conjunto) {
+    /* Presupuesto conjunto (Variante 2): la auditoría sí corre, pero ese presupuesto queda fuera de esta página. */
+    TipoCaso.guardarCasoEnSesion(texto, nombre);
+    TipoCaso.aviso("#avisos-tipo", {
+      texto: "Este archivo tiene un presupuesto compartido de " + tipo.presupuestoConjunto +
+        " que esta pantalla no tiene en cuenta.",
+      href: "/conjunto?caso=sesion",
+      enlace: "Ver la página del presupuesto compartido",
+    });
+  }
+  if (tipo && tipo.ponderada) {
+    TipoCaso.aviso("#avisos-tipo", {
+      texto: "Este caso trae costos: el objetivo es gastar lo menos posible.",
+    });
+  }
   estado.caso = { texto: texto, nombre: nombre };             // lo usa la vista de la variante ponderada (variante.js)
   const { ok, datos } = await pedir("/api/resolver", texto, nombre);
   if (!ok) {
@@ -269,6 +293,8 @@ async function analizar(texto, nombre, desdeFormulario) {
   estado.res = datos;
   estado.pos = 0;
   dibujarSalida();
+  /* Con la variante ponderada se abre sola la vista de los costos, tras analizar. */
+  if (tipo && tipo.ponderada && window.pedirVariantePonderada) window.pedirVariantePonderada();
   if (window.alAnalizar) window.alAnalizar();                 // variante.js: actualiza la vista de la variante ponderada
   if (!window.vistaVariante || !window.vistaVariante()) {
     /* Se baja hasta el selector "Qué quieres ver" para que la variante ponderada quede a la vista. */
@@ -408,7 +434,7 @@ function dibujarSalida() {
   dibujarFuerzaBruta(res);
   dibujarComparacion(res);
   $("#slider-paso").max = totalPasos();
-  $("#texto-evidencia").textContent = res.texto_evidencia;
+  $("#texto-evidencia").textContent = res.texto_evidencia.replace(/Los tres \(enfoque D\)/g, "Los tres juntos");
   fijarPosicion(0);
 }
 
@@ -424,6 +450,7 @@ function dibujarResumen(res) {
   const ficha = (j) => '<span class="ficha-orden">' + nombreInteraccion(j) + "</span>";
   const orden = J.map(ficha).join(FLECHA);
   const conGarantia = estado.metodoRes === "" || estado.metodoRes === "e";
+  const minimoPorOtroMetodo = tieneOptimo && !(res.fuerza_bruta && res.fuerza_bruta.aplica);
 
   const tarjetas = [
     '<div class="stat destacada"><span class="clave">' + nombreCombinacion(estado.metodoRes) + ' · hay que auditar</span>' +
@@ -434,12 +461,12 @@ function dibujarResumen(res) {
     '<div class="stat"><span class="clave">Peor caso asegurado</span>' +
       (conGarantia
         ? '<span class="texto">Nunca más de ' + coma(res.cota, 2) + " veces el mínimo</span>" +
-          '<span class="pie">garantía teórica: H(' + d + ") ≈ " + coma(res.cota, 2) + "</span>"
+          '<span class="pie">garantía demostrada de este método</span>'
         : '<span class="texto">Ninguna garantía demostrada</span><span class="pie">no existe garantía matemática para este método; solo se ha medido</span>') + "</div>",
     '<div class="stat"><span class="clave">Mínimo real</span>' +
       (tieneOptimo
         ? '<span class="texto">' + res.optimo.length + (res.optimo.length === 1 ? " interacción" : " interacciones") + "</span>" +
-          '<span class="pie">' + res.optimo.map((j) => nombreInteraccion(j)).join(", ") + "</span>"
+          '<span class="pie">' + res.optimo.map((j) => nombreInteraccion(j)).join(", ") + (minimoPorOtroMetodo ? " · el mínimo se comprobó por otro método" : "") + "</span>"
         : '<span class="texto">No se calcula</span><span class="pie">el caso es demasiado grande para comprobarlo</span>') +
       "</div>",
     '<div class="stat"><span class="clave">Comparado con el mínimo</span>' +
@@ -475,7 +502,8 @@ function dibujarFuerzaBruta(res) {
     "<h3>Comprobación por fuerza bruta</h3>" +
     '<p class="nota">Prueba todas las combinaciones de interacciones, de a una, de a dos, de a tres… hasta que una cubre todos los riesgos. ' +
     "Es lenta, pero encuentra el mínimo real: sirve para comprobar al método rápido.</p>" +
-    '<div class="resumen-fb"><span><b>' + fb.optimo.length + "</b> interacciones: " +
+    '<div class="resumen-fb"><span><b>' + fb.optimo.length + "</b> " +
+    (fb.optimo.length === 1 ? "interacción" : "interacciones") + ": " +
     fb.optimo.map((j) => nombreInteraccion(j)).join(", ") + "</span>" +
     "<span>Revisó <b>" + fb.revisados + "</b> de <b>" + fb.total + "</b> combinaciones posibles (2<sup>" + res.n + "</sup>)</span>" +
     "<span>Tardó <b>" + coma(fb.tiempo_s * 1000, 3) + " ms</b></span>" +
@@ -550,22 +578,27 @@ function dibujarComparacion(res) {
   const minimo = cmp.optimo || res.optimo;
   const opt = minimo ? minimo.length : null;
   const orden = (J) => J.map((j) => nombreInteraccion(j)).join(" → ");
+  const dMax = res.S.reduce((a, f) => Math.max(a, f.length), 0);
 
   let filas = "";
+  const teoricos = [];
   for (const { clave, nombre } of COMBINACIONES) {
     const x = m[clave];
     const tam = x.J.length;
     filas += '<tr' + (clave === estado.metodoRes ? ' class="fila-elegida"' : "") + "><td>" + nombre + '</td><td class="num"><b>' + tam + "</b></td><td>" + orden(x.J) + "</td><td>" +
       (clave === "" ? "—" : veredicto(tam, base)) + "</td><td>" +
       (opt === null ? "—" : tam === opt ? "es el mínimo" : coma(tam / opt, 2) + " veces el mínimo") +
-      '</td><td class="num">' + msTexto(x.tiempo_s) + "</td><td>" + costoTeorico(clave) + "</td></tr>";
+      '</td><td class="num">' + msTexto(x.tiempo_s) + "</td></tr>";
+    teoricos.push("<b>" + nombre + "</b>: " + costoTeorico(clave));
   }
   if (opt !== null) {
     filas += '<tr class="optimo"><td>Mínimo real (' + (cmp.optimo ? "fuerza bruta" : "comprobación exacta por subconjuntos de riesgos") + ')</td><td class="num">' + opt + "</td><td>" + orden(minimo) +
-      '</td><td>—</td><td>—</td><td class="num">' + (cmp.optimo ? msTexto(cmp.tiempo_optimo_s) : "—") + "</td><td>" + (cmp.optimo ? "O(2^n·n·r)" : "—") + "</td></tr>";
+      '</td><td>—</td><td>—</td><td class="num">' + (cmp.optimo ? msTexto(cmp.tiempo_optimo_s) : "—") + "</td></tr>";
+    teoricos.push("<b>Mínimo real por fuerza bruta</b>: O(2^n·n·r)");
   } else {
-    filas += '<tr class="optimo"><td colspan="7">Mínimo real: no se calcula con más de 12 interacciones y más de 16 riesgos (comprobarlo tardaría demasiado). ' +
-      "Lo único que se sabe del mínimo es que no baja de " + cmp.cota_inferior + " (cota inferior ⌈r / d⌉).</td></tr>";
+    filas += '<tr class="optimo"><td colspan="6">Mínimo real: no se calcula con más de 12 interacciones y más de 16 riesgos (comprobarlo tardaría demasiado). ' +
+      "Lo único que se sabe del mínimo es que no baja de " + cmp.cota_inferior + ".</td></tr>";
+    teoricos.push("<b>Cota inferior del mínimo</b>: ⌈r / d⌉");
   }
 
   /* qué interacciones son esenciales y por qué */
@@ -584,7 +617,10 @@ function dibujarComparacion(res) {
     '<p class="nota">Las ocho combinaciones corren sobre el mismo caso. No reemplazan al voraz normal, que es la solución de la entrega. ' +
     "Abajo, con los botones de ingredientes de la simulación, puedes ver paso a paso cómo resuelve el caso cada una.</p>" +
     '<div style="overflow-x:auto"><table class="tabla-cmp"><thead><tr><th>Método</th><th class="num">Interacciones</th><th>En este orden</th>' +
-    "<th>Frente al voraz normal</th><th>Frente al mínimo</th><th class=\"num\">Tiempo</th><th>Costo teórico</th></tr></thead><tbody>" + filas + "</tbody></table></div>" +
+    "<th>Frente al voraz normal</th><th>Frente al mínimo</th><th class=\"num\">Tiempo</th></tr></thead><tbody>" + filas + "</tbody></table></div>" +
+    '<details class="plegable"><summary>Costo teórico de cada método (opcional)</summary><p class="nota-cmp">' + teoricos.join(" · ") +
+    ". La garantía del voraz normal y de las esenciales es H(d): nunca usan más de H(d) veces el mínimo, con d = " + dMax +
+    " en este caso (H(d) ≈ " + coma(res.cota, 2) + ").</p></details>" +
     '<p class="nota-cmp">' + textoEsenciales + "</p>";
 }
 
@@ -671,7 +707,7 @@ function razonEleccion(res, clave, k) {
     txt = "revisa " + nuevosTxt(cant) + " y la mejor de las otras, " + nombreInteraccion(otros[0].j) + ", solo " + otros[0].c + ". Ninguna otra pasa de " + otros[0].c + ".";
   } else {
     const emp = otros.filter((x) => x.c === cant).map((x) => nombreInteraccion(x.j));
-    txt = "empata en " + nuevosTxt(cant) + " con " + emp.join(", ") + "; se elige " + nombre + " por tener el menor número (desempate fijo).";
+    txt = "empata en " + nuevosTxt(cant) + " con " + emp.join(", ") + "; se elige " + nombre + " porque, si empatan, gana la primera de la lista.";
   }
   return '<p class="razon"><b>¿Por qué ' + nombre + " y no otra?</b> " + txt + "</p>";
 }
@@ -697,7 +733,7 @@ function explicacionPaso(res, clave, k) {
   const max = Math.max.apply(null, p.candidatos);
   const empatadas = p.candidatos.map((c, i) => (c === max ? i + 1 : 0)).filter((x) => x);
   return "<p>Se cuentan los riesgos nuevos que revisaría cada interacción. La que más revisa es <b>" + nombre + "</b> (" + max + ")." +
-    (empatadas.length > 1 ? " Hay empate entre " + empatadas.map((j) => nombreInteraccion(j)).join(", ") + ": gana la de menor índice." : "") +
+    (empatadas.length > 1 ? " Hay empate entre " + empatadas.map((j) => nombreInteraccion(j)).join(", ") + ": si empatan, gana la primera de la lista." : "") +
     "</p>" + candidatasTexto(res, p);
 }
 
@@ -1038,6 +1074,7 @@ function activarTab(nombre) {
 function elegirArchivo(archivo) {
   /* Lee el archivo en el navegador; el análisis lo hace el servidor con el lector del proyecto. */
   ocultarError();
+  TipoCaso.limpiarAvisos("#avisos-tipo");
   if (!archivo) return;
   if (!/\.(json|txt)$/i.test(archivo.name)) {
     mostrarError("El archivo debe ser .json o .txt.");
@@ -1163,6 +1200,12 @@ generarFilas();
 (function cargarCasoDeLasPruebasAleatorias() {
   const nombre = new URLSearchParams(location.search).get("caso");
   if (!nombre) return;
+  /* ?caso=sesion: el caso viene guardado en sessionStorage por otra página del visor. */
+  if (nombre === "sesion") {
+    const guardado = TipoCaso.casoDeSesion();
+    if (guardado) analizar(guardado.texto, guardado.nombre, false);
+    return;
+  }
   fetch("/api/aleatorios/caso?nombre=" + encodeURIComponent(nombre))
     .then((r) => r.json().then((d) => ({ ok: r.ok, d: d })))
     .then(({ ok, d }) => {

@@ -82,7 +82,7 @@ def ejemplos():
     lista = [
         {"nombre": "ejemplo_ramas", "titulo": "Falla por las ramas",
          "descripcion": "El método rápido gasta parte del presupuesto sin ganar nada y termina peor que lo posible", "texto": _texto_caso(buscar("ramas"))},
-        {"nombre": "ejemplo_razon", "titulo": "Falla por la razón d/c",
+        {"nombre": "ejemplo_razon", "titulo": "Falla al mirar solo cuánto ahorra por unidad de costo",
          "descripcion": "Dos etapas en fila: mirar solo el ahorro por unidad de costo lleva a elegir mal",
          "texto": _texto_caso(buscar("cualquiera"))},
     ]

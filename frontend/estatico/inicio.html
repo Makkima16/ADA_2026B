@@ -23,7 +23,7 @@
 
   <section class="presentacion" aria-labelledby="titulo-inicio">
     <h2 id="titulo-inicio">¿Qué quieres explicar hoy?</h2>
-    <p>Dos problemas y la variante de etapas en paralelo. Elige uno, carga un caso y míralo decidir paso a paso, con palabras sencillas.</p>
+    <p>Dos problemas de una misma cadena de trabajo —acelerar etapas y auditar riesgos— y sus tres variantes. Elige uno, carga un caso y míralo decidir paso a paso, con palabras sencillas.</p>
   </section>
 
   <main class="portales">
@@ -67,8 +67,32 @@
         <li>Sube, crea o pega un caso de interacciones y riesgos</li>
         <li>Mira qué decide el voraz en cada paso y por qué</li>
         <li>Compáralo con el mínimo real por fuerza bruta</li>
+        <li>Variante 1: la misma auditoría, pero con costos por interacción, para gastar lo menos posible</li>
       </ul>
       <span class="portal-entrar">Entrar a la auditoría
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="portal" href="/conjunto" aria-labelledby="v2-titulo">
+      <div class="portal-cab">
+        <span class="etiqueta-parte">Variante 2</span>
+        <span class="tecnica">Un solo presupuesto</span>
+      </div>
+      <div class="ilustracion" aria-hidden="true">
+        <svg width="220" height="80" viewBox="0 0 220 80" fill="none">
+          <rect x="14" y="28" width="96" height="26" rx="9" fill="var(--primario)"/>
+          <rect x="112" y="28" width="56" height="26" rx="9" fill="var(--acento)"/>
+          <rect x="170" y="28" width="36" height="26" rx="9" fill="none" stroke="var(--texto-2)" stroke-dasharray="6 5"/>
+        </svg>
+      </div>
+      <h3 id="v2-titulo">¿Y si el presupuesto es uno solo?</h3>
+      <p class="portal-texto">Auditar y acelerar comparten un mismo presupuesto: hay que decidir las dos cosas a la vez sin pasarse.</p>
+      <ul class="portal-lista">
+        <li>Sube un caso o abre uno ya preparado</li>
+        <li>Mira cómo se reparte el presupuesto entre auditar y acelerar</li>
+      </ul>
+      <span class="portal-entrar">Entrar al presupuesto conjunto
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -97,10 +121,34 @@
       </span>
     </a>
 
+    <a class="portal" href="/graficas" aria-labelledby="g-titulo">
+      <div class="portal-cab">
+        <span class="etiqueta-parte">Gráficas</span>
+        <span class="tecnica">Resultados del proyecto</span>
+      </div>
+      <div class="ilustracion" aria-hidden="true">
+        <svg width="200" height="90" viewBox="0 0 200 90" fill="none">
+          <rect x="15" y="40" width="28" height="40" rx="8" fill="var(--acento)"/>
+          <rect x="63" y="20" width="28" height="60" rx="8" fill="var(--primario-suave)"/>
+          <rect x="111" y="50" width="28" height="30" rx="8" fill="var(--acento)"/>
+          <rect x="159" y="30" width="28" height="50" rx="8" fill="var(--primario)"/>
+        </svg>
+      </div>
+      <h3 id="g-titulo">Ver las gráficas del proyecto</h3>
+      <p class="portal-texto">Las gráficas de los experimentos, listas para mirar sin cargar ningún caso.</p>
+      <ul class="portal-lista">
+        <li>Parte 1, Parte 2 y las variantes, con su explicación</li>
+        <li>Cada gráfica dice qué se midió y qué se encontró</li>
+      </ul>
+      <span class="portal-entrar">Entrar a las gráficas
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
     <a class="portal" href="/aleatorios" aria-labelledby="p3-titulo">
       <div class="portal-cab">
         <span class="etiqueta-parte">Pruebas</span>
-        <span class="tecnica">Casos al azar · Las tres partes</span>
+        <span class="tecnica">Casos al azar · Las dos partes y la variante</span>
       </div>
       <h3 id="p3-titulo">Generar y probar casos</h3>
       <p class="portal-texto">Crea casos al azar con los rangos que elijas y pruébalos al instante, con la traza de cada parte. No acumula nada: cada vez se reescriben las carpetas temporales.</p>

@@ -62,6 +62,8 @@ from auditoria.enfoques.comparacion.experimento import FAMILIAS  # noqa: E402
 from aceleracion.verificacion import N_MAX_FUERZA_BRUTA as N_MAX_FB_ACELERACION  # noqa: E402
 from aceleracion.verificacion import fuerza_bruta as fuerza_bruta_aceleracion  # noqa: E402
 import visor_paralelo  # noqa: E402  (Variante 3: etapas en paralelo; mismo directorio)
+import visor_conjunto  # noqa: E402  (Variante 2: presupuesto conjunto; mismo directorio)
+import visor_graficas  # noqa: E402  (página /graficas: lee resultados/mediciones/ y pruebas/; mismo directorio)
 from generacion_casos import carpetas as carpetas_temporales  # noqa: E402  (casos aleatorios y su prueba)
 from generacion_casos import generador as generador_casos  # noqa: E402
 from generacion_casos import probar as probar_casos  # noqa: E402
@@ -92,6 +94,13 @@ TIPOS_ESTATICOS = {
     "paralelo.html": "text/html; charset=utf-8",
     "paralelo.js": "application/javascript; charset=utf-8",
     "paralelo.css": "text/css; charset=utf-8",
+    "conjunto.html": "text/html; charset=utf-8",
+    "conjunto.js": "application/javascript; charset=utf-8",
+    "conjunto.css": "text/css; charset=utf-8",
+    "tipo_caso.js": "application/javascript; charset=utf-8",
+    "graficas.html": "text/html; charset=utf-8",
+    "graficas.js": "application/javascript; charset=utf-8",
+    "graficas.css": "text/css; charset=utf-8",
 }
 
 # Generar y probar casos aleatorios usa las mismas dos carpetas de la raíz: de a un pedido por vez.
@@ -104,6 +113,8 @@ PAGINAS = {
     "/auditoria": "index.html",
     "/aleatorios": "aleatorios.html",
     "/paralelo": "paralelo.html",
+    "/conjunto": "conjunto.html",
+    "/graficas": "graficas.html",
 }
 
 
@@ -377,10 +388,17 @@ class Visor(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802 (nombre que impone http.server)
         ruta = self.path.split("?", 1)[0].rstrip("/") or "/"
-        if ruta in PAGINAS:
+        if ruta == "/favicon.ico":
+            self.send_response(204)  # sin contenido: evita el error 404 del navegador
+            self.end_headers()
+        elif ruta in PAGINAS:
             self._servir_estatico(PAGINAS[ruta])
         elif ruta == "/api/paralelo/ejemplos":
             self._json(200, {"ejemplos": visor_paralelo.ejemplos()})
+        elif ruta == "/api/conjunto/ejemplos":
+            self._json(200, {"ejemplos": visor_conjunto.ejemplos()})
+        elif ruta == "/api/graficas":
+            self._json(200, visor_graficas.datos())
         elif ruta.startswith("/api/aleatorios/"):
             self._api_aleatorios_get(ruta)
         elif ruta.startswith("/index"):
@@ -407,6 +425,8 @@ class Visor(BaseHTTPRequestHandler):
             self._api_aceleracion(resolver=False)
         elif self.path == "/api/paralelo/resolver":
             self._api_paralelo()
+        elif self.path == "/api/conjunto/resolver":
+            self._api_conjunto()
         elif self.path == "/api/aleatorios/solo-voraz":
             self._api_experimento_auditoria()
         elif self.path == "/api/aleatorios/solo-pd":
@@ -684,6 +704,19 @@ class Visor(BaseHTTPRequestHandler):
         try:
             self._json(200, visor_paralelo.analizar(texto, _nombre_seguro(nombre)))
         except ValueError as e:  # errores de lectura, de ciclo o de tamaño
+            self._json(400, {"error": str(e)})
+        except OSError as e:
+            self._json(500, {"error": "no se pudo guardar el caso: %s" % e})
+
+    def _api_conjunto(self) -> None:
+        """Variante 2: lee el caso del presupuesto conjunto y lo resuelve (a* + DP, y el voraz para comparar)."""
+        pedido = self._leer_pedido()
+        if pedido is None:
+            return
+        texto, nombre, _ = pedido
+        try:
+            self._json(200, visor_conjunto.analizar(texto, _nombre_seguro(nombre)))
+        except ValueError as e:  # errores de lectura, de costos o de tamaño (los del módulo)
             self._json(400, {"error": str(e)})
         except OSError as e:
             self._json(500, {"error": "no se pudo guardar el caso: %s" % e})

@@ -22,6 +22,10 @@ El trabajo descrito aquí parte de la rama `integrante2-entrega-final`: conviene
 - `run_all.py` los lee para la Parte 1, la Parte 2 y la Variante 1; falta que ejecute las Variantes 2 y 3 sobre ellos.
 - En `variante_3.json` y `variante_4.json` (DAG que no son cadena) la Parte 1 trata las etapas como una cadena (por ejemplo, 127 → 99, cuando la ruta más larga sin acelerar es 69 y 75). Esa fila no describe el flujo: `run_all.py` debe marcarla o presentar la Variante 3.
 
+### Visor
+
+- El integrante 2 asume la página de gráficas (pendiente 4 de la tabla), acordado el 2026-12-05: no duplicarla.
+
 ## 2. Funciones que ya existen para conectar
 
 | Parte | Lectura | Resolución | Traza |

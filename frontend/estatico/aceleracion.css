@@ -47,6 +47,8 @@
 }
 .tcelda.c-pendiente { cursor: default; }
 .c-igual { background: var(--primario-suave); color: var(--texto-2); }
+/* Borde distinto al de «calculada antes»: no solo el color las diferencia. */
+.tcelda.c-nuevo, .leyenda .celda.c-nuevo { box-shadow: 0 3px 8px rgba(var(--sa), .35), inset 0 0 0 2px var(--acento-tinta); }
 .c-mejoro, .leyenda .celda.c-mejoro { background: var(--acento-suave); color: var(--texto); box-shadow: inset 0 0 0 2px var(--acento); }
 .c-camino { background: var(--primario); color: #fff; }
 .tcelda.c-ahora { background: var(--primario); color: #fff; box-shadow: 0 0 0 3px var(--acento-tinta); }

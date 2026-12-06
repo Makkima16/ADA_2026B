@@ -9,6 +9,14 @@ Sirve para explicar y defender el algoritmo con lenguaje entendible para cualqui
 El visor **no es un entregable** ni reemplaza las evidencias: las evidencias de la entrega salen de
 `resolver_caso` y de la traza de `src/auditoria/`. Está en el repositorio como herramienta de demostración.
 
+## Variante 2: presupuesto conjunto (`/conjunto`)
+
+Reparte un solo presupuesto: primero la auditoría de costo mínimo a* y con B − a* la programación dinámica; compara con auditar usando el voraz. El servidor (`visor_conjunto.py`) usa `leer_instancia_variante2`, `resolver_variante2` y `formatear_variante2`. Las demás páginas reconocen el tipo de archivo (`estatico/tipo_caso.js`) y enlazan a la página que corresponde. Pruebas en `tests/test_visor_conjunto.py` y `tests/test_visor_tipo_caso.py`.
+
+## Gráficas (`/graficas`)
+
+Muestra las mediciones ya guardadas (`resultados/mediciones/` y `pruebas/resultados_propios/parte2_graficas/`): tiempo medido contra la curva teórica, el cociente, la tabla de datos y la descarga de cada imagen (.svg y .png). No mide ni recalcula nada (`visor_graficas.py`). La Variante 1 todavía no tiene datos. Pruebas en `tests/test_visor_graficas.py`.
+
 ## Variante 3: etapas en paralelo (`/paralelo`)
 
 Se entra desde la página de inicio o con el selector de arriba. Carga un caso (`.json` con `flujo`, arrastrando, como texto o con los tres ejemplos: los dos contraejemplos de la heurística y el caso de la profesora) y muestra:
