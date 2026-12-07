@@ -1,0 +1,110 @@
+RESULTADOS - Variante 1: auditoría ponderada por costo
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:26
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/pd --salida pruebas/resultados_propios/pd
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/01_b_cero.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/03_nada_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/07_empates.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/11_limite_n12.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/12_n13_sin_fuerza_bruta.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/13_n20_b_moderado.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/15_n50_b_un_tercio.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/17_n200_b_enorme_base_no_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/19_n400_ninguna_tabla_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/20_valor_gana_n8_costos_enormes.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/21_valor_gana_n12_presupuesto_en_millones.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/24_valor_gana_n60_ahorro_unitario.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/26_valor_gana_n150_base_no_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/28_cruce_empate_b_igual_d.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/29_presupuesto_gana_n10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/31_presupuesto_gana_n40_b_un_cuarto.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/33_presupuesto_gana_n150.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/35_mezcla_d_cero_y_c_cero.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/40_valor_gana_base_si_cabe_n30.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/entrada_G3_mochila_20_nodos.json
+==============================================================================
+
+Caso: 01_b_cero
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 03_nada_cabe
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 07_empates
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 11_limite_n12
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 12_n13_sin_fuerza_bruta
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 13_n20_b_moderado
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 15_n50_b_un_tercio
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 17_n200_b_enorme_base_no_cabe
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 19_n400_ninguna_tabla_cabe
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 20_valor_gana_n8_costos_enormes
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 21_valor_gana_n12_presupuesto_en_millones
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 24_valor_gana_n60_ahorro_unitario
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 26_valor_gana_n150_base_no_cabe
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 28_cruce_empate_b_igual_d
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 29_presupuesto_gana_n10
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 31_presupuesto_gana_n40_b_un_cuarto
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 33_presupuesto_gana_n150
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 35_mezcla_d_cero_y_c_cero
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: 40_valor_gana_base_si_cabe_n30
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: entrada_G3_mochila_20_nodos
+  Versión: solo completas
+  Resultado: J=[1, 16, 6, 13] costo=27 | óptimo 26 | razón 1.0385 | H(d) 2.0833
+  Tiempo: 0.000037 s
+  Versión: con parciales
+  Resultado: J=[1, 16, 6, 23] costo=26 (E01 (completa), E16 (completa), E06 (completa), E03 (parcial)) | óptimo 24 | razón 1.0833 | H(d) 2.0833
+  Tiempo: 0.000042 s

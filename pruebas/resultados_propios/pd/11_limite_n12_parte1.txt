@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 11_limite_n12.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: 11_limite_n12.json
 ==============================================================================
 Caso: 11_limite_n12   (n = 12 etapas, B = 85)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [2, 3, 7, 8, 9, 10, 12]   (E02, E03, E07, E08, E09, E10, E12)
 Costo usado: 85 de B = 85
 Ahorro: 144
 Duración final: 161 (original 305)
-Tiempo de la DP: 0.000218 s
+Tiempo de la DP: 0.000229 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 144 (coincide)
 

@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 21_valor_gana_n12_presupuesto_en_millones.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: 21_valor_gana_n12_presupuesto_en_millones.json
 ==============================================================================
 AVISO: la tabla por presupuesto no cabe (278120024 celdas > límite 10000000); este caso se resolvió SOLO con la DP por valor (D = 36, 481 celdas).
 
@@ -8,7 +8,7 @@ Etapas aceleradas: [1, 2, 3, 4, 9]   (E01, E02, E03, E04, E09)
 Costo usado: 20995013 de B = 21393847
 Ahorro: 22
 Duración final: 45 (original 67)
-Tiempo de la DP por valor: 0.000063 s
+Tiempo de la DP por valor: 0.000064 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 22 (coincide)
 

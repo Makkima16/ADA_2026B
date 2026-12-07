@@ -1,0 +1,27 @@
+RESULTADOS - Parte 2: cobertura mínima de auditoría
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:26
+Python: 3.12.3
+Comando: python3 run_all.py --casos data/data-segunda-entrega/g3 --salida resultados/segunda_entrega
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_1.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_2.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_3.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_4.json
+==============================================================================
+
+Caso: variante_1
+  Versión: solución
+  Resultado: J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000 | H(d) 1.8333
+  Tiempo: 0.000020 s
+
+Caso: variante_2
+  Versión: solución
+  Resultado: J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000 | H(d) 2.0833
+  Tiempo: 0.000010 s
+
+Caso: variante_3
+  Versión: solución
+  Resultado: J=[1] (1 interacciones) | óptimo 1 | razón 1.0000 | H(d) 1.0000
+  Tiempo: 0.000010 s
+
+Caso: variante_4
+  Versión: solución
+  Resultado: J=[1] (1 interacciones) | óptimo 1 | razón 1.0000 | H(d) 1.0000
+  Tiempo: 0.000007 s

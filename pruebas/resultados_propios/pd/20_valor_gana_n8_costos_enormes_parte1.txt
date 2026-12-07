@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 20_valor_gana_n8_costos_enormes.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: 20_valor_gana_n8_costos_enormes.json
 ==============================================================================
 AVISO: la tabla por presupuesto no cabe (20392344 celdas > límite 10000000); este caso se resolvió SOLO con la DP por valor (D = 35, 324 celdas).
 
@@ -8,7 +8,7 @@ Etapas aceleradas: [1, 4, 5, 7]   (E01, E04, E05, E07)
 Costo usado: 2243555 de B = 2265815
 Ahorro: 26
 Duración final: 54 (original 80)
-Tiempo de la DP por valor: 0.000050 s
+Tiempo de la DP por valor: 0.000048 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 26 (coincide)
 

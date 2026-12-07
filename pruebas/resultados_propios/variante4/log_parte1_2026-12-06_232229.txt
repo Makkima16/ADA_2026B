@@ -1,0 +1,65 @@
+LOG DE EJECUCIÓN - Parte 1: aceleración de la cadena
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:29
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/variante4 --salida pruebas/resultados_propios/variante4
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante4/simulado_cruces.json
+==============================================================================
+
+[1/1] Caso: simulado_cruces
+  - parte1: A=[1, 2, 4, 5] costo=7 ahorro=33 duración 57 -> 24 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)] (0.000063 s)
+  - parte1_presupuesto: ahorro=33 costo=7 celdas=56 (0.000063 s)
+  - parte1_valor: ahorro=33 costo=7 celdas=336 (0.000108 s)
+
+--- Detalle del paso a paso (simulado_cruces_parte1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:29 | Archivo: simulado_cruces.json
+==============================================================================
+AVISO: el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)
+
+Caso: simulado_cruces   (n = 6 etapas, B = 7)
+
+Etapas aceleradas: [1, 2, 4, 5]   (A, B, D, E)
+Costo usado: 7 de B = 7
+Ahorro: 33
+Duración final: 24 (original 57)
+Tiempo de la DP: 0.000063 s
+Solución válida (costo <= B y sumas coherentes): sí
+Ahorro por fuerza bruta: 33 (coincide)
+
+Decisiones (de la última etapa a la primera):
+Etapa 6 (F): no se acelera (DP[6][7] = DP[5][7] = 33)
+Etapa 5 (E): acelerada, costo 1, ahorro 8; presupuesto restante 7 -> 6
+Etapa 4 (D): acelerada, costo 1, ahorro 9; presupuesto restante 6 -> 5
+Etapa 3 (C): no se acelera (DP[3][5] = DP[2][5] = 16)
+Etapa 2 (B): acelerada, costo 3, ahorro 10; presupuesto restante 5 -> 2
+Etapa 1 (A): acelerada, costo 2, ahorro 6; presupuesto restante 2 -> 0
+
+Tabla DP (ahorro máximo; fila i = primeras i etapas, columna b = presupuesto b):
+i=0: [0, 0, 0, 0, 0, 0, 0, 0]
+i=1: [0, 0, 6, 6, 6, 6, 6, 6]
+i=2: [0, 0, 6, 10, 10, 16, 16, 16]
+i=3: [0, 0, 6, 10, 10, 16, 18, 18]
+i=4: [0, 9, 9, 15, 19, 19, 25, 27]
+i=5: [0, 9, 17, 17, 23, 27, 27, 33]
+i=6: [0, 9, 17, 17, 23, 27, 29, 33]
+
+--- Detalle del paso a paso (simulado_cruces_parte1_enfoques.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:29 | Archivo: simulado_cruces.json
+==============================================================================
+Caso: simulado_cruces   (n = 6 etapas, B = 7, D = suma de ahorros = 47)
+
+Límite de celdas por tabla: 10000000
+
+DP por presupuesto (base): 56 celdas, cabe
+    etapas aceleradas [1, 2, 4, 5] | costo 7 de B = 7 | ahorro 33 | duración 57 -> 24 | tiempo 0.063 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 33 (coincide)
+DP por valor: 336 celdas, cabe
+    etapas aceleradas [1, 2, 4, 5] | costo 7 de B = 7 | ahorro 33 | duración 57 -> 24 | tiempo 0.108 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 33 (coincide)
+
+Las dos tablas dieron el mismo ahorro (33).
+Más rápida en este caso: DP por presupuesto. Menos celdas: DP por presupuesto.
+Solución del caso (la que se reporta en la evidencia de la Parte 1): DP por presupuesto (base).
+
+==============================================================================
+Fin de la ejecución: 1 caso(s), 0 error(es).

@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:38 | Archivo: 01_no_factible.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 01_no_factible.json
 ==============================================================================
 Caso: 01_no_factible   (n = 3 interacciones, r = 5 categorías)
 
