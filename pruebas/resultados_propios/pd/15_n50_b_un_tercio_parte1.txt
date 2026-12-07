@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: 15_n50_b_un_tercio.json
+Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 15_n50_b_un_tercio.json
 ==============================================================================
 Caso: 15_n50_b_un_tercio   (n = 50 etapas, B = 249)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [1, 2, 3, 5, 6, 8, 9, 10, 14, 17, 18, 19, 22, 23, 27, 31, 33,
 Costo usado: 249 de B = 249
 Ahorro: 786
 Duración final: 914 (original 1700)
-Tiempo de la DP: 0.003084 s
+Tiempo de la DP: 0.002769 s
 Solución válida (costo <= B y sumas coherentes): sí
 Fuerza bruta: no se corre (n > 12)
 

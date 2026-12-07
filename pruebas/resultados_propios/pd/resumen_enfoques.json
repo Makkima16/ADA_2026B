@@ -1,6 +1,6 @@
 {
- "version": "f337dc7",
- "fecha": "2026-12-06 22:02:30",
+ "version": "b65035c",
+ "fecha": "2026-12-06 22:36:45",
  "casos": 20,
  "parte1": {
   "parametros": {
@@ -33,9 +33,9 @@
     "corridas": 11,
     "celdas_presupuesto": 182109,
     "celdas_valor": 787803,
-    "tiempo_presupuesto": 0.049448442994616926,
-    "tiempo_valor": 0.10985585402522702,
-    "regla_mas_rapida": 10,
+    "tiempo_presupuesto": 0.045271930983290076,
+    "tiempo_valor": 0.1016222999751335,
+    "regla_mas_rapida": 11,
     "regla_valida": 11
    },
    "B igual a D": {
@@ -43,8 +43,8 @@
     "corridas": 2,
     "celdas_presupuesto": 7434,
     "celdas_valor": 7434,
-    "tiempo_presupuesto": 0.0018490229995222762,
-    "tiempo_valor": 0.0009027859923662618,
+    "tiempo_presupuesto": 0.0016162859974429011,
+    "tiempo_valor": 0.0008783410157775506,
     "regla_mas_rapida": 0,
     "regla_valida": 0
    },
@@ -53,8 +53,8 @@
     "corridas": 1,
     "celdas_presupuesto": 762817,
     "celdas_valor": 4154,
-    "tiempo_presupuesto": 0.17778280700440519,
-    "tiempo_valor": 0.0005447029980132356,
+    "tiempo_presupuesto": 0.16835482900205534,
+    "tiempo_valor": 0.0005055989895481616,
     "regla_mas_rapida": 1,
     "regla_valida": 1
    }
@@ -72,7 +72,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 3.3042000723071396e-05
+   "tiempo_medio_s": 3.199999628122896e-05
   },
   "Esenciales": {
    "clave": "e",
@@ -82,7 +82,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 3.389299672562629e-05
+   "tiempo_medio_s": 3.260100493207574e-05
   },
   "Rareza": {
    "clave": "r",
@@ -92,7 +92,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0001314069959335029
+   "tiempo_medio_s": 0.00011619800352491438
   },
   "Parejas": {
    "clave": "p",
@@ -102,7 +102,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.00017637100245337933
+   "tiempo_medio_s": 0.00016849600069690496
   },
   "Esenciales + rareza": {
    "clave": "er",
@@ -112,7 +112,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.00011580799764487892
+   "tiempo_medio_s": 0.00011212100798729807
   },
   "Esenciales + parejas": {
    "clave": "ep",
@@ -122,7 +122,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0001718620042083785
+   "tiempo_medio_s": 0.00016995899204630405
   },
   "Rareza + parejas": {
    "clave": "rp",
@@ -132,7 +132,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.000742264004657045
+   "tiempo_medio_s": 0.000673475005896762
   },
   "Los tres (enfoque D)": {
    "clave": "erp",
@@ -142,7 +142,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0007259139965754002
+   "tiempo_medio_s": 0.0006697880016872659
   },
   "instancias": 1,
   "con_optimo": 1,
@@ -211,6 +211,50 @@
   "igual": 0,
   "mas_cara": 0,
   "ahorro_medio_pct": 3.7037037037037033
+ },
+ "variante2": {
+  "casos": 1,
+  "con_solucion": 1,
+  "comparables": 1,
+  "con_perdida": 1,
+  "perdida_max": 1,
+  "filas": [
+   {
+    "caso": "entrada_G3_mochila_20_nodos",
+    "B": 100,
+    "a_estrella": 26,
+    "voraz": 27,
+    "ahorro": 56,
+    "perdida": 1
+   }
+  ]
+ },
+ "variante3": {
+  "casos": 1,
+  "con_optimo": 1,
+  "optimas": 1,
+  "brecha_max": 0,
+  "una_ruta_engana": 0,
+  "filas": [
+   {
+    "caso": "entrada_G3_mochila_20_nodos",
+    "n": 20,
+    "B": 72,
+    "original": 501,
+    "optimo": 446,
+    "heuristica": 446,
+    "promete": null,
+    "una_ruta": null
+   }
+  ]
+ },
+ "variante4": {
+  "casos": 0,
+  "con_optimo": 0,
+  "optimas": 0,
+  "brecha_max": 0,
+  "una_ruta_engana": 0,
+  "filas": []
  },
  "sin_parte1": [],
  "sin_parte2": [

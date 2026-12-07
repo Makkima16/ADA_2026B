@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: 29_presupuesto_gana_n10.json
+Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 29_presupuesto_gana_n10.json
 ==============================================================================
 Caso: 29_presupuesto_gana_n10   (n = 10 etapas, B = 41)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [1, 2, 3, 7, 8, 9]   (E01, E02, E03, E07, E08, E09)
 Costo usado: 33 de B = 41
 Ahorro: 157
 Duración final: 163 (original 320)
-Tiempo de la DP: 0.000099 s
+Tiempo de la DP: 0.000090 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 157 (coincide)
 

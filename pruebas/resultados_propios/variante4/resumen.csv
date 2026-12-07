@@ -1,8 +1,8 @@
 caso,parte,resultado,tiempo_s,traza
-simulado_cruces,parte1,"A=[1, 2, 4, 5] costo=7 ahorro=33 duración 57 -> 24 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]",0.000067,simulado_cruces_parte1.txt
-simulado_cruces,parte1_presupuesto,ahorro=33 costo=7 celdas=56,0.000067,simulado_cruces_parte1_enfoques.txt
-simulado_cruces,parte1_valor,ahorro=33 costo=7 celdas=336,0.000129,simulado_cruces_parte1_enfoques.txt
+simulado_cruces,parte1,"A=[1, 2, 4, 5] costo=7 ahorro=33 duración 57 -> 24 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]",0.000032,simulado_cruces_parte1.txt
+simulado_cruces,parte1_presupuesto,ahorro=33 costo=7 celdas=56,0.000032,simulado_cruces_parte1_enfoques.txt
+simulado_cruces,parte1_valor,ahorro=33 costo=7 celdas=336,0.000059,simulado_cruces_parte1_enfoques.txt
 simulado_cruces,parte2,no aplica: el caso no trae datos de la Parte 2,,
 simulado_cruces,variante1,no aplica: el caso no trae datos de la Parte 2,,
 simulado_cruces,variante2,no aplica: el caso no trae presupuesto conjunto,,
-simulado_cruces,variante4,"óptimo A=[1, 4, 5, 6] duración 37 -> 16 | heurística A=[1, 2, 4, 5] duración 22 (brecha 6) | mochila en una ruta: promete 12, el flujo dura 30",0.000307,simulado_cruces_variante4.txt
+simulado_cruces,variante4,"óptimo A=[1, 4, 5, 6] duración 37 -> 16 | heurística A=[1, 2, 4, 5] duración 22 (brecha 6) | mochila en una ruta: promete 12, el flujo dura 30",0.000332,simulado_cruces_variante4.txt

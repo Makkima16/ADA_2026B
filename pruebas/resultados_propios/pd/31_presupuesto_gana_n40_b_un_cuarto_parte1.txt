@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: 31_presupuesto_gana_n40_b_un_cuarto.json
+Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 31_presupuesto_gana_n40_b_un_cuarto.json
 ==============================================================================
 Caso: 31_presupuesto_gana_n40_b_un_cuarto   (n = 40 etapas, B = 120)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [1, 2, 3, 5, 6, 8, 9, 10, 15, 16, 18, 20, 21, 22, 28, 30, 31,
 Costo usado: 119 de B = 120
 Ahorro: 595
 Duración final: 725 (original 1320)
-Tiempo de la DP: 0.001223 s
+Tiempo de la DP: 0.001031 s
 Solución válida (costo <= B y sumas coherentes): sí
 Fuerza bruta: no se corre (n > 12)
 

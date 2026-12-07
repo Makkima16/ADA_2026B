@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 05_solo_parejas.json
+Versión del código: b65035c | Generado: 2026-12-06 22:36:38 | Archivo: 05_solo_parejas.json
 ==============================================================================
 Caso: 05_solo_parejas
 Voraz — traza de elecciones
@@ -22,7 +22,7 @@ Cobertura final (categoría -> interacción):
   categoría R14 (Riesgo 14) -> interacción E05
 Interacciones auditadas: [3, 4, 5] (3): E03, E04, E05
 Cubre todas las categorías: sí
-Tiempo: 0.000012 s
+Tiempo: 0.000011 s
 Óptimo (fuerza bruta): [1, 2] (2): E01, E02
 Razón voraz / óptimo: 1.5000
 Cota H(d): 2.7179
