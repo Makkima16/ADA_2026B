@@ -1,27 +1,27 @@
 {
- "version": "57f6aef",
- "fecha": "2026-12-06 23:22:29",
- "casos": 1,
+ "version": "db0cc6c",
+ "fecha": "2026-12-07 07:28:06",
+ "casos": 2,
  "parte1": {
   "parametros": {
-   "instancias": 1
+   "instancias": 2
   },
-  "hechas": 1,
+  "hechas": 2,
   "detenido_por_tiempo": false,
   "recomendado": {
-   "presupuesto": 1,
+   "presupuesto": 2,
    "valor": 0,
    "empate": 0,
    "ninguna": 0
   },
   "ambas": {
-   "corridas": 1,
-   "coinciden": 1
+   "corridas": 2,
+   "coinciden": 2
   },
   "fuerza_bruta": {
-   "comparadas": 1,
-   "presupuesto_ok": 1,
-   "valor_ok": 1
+   "comparadas": 2,
+   "presupuesto_ok": 2,
+   "valor_ok": 2
   },
   "no_corridas": {
    "presupuesto": 0,
@@ -29,14 +29,14 @@
   },
   "regiones": {
    "B menor que D": {
-    "casos": 1,
-    "corridas": 1,
-    "celdas_presupuesto": 25,
-    "celdas_valor": 105,
-    "tiempo_presupuesto": 2.6339999749325216e-05,
-    "tiempo_valor": 2.692099951673299e-05,
+    "casos": 2,
+    "corridas": 2,
+    "celdas_presupuesto": 50,
+    "celdas_valor": 220,
+    "tiempo_presupuesto": 3.674000618048012e-05,
+    "tiempo_valor": 4.448500112630427e-05,
     "regla_mas_rapida": 1,
-    "regla_valida": 1
+    "regla_valida": 2
    },
    "B igual a D": {
     "casos": 0,
@@ -75,12 +75,22 @@
   "filas": []
  },
  "variante3": {
-  "casos": 1,
-  "con_optimo": 1,
+  "casos": 2,
+  "con_optimo": 2,
   "optimas": 0,
-  "brecha_max": 5,
+  "brecha_max": 7,
   "una_ruta_engana": 0,
   "filas": [
+   {
+    "caso": "guia_sin_cruce_valores_propios",
+    "n": 4,
+    "B": 4,
+    "original": 38,
+    "optimo": 28,
+    "heuristica": 35,
+    "promete": null,
+    "una_ruta": null
+   },
    {
     "caso": "simulado_sin_cruce",
     "n": 4,
@@ -103,6 +113,7 @@
  },
  "sin_parte1": [],
  "sin_parte2": [
+  "guia_sin_cruce_valores_propios",
   "simulado_sin_cruce"
  ]
 }

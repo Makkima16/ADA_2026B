@@ -1,4 +1,4 @@
-Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: variante_4.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: variante_4.json
 ==============================================================================
 Caso: variante_4
 Variante 4: etapas en paralelo con cruces (n = 10, m = 16, B = 24)
@@ -11,7 +11,7 @@ Exacto (enumeración de subconjuntos)
   Duración final: 49 (ahorro 26)
   Ruta crítica final: E01 -> E02 -> E04 -> E06 -> E08 -> E10
   Comprobación de la solución: correcta
-  Tiempo: 0.005436 s
+  Tiempo: 0.005093 s
 
 Heurística (mejor d/c en la ruta crítica; sin garantía)
   Etapas aceleradas: E01, E02, E07, E08, E09, E10
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 52 (ahorro 23)
   Ruta crítica final: E01 -> E03 -> E05 -> E06 -> E09 -> E10
   Comprobación de la solución: correcta
-  Tiempo: 0.000076 s
+  Tiempo: 0.000072 s
 
 Brecha de la heurística (duración menos la óptima): 3
 
@@ -59,7 +59,7 @@ Sobre la ruta crítica sin acelerar
   Duración de esa ruta después: 42
   Duración del flujo completo: 49
   Ruta crítica del flujo: E01 -> E02 -> E04 -> E06 -> E08 -> E10
-  Tiempo: 0.000068 s
+  Tiempo: 0.000054 s
   La ruta promete 42, pero el flujo dura 49 (7 más): otra ruta quedó siendo la crítica.
 
 Sobre la ruta crítica final de la heurística
@@ -69,7 +69,7 @@ Sobre la ruta crítica final de la heurística
   Duración de esa ruta después: 40
   Duración del flujo completo: 53
   Ruta crítica del flujo: E01 -> E02 -> E04 -> E07 -> E08 -> E10
-  Tiempo: 0.000046 s
+  Tiempo: 0.000047 s
   La ruta promete 40, pero el flujo dura 53 (13 más): otra ruta quedó siendo la crítica.
 
 Rutas completas del flujo: 16

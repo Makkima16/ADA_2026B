@@ -1,25 +1,25 @@
 # Comparación de resultados
 
-Versión del código: 57f6aef · Generado: 2026-12-06 23:22:29 · Casos: 1
+Versión del código: db0cc6c · Generado: 2026-12-07 07:28:06 · Casos: 2
 
 El mínimo real (óptimo) de la Parte 2 y de la variante se calcula por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16; en la Parte 1 solo por fuerza bruta con n ≤ 12. Donde no se puede calcular aparece «—».
 
-No aplica la Parte 2 en 1 casos (no traen sus datos; se analizan solo con la otra parte): simulado_sin_cruce.
+No aplica la Parte 2 en 2 casos (no traen sus datos; se analizan solo con la otra parte): guia_sin_cruce_valores_propios, simulado_sin_cruce.
 
 ## Resumen
 
-- **Parte 1:** la DP coincidió con la fuerza bruta en 1 de 1 casos con n ≤ 12 (debe ser siempre: es exacta). La duración de la cadena bajó en promedio 17.8 % (entre 17.8 % y 17.8 %), usando en promedio el 100 % del presupuesto B.
-- **Variante 3:** la heurística fue óptima en 0 de 1 casos (brecha máxima 5).
+- **Parte 1:** la DP coincidió con la fuerza bruta en 2 de 2 casos con n ≤ 12 (debe ser siempre: es exacta). La duración de la cadena bajó en promedio 22.0 % (entre 17.8 % y 26.3 %), usando en promedio el 100 % del presupuesto B.
+- **Variante 3:** la heurística fue óptima en 0 de 2 casos (brecha máxima 7).
 
 ### Parte 1 — las dos tablas de la DP
 
-- **1 casos.** Las dos tablas cupieron en 1 y dieron el mismo ahorro en 1 (debe ser siempre: las dos son exactas).
+- **2 casos.** Las dos tablas cupieron en 2 y dieron el mismo ahorro en 2 (debe ser siempre: las dos son exactas).
 - **Solo por valor:** 0 casos (la tabla por presupuesto no cabe). **Ninguna cabe:** 0 (se informa que la tabla es demasiado grande).
-- **Contra la fuerza bruta (n ≤ 12), 1 casos:** por presupuesto acertó 1, por valor acertó 1.
+- **Contra la fuerza bruta (n ≤ 12), 2 casos:** por presupuesto acertó 2, por valor acertó 2.
 
 | Relación | Casos | Con las dos tablas | Celdas (presupuesto) | Celdas (valor) | Tiempo presupuesto (ms) | Tiempo valor (ms) | La de menos celdas fue más rápida |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| B menor que D | 1 | 1 | 25 | 105 | 0.026 | 0.027 | 1 de 1 |
+| B menor que D | 2 | 2 | 25 | 110 | 0.018 | 0.022 | 1 de 2 |
 | B igual a D | 0 | 0 | — | — | — | — | — |
 | B mayor que D | 0 | 0 | — | — | — | — | — |
 
@@ -34,13 +34,15 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | n | B | Tabla usada | Etapas aceleradas | Costo usado | Presupuesto usado | Ahorro DP | Ahorro fuerza bruta | ¿Coinciden? | Duración inicial → final | Reducción | Tiempo DP (ms) |
 | --- | ---: | ---: | :---: | --- | ---: | ---: | ---: | ---: | :---: | --- | ---: | ---: |
-| simulado_sin_cruce | 4 | 4 | presupuesto | [3] | 4 | 100 % | 8 | 8 | sí | 45 → 37 | 17.8 % | 0.026 |
+| guia_sin_cruce_valores_propios | 4 | 4 | presupuesto | [3] | 4 | 100 % | 10 | 10 | sí | 38 → 28 | 26.3 % | 0.023 |
+| simulado_sin_cruce | 4 | 4 | presupuesto | [3] | 4 | 100 % | 8 | 8 | sí | 45 → 37 | 17.8 % | 0.014 |
 
 ## Variante 3 — Etapas en paralelo
 
 | Caso | n | m | B | Sin acelerar | Óptimo | Heurística | Brecha | Exacto (ms) | Heurística (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| simulado_sin_cruce | 4 | 4 | 4 | 45 | 37 | 42 | 5 | 0.028 | 0.033 |
+| guia_sin_cruce_valores_propios | 4 | 4 | 4 | 38 | 28 | 35 | 7 | 0.026 | 0.024 |
+| simulado_sin_cruce | 4 | 4 | 4 | 45 | 37 | 42 | 5 | 0.024 | 0.022 |
 
 ### Parte 1 — DP por presupuesto y por valor, caso por caso
 
@@ -48,6 +50,7 @@ Las dos tablas son exactas: cuando las dos caben deben dar el mismo ahorro. «Ce
 
 | Caso | n | B | D | Celdas presupuesto | Celdas valor | Ahorro presupuesto | Ahorro valor | ¿Coinciden? | Tiempo presupuesto (ms) | Tiempo valor (ms) | Solución del caso |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | --- |
-| simulado_sin_cruce | 4 | 4 | 20 | 25 | 105 | 8 | 8 | sí | 0.026 | 0.027 | por presupuesto |
+| guia_sin_cruce_valores_propios | 4 | 4 | 22 | 25 | 115 | 10 | 10 | sí | 0.023 | 0.023 | por presupuesto |
+| simulado_sin_cruce | 4 | 4 | 20 | 25 | 105 | 8 | 8 | sí | 0.014 | 0.022 | por presupuesto |
 
 

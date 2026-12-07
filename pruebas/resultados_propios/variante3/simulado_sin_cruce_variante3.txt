@@ -1,4 +1,4 @@
-Versión del código: 57f6aef | Generado: 2026-12-06 23:22:29 | Archivo: simulado_sin_cruce.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: simulado_sin_cruce.json
 ==============================================================================
 Caso: simulado_sin_cruce
 Variante 3: etapas en paralelo (n = 4, m = 4, B = 4)
@@ -11,7 +11,7 @@ Exacto (enumeración de subconjuntos)
   Duración final: 37 (ahorro 8)
   Ruta crítica final: A -> B -> C -> D
   Comprobación de la solución: correcta
-  Tiempo: 0.000028 s
+  Tiempo: 0.000024 s
 
 Heurística (mejor d/c en la ruta crítica; sin garantía)
   Etapas aceleradas: B
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 42 (ahorro 3)
   Ruta crítica final: A -> B -> C -> D
   Comprobación de la solución: correcta
-  Tiempo: 0.000033 s
+  Tiempo: 0.000022 s
 
 Brecha de la heurística (duración menos la óptima): 5
 

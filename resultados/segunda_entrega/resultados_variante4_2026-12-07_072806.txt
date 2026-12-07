@@ -1,0 +1,12 @@
+RESULTADOS - Variante 4: ramas que se cruzan
+Versión del código: db0cc6c
+Fecha: 2026-12-07 07:28:06
+Python: 3.12.3
+Comando: python3 run_all.py --casos data/data-segunda-entrega/g3 --salida resultados/segunda_entrega
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_1.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_2.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_3.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_4.json
+==============================================================================
+
+Caso: variante_4
+  Versión: solución
+  Resultado: óptimo A=[1, 5, 7, 9, 10] duración 75 -> 49 | heurística A=[1, 2, 7, 8, 9, 10] duración 52 (brecha 3) | mochila en una ruta: promete 42, el flujo dura 49
+  Tiempo: 0.005165 s
