@@ -94,7 +94,13 @@ python3 probar_aleatorios.py                                               # cas
 python3 frontend/servidor.py                                               # visor local (abre el navegador)
 ```
 
-`run_all.py` admite `--partes parte1 parte2 variante variante2 variante3 variante4` (por defecto, todas) y `--sin-enfoques`. `--casos` acepta varias carpetas a la vez (los nombres de los casos no se pueden repetir). Al ejecutarlo desde una terminal abre el visor al terminar en la página `/resultados`, con el resultado, el tiempo y la traza de cada caso de esa corrida (Ctrl+C para cerrarlo); se evita con `--sin-visor` y el puerto se cambia con `--puerto`.
+`run_all.py` admite `--partes parte1 parte2 variante variante2 variante3 variante4` (por defecto, todas) y `--sin-enfoques`. `--casos` acepta varias carpetas a la vez (los nombres de los casos no se pueden repetir).
+
+**Resultados y logs.** Al terminar escribe en la carpeta de salida, por cada parte ejecutada, `resultados_<parte>_<fecha>.txt` (respuesta final y tiempo) y `log_<parte>_<fecha>.txt` (versión, comando, archivos leídos y el paso a paso de cada caso); si se ejecutó más de una parte, además `resultados_y_logs_<fecha>.zip` con las carpetas `resultados/` y `logs/`. La terminal imprime la carpeta y los nombres. En el visor, cada ejecución en la página de una parte o variante guarda esos dos archivos en `ejecuciones/<parte>_<fecha>/` (con una copia del caso en `entrada/`) y muestra la ruta en pantalla. En la página de pruebas aleatorias, el zip queda en `pruebas/resultados_temporales/` y se copia a `ejecuciones/aleatorios_<fecha>/`. Para correr datos nuevos sin pisar las evidencias, usar otra salida:
+
+```
+python3 run_all.py --casos CARPETA_CON_LOS_DATOS --salida salida_prueba/
+```
 
 ## Casos de control
 

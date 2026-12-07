@@ -16,7 +16,7 @@ sys.path.insert(0, str(RAIZ / "src"))
 
 import servidor  # noqa: E402
 
-PAGINAS = ["/", "/resultados", "/aceleracion", "/auditoria", "/ponderada", "/conjunto", "/paralelo", "/cruces",
+PAGINAS = ["/", "/aceleracion", "/auditoria", "/ponderada", "/conjunto", "/paralelo", "/cruces",
            "/graficas", "/aleatorios"]
 
 

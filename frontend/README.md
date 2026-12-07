@@ -245,6 +245,6 @@ solo cuenta lo que revisó.
   puerto libre y compara contra la DP y la fuerza bruta). El dibujo en el navegador no tiene pruebas automáticas; el visor
   de la Parte 2 se probó con un barrido de casos aleatorios en el navegador. La lógica de los algoritmos está cubierta por `tests/`.
 
-## Página de resultados (`/resultados`)
+## Resultados y logs
 
-Muestra, caso por caso, el resultado, el tiempo y la traza que `run_all.py` dejó en la carpeta de salida. `run_all.py` la abre al terminar; también se puede abrir con `python3 frontend/servidor.py --resultados CARPETA --pagina /resultados`.
+En el visor, cada ejecución en la página de una parte o variante guarda esos dos archivos en `ejecuciones/<parte>_<fecha>/` (con una copia del caso en `entrada/`) y muestra la ruta en pantalla. La lógica está en `estatico/guardar.js`, `POST /api/guardar/<parte>` y `generacion_casos/probar.py` (llama a `run_all.py`). En `/aleatorios` los archivos y el zip quedan en `pruebas/resultados_temporales/`, y el zip se copia además a `ejecuciones/aleatorios_<fecha>/`, que no se vacía.
