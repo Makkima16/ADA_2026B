@@ -1,6 +1,6 @@
 # Comparación de resultados
 
-Versión del código: f337dc7 · Generado: 2026-12-06 22:02:30 · Casos: 1
+Versión del código: b65035c · Generado: 2026-12-06 22:36:31 · Casos: 1
 
 El mínimo real (óptimo) de la Parte 2 y de la variante se calcula por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16; en la Parte 1 solo por fuerza bruta con n ≤ 12. Donde no se puede calcular aparece «—».
 
@@ -19,7 +19,7 @@ No aplica la Parte 2 en 1 casos (no traen sus datos; se analizan solo con la otr
 
 | Relación | Casos | Con las dos tablas | Celdas (presupuesto) | Celdas (valor) | Tiempo presupuesto (ms) | Tiempo valor (ms) | La de menos celdas fue más rápida |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| B menor que D | 1 | 1 | 56 | 336 | 0.067 | 0.129 | 1 de 1 |
+| B menor que D | 1 | 1 | 56 | 336 | 0.032 | 0.059 | 1 de 1 |
 | B igual a D | 0 | 0 | — | — | — | — | — |
 | B mayor que D | 0 | 0 | — | — | — | — | — |
 
@@ -34,13 +34,13 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | n | B | Tabla usada | Etapas aceleradas | Costo usado | Presupuesto usado | Ahorro DP | Ahorro fuerza bruta | ¿Coinciden? | Duración inicial → final | Reducción | Tiempo DP (ms) |
 | --- | ---: | ---: | :---: | --- | ---: | ---: | ---: | ---: | :---: | --- | ---: | ---: |
-| simulado_cruces | 6 | 7 | presupuesto | [1, 2, 4, 5] | 7 | 100 % | 33 | 33 | sí | 57 → 24 | no es cadena | 0.067 |
+| simulado_cruces | 6 | 7 | presupuesto | [1, 2, 4, 5] | 7 | 100 % | 33 | 33 | sí | 57 → 24 | no es cadena | 0.032 |
 
 ## Variante 4 — Ramas que se cruzan
 
 | Caso | n | m | B | Sin acelerar | Óptimo | Heurística | Brecha | Exacto (ms) | Heurística (ms) | Mochila 1 ruta: promete | Mochila 1 ruta: flujo |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| simulado_cruces | 6 | 8 | 7 | 37 | 16 | 22 | 6 | 0.254 | 0.053 | 12 | 30 |
+| simulado_cruces | 6 | 8 | 7 | 37 | 16 | 22 | 6 | 0.279 | 0.053 | 12 | 30 |
 
 ### Parte 1 — DP por presupuesto y por valor, caso por caso
 
@@ -48,6 +48,6 @@ Las dos tablas son exactas: cuando las dos caben deben dar el mismo ahorro. «Ce
 
 | Caso | n | B | D | Celdas presupuesto | Celdas valor | Ahorro presupuesto | Ahorro valor | ¿Coinciden? | Tiempo presupuesto (ms) | Tiempo valor (ms) | Solución del caso |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | --- |
-| simulado_cruces | 6 | 7 | 47 | 56 | 336 | 33 | 33 | sí | 0.067 | 0.129 | por presupuesto |
+| simulado_cruces | 6 | 7 | 47 | 56 | 336 | 33 | 33 | sí | 0.032 | 0.059 | por presupuesto |
 
 

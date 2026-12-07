@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:00:22 | Archivo: entrada_G3_mochila_20_nodos.json
+Versión del código: b65035c | Generado: 2026-12-06 22:34:31 | Archivo: entrada_G3_mochila_20_nodos.json
 ==============================================================================
 Caso: entrada_G3_mochila_20_nodos   (n = 20 etapas, B = 72)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [2, 3, 4, 6, 8, 12]   (E02, E03, E04, E06, E08, E12)
 Costo usado: 72 de B = 72
 Ahorro: 55
 Duración final: 446 (original 501)
-Tiempo de la DP: 0.000372 s
+Tiempo de la DP: 0.000730 s
 Solución válida (costo <= B y sumas coherentes): sí
 Fuerza bruta: no se corre (n > 12)
 

@@ -1,6 +1,6 @@
-Commit: f337dc7
+Commit: b65035c
 Cambios sin commit en src/ o run_all.py: no
-Fecha: 2026-12-06 22:00:22
+Fecha: 2026-12-06 22:34:31
 Python: 3.12.3
 Comando: python3 run_all.py --casos casos/ --salida resultados/ --mediciones
 Casos: 1

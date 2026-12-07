@@ -7,40 +7,40 @@
   "puntos": [
     {
       "tamano": 20,
-      "tiempo_s": 0.002295702011906542,
+      "tiempo_s": 0.0022670280013699085,
       "valor_teorico": 10000,
-      "cociente": 2.295702011906542e-07
+      "cociente": 2.2670280013699085e-07
     },
     {
       "tamano": 40,
-      "tiempo_s": 0.004529518002527766,
+      "tiempo_s": 0.00447274099860806,
       "valor_teorico": 20000,
-      "cociente": 2.264759001263883e-07
+      "cociente": 2.23637049930403e-07
     },
     {
       "tamano": 80,
-      "tiempo_s": 0.00937528999929782,
+      "tiempo_s": 0.009224795998306945,
       "valor_teorico": 40000,
-      "cociente": 2.343822499824455e-07
+      "cociente": 2.3061989995767362e-07
     },
     {
       "tamano": 160,
-      "tiempo_s": 0.01942426699679345,
+      "tiempo_s": 0.019041464998736046,
       "valor_teorico": 80000,
-      "cociente": 2.428033374599181e-07
+      "cociente": 2.380183124842006e-07
     },
     {
       "tamano": 320,
-      "tiempo_s": 0.04079438799817581,
+      "tiempo_s": 0.04009187199699227,
       "valor_teorico": 160000,
-      "cociente": 2.549649249885988e-07
+      "cociente": 2.505741999812017e-07
     },
     {
       "tamano": 640,
-      "tiempo_s": 0.08823076300905086,
+      "tiempo_s": 0.0865647590107983,
       "valor_teorico": 320000,
-      "cociente": 2.7572113440328395e-07
+      "cociente": 2.705148719087447e-07
     }
   ],
-  "version": "f337dc7"
+  "version": "b65035c"
 }

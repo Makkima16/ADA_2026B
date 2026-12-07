@@ -1,59 +1,59 @@
 caso,parte,resultado,tiempo_s,traza
-variante_1,parte1,A=[] costo=0 ahorro=0 duración 90 -> 90,0.000025,variante_1_parte1.txt
-variante_1,parte1_presupuesto,ahorro=0 costo=0 celdas=11,0.000025,variante_1_parte1_enfoques.txt
-variante_1,parte1_valor,ahorro=0 costo=0 celdas=341,0.000056,variante_1_parte1_enfoques.txt
-variante_1,parte2,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000 | H(d) 1.8333",0.000024,variante_1_parte2.txt
-variante_1,parte2_voraz,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000019,variante_1_parte2_enfoques.txt
-variante_1,parte2_esenciales,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000023,variante_1_parte2_enfoques.txt
-variante_1,parte2_rareza,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000060,variante_1_parte2_enfoques.txt
+variante_1,parte1,A=[] costo=0 ahorro=0 duración 90 -> 90,0.000047,variante_1_parte1.txt
+variante_1,parte1_presupuesto,ahorro=0 costo=0 celdas=11,0.000047,variante_1_parte1_enfoques.txt
+variante_1,parte1_valor,ahorro=0 costo=0 celdas=341,0.000126,variante_1_parte1_enfoques.txt
+variante_1,parte2,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000 | H(d) 1.8333",0.000023,variante_1_parte2.txt
+variante_1,parte2_voraz,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000018,variante_1_parte2_enfoques.txt
+variante_1,parte2_esenciales,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000018,variante_1_parte2_enfoques.txt
+variante_1,parte2_rareza,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000057,variante_1_parte2_enfoques.txt
 variante_1,parte2_parejas,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000051,variante_1_parte2_enfoques.txt
-variante_1,parte2_esenciales_rareza,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000049,variante_1_parte2_enfoques.txt
-variante_1,parte2_esenciales_parejas,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000044,variante_1_parte2_enfoques.txt
-variante_1,parte2_rareza_parejas,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000180,variante_1_parte2_enfoques.txt
-variante_1,parte2_todo,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000151,variante_1_parte2_enfoques.txt
-variante_1,variante1,"J=[3, 1, 5, 9] costo=14 | óptimo 13 | razón 1.0769 | H(d) 1.8333",0.000110,variante_1_variante1.txt
+variante_1,parte2_esenciales_rareza,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000047,variante_1_parte2_enfoques.txt
+variante_1,parte2_esenciales_parejas,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000042,variante_1_parte2_enfoques.txt
+variante_1,parte2_rareza_parejas,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000191,variante_1_parte2_enfoques.txt
+variante_1,parte2_todo,"J=[1, 6, 5] (3 interacciones) | óptimo 3 | razón 1.0000",0.000198,variante_1_parte2_enfoques.txt
+variante_1,variante1,"J=[3, 1, 5, 9] costo=14 | óptimo 13 | razón 1.0769 | H(d) 1.8333",0.000124,variante_1_variante1.txt
 variante_1,variante2,no aplica: el caso no trae presupuesto conjunto,,
-variante_1,variante3,óptimo A=[] duración 90 -> 90 | heurística A=[] duración 90 (brecha 0),0.000822,variante_1_variante3.txt
+variante_1,variante3,óptimo A=[] duración 90 -> 90 | heurística A=[] duración 90 (brecha 0),0.000727,variante_1_variante3.txt
 variante_2,parte1,no aplica: el caso no trae datos de la Parte 1,,
-variante_2,parte2,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000 | H(d) 2.0833",0.000013,variante_2_parte2.txt
-variante_2,parte2_voraz,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000013,variante_2_parte2_enfoques.txt
-variante_2,parte2_esenciales,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000013,variante_2_parte2_enfoques.txt
-variante_2,parte2_rareza,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000040,variante_2_parte2_enfoques.txt
-variante_2,parte2_parejas,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000030,variante_2_parte2_enfoques.txt
-variante_2,parte2_esenciales_rareza,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000032,variante_2_parte2_enfoques.txt
-variante_2,parte2_esenciales_parejas,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000027,variante_2_parte2_enfoques.txt
-variante_2,parte2_rareza_parejas,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000103,variante_2_parte2_enfoques.txt
-variante_2,parte2_todo,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000098,variante_2_parte2_enfoques.txt
-variante_2,variante1,"J=[3, 1, 2] costo=10 | óptimo 7 | razón 1.4286 | H(d) 2.0833",0.000022,variante_2_variante1.txt
-variante_2,variante2,"a*=7 aceleradas=[1, 2, 3, 4, 5, 6] ahorro=31 duración 120 -> 89 | voraz cuesta 10, pérdida: 4",0.001890,variante_2_variante2.txt
+variante_2,parte2,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000 | H(d) 2.0833",0.000011,variante_2_parte2.txt
+variante_2,parte2_voraz,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000012,variante_2_parte2_enfoques.txt
+variante_2,parte2_esenciales,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000011,variante_2_parte2_enfoques.txt
+variante_2,parte2_rareza,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000036,variante_2_parte2_enfoques.txt
+variante_2,parte2_parejas,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000028,variante_2_parte2_enfoques.txt
+variante_2,parte2_esenciales_rareza,"J=[3, 10] (2 interacciones) | óptimo 2 | razón 1.0000",0.000030,variante_2_parte2_enfoques.txt
+variante_2,parte2_esenciales_parejas,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000026,variante_2_parte2_enfoques.txt
+variante_2,parte2_rareza_parejas,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000095,variante_2_parte2_enfoques.txt
+variante_2,parte2_todo,"J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000",0.000092,variante_2_parte2_enfoques.txt
+variante_2,variante1,"J=[3, 1, 2] costo=10 | óptimo 7 | razón 1.4286 | H(d) 2.0833",0.000018,variante_2_variante1.txt
+variante_2,variante2,"a*=7 aceleradas=[1, 2, 3, 4, 5, 6] ahorro=31 duración 120 -> 89 | voraz cuesta 10, pérdida: 4",0.001825,variante_2_variante2.txt
 variante_2,variante3,no aplica: el caso no trae flujo de etapas,,
-variante_3,parte1,"A=[2, 3, 4, 5, 7] costo=20 ahorro=28 duración 127 -> 99 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]",0.000056,variante_3_parte1.txt
-variante_3,parte1_presupuesto,ahorro=28 costo=20 celdas=231,0.000056,variante_3_parte1_enfoques.txt
-variante_3,parte1_valor,ahorro=28 costo=20 celdas=649,0.000091,variante_3_parte1_enfoques.txt
-variante_3,parte2,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000008,variante_3_parte2.txt
-variante_3,parte2_voraz,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000008,variante_3_parte2_enfoques.txt
-variante_3,parte2_esenciales,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000008,variante_3_parte2_enfoques.txt
-variante_3,parte2_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000023,variante_3_parte2_enfoques.txt
-variante_3,parte2_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000018,variante_3_parte2_enfoques.txt
-variante_3,parte2_esenciales_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000017,variante_3_parte2_enfoques.txt
+variante_3,parte1,"A=[2, 3, 4, 5, 7] costo=20 ahorro=28 duración 127 -> 99 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]",0.000052,variante_3_parte1.txt
+variante_3,parte1_presupuesto,ahorro=28 costo=20 celdas=231,0.000052,variante_3_parte1_enfoques.txt
+variante_3,parte1_valor,ahorro=28 costo=20 celdas=649,0.000080,variante_3_parte1_enfoques.txt
+variante_3,parte2,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000007,variante_3_parte2.txt
+variante_3,parte2_voraz,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000007,variante_3_parte2_enfoques.txt
+variante_3,parte2_esenciales,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000007,variante_3_parte2_enfoques.txt
+variante_3,parte2_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000022,variante_3_parte2_enfoques.txt
+variante_3,parte2_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000017,variante_3_parte2_enfoques.txt
+variante_3,parte2_esenciales_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000016,variante_3_parte2_enfoques.txt
 variante_3,parte2_esenciales_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000013,variante_3_parte2_enfoques.txt
-variante_3,parte2_rareza_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000060,variante_3_parte2_enfoques.txt
-variante_3,parte2_todo,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000058,variante_3_parte2_enfoques.txt
-variante_3,variante1,J=[1] costo=1 | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000010,variante_3_variante1.txt
+variante_3,parte2_rareza_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000094,variante_3_parte2_enfoques.txt
+variante_3,parte2_todo,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000077,variante_3_parte2_enfoques.txt
+variante_3,variante1,J=[1] costo=1 | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000009,variante_3_variante1.txt
 variante_3,variante2,no aplica: el caso no trae presupuesto conjunto,,
-variante_3,variante3,"óptimo A=[1, 2, 7, 10] duración 69 -> 48 | heurística A=[2, 3, 6, 7] duración 57 (brecha 9)",0.003052,variante_3_variante3.txt
-variante_4,parte1,"A=[1, 3, 4, 7, 9, 10] costo=24 ahorro=34 duración 111 -> 77 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]",0.000070,variante_4_parte1.txt
-variante_4,parte1_presupuesto,ahorro=34 costo=24 celdas=275,0.000070,variante_4_parte1_enfoques.txt
-variante_4,parte1_valor,ahorro=34 costo=24 celdas=594,0.000073,variante_4_parte1_enfoques.txt
-variante_4,parte2,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000011,variante_4_parte2.txt
-variante_4,parte2_voraz,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000024,variante_4_parte2_enfoques.txt
-variante_4,parte2_esenciales,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000009,variante_4_parte2_enfoques.txt
-variante_4,parte2_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000030,variante_4_parte2_enfoques.txt
-variante_4,parte2_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000016,variante_4_parte2_enfoques.txt
-variante_4,parte2_esenciales_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000017,variante_4_parte2_enfoques.txt
-variante_4,parte2_esenciales_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000016,variante_4_parte2_enfoques.txt
-variante_4,parte2_rareza_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000061,variante_4_parte2_enfoques.txt
-variante_4,parte2_todo,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000058,variante_4_parte2_enfoques.txt
-variante_4,variante1,J=[1] costo=1 | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000012,variante_4_variante1.txt
+variante_3,variante3,"óptimo A=[1, 2, 7, 10] duración 69 -> 48 | heurística A=[2, 3, 6, 7] duración 57 (brecha 9)",0.002769,variante_3_variante3.txt
+variante_4,parte1,"A=[1, 3, 4, 7, 9, 10] costo=24 ahorro=34 duración 111 -> 77 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]",0.000063,variante_4_parte1.txt
+variante_4,parte1_presupuesto,ahorro=34 costo=24 celdas=275,0.000063,variante_4_parte1_enfoques.txt
+variante_4,parte1_valor,ahorro=34 costo=24 celdas=594,0.000070,variante_4_parte1_enfoques.txt
+variante_4,parte2,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000007,variante_4_parte2.txt
+variante_4,parte2_voraz,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000012,variante_4_parte2_enfoques.txt
+variante_4,parte2_esenciales,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000007,variante_4_parte2_enfoques.txt
+variante_4,parte2_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000021,variante_4_parte2_enfoques.txt
+variante_4,parte2_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000014,variante_4_parte2_enfoques.txt
+variante_4,parte2_esenciales_rareza,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000016,variante_4_parte2_enfoques.txt
+variante_4,parte2_esenciales_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000023,variante_4_parte2_enfoques.txt
+variante_4,parte2_rareza_parejas,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000066,variante_4_parte2_enfoques.txt
+variante_4,parte2_todo,J=[1] (1 interacciones) | óptimo 1 | razón 1.0000,0.000065,variante_4_parte2_enfoques.txt
+variante_4,variante1,J=[1] costo=1 | óptimo 1 | razón 1.0000 | H(d) 1.0000,0.000009,variante_4_variante1.txt
 variante_4,variante2,no aplica: el caso no trae presupuesto conjunto,,
-variante_4,variante4,"óptimo A=[1, 5, 7, 9, 10] duración 75 -> 49 | heurística A=[1, 2, 7, 8, 9, 10] duración 52 (brecha 3) | mochila en una ruta: promete 42, el flujo dura 49",0.005468,variante_4_variante4.txt
+variante_4,variante4,"óptimo A=[1, 5, 7, 9, 10] duración 75 -> 49 | heurística A=[1, 2, 7, 8, 9, 10] duración 52 (brecha 3) | mochila en una ruta: promete 42, el flujo dura 49",0.005260,variante_4_variante4.txt

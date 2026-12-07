@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 15_n20_r40.json
+Versión del código: b65035c | Generado: 2026-12-06 22:36:38 | Archivo: 15_n20_r40.json
 ==============================================================================
 Caso: 15_n20_r40
 Voraz — traza de elecciones
@@ -57,5 +57,5 @@ Cobertura final (categoría -> interacción):
   categoría R40 (Riesgo 40) -> interacción E15
 Interacciones auditadas: [8, 15, 1, 18, 10, 3, 5, 6, 4, 9, 14, 20] (12): E08, E15, E01, E18, E10, E03, E05, E06, E04, E09, E14, E20
 Cubre todas las categorías: sí
-Tiempo: 0.000100 s
+Tiempo: 0.000074 s
 Cota H(d): 2.7179

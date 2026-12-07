@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: 20_valor_gana_n8_costos_enormes.json
+Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 20_valor_gana_n8_costos_enormes.json
 ==============================================================================
 Caso: 20_valor_gana_n8_costos_enormes   (n = 8 etapas, B = 2265815, D = suma de ahorros = 35)
 
@@ -6,7 +6,7 @@ Límite de celdas por tabla: 10000000
 
 DP por presupuesto (base): 20392344 celdas, NO CABE (no se corrió)
 DP por valor: 324 celdas, cabe
-    etapas aceleradas [1, 4, 5, 7] | costo 2243555 de B = 2265815 | ahorro 26 | duración 80 -> 54 | tiempo 0.056 ms | válida: sí
+    etapas aceleradas [1, 4, 5, 7] | costo 2243555 de B = 2265815 | ahorro 26 | duración 80 -> 54 | tiempo 0.050 ms | válida: sí
     fuerza bruta (n <= 12): ahorro 26 (coincide)
 
 Solo se corrió la tabla por valor; la otra no cabe, así que no hay comparación entre las dos.

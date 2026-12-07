@@ -1,4 +1,4 @@
-Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 11_cebos_k4.json
+Versión del código: b65035c | Generado: 2026-12-06 22:36:38 | Archivo: 11_cebos_k4.json
 ==============================================================================
 Caso: 11_cebos_k4
 Voraz — traza de elecciones
@@ -39,7 +39,7 @@ Cobertura final (categoría -> interacción):
   categoría R30 (Riesgo 30) -> interacción E06
 Interacciones auditadas: [3, 4, 5, 6] (4): E03, E04, E05, E06
 Cubre todas las categorías: sí
-Tiempo: 0.000023 s
+Tiempo: 0.000017 s
 Óptimo (fuerza bruta): [1, 2] (2): E01, E02
 Razón voraz / óptimo: 2.0000
 Cota H(d): 3.3807
