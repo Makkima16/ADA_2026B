@@ -210,3 +210,20 @@ def test_auditoria_costo_cero_respeta_exclusividad():
     for J in (res_v2.J_optimo, res_v2.J_voraz):
         assert 1 in J                    # la completa de la interacción 1 es gratis y se audita
         assert not ({1, 3} <= set(J))    # nunca la parcial junto con su completa
+
+def test_medicion_de_tiempo_cubre_cinco_tamanos_por_termino():
+    from aceleracion.base.experimento_graficas import medir_variante2_tiempo
+
+    filas = medir_variante2_tiempo(semilla=2026, repeticiones=1)
+    metodo = {
+        "a_estrella_fuerza_bruta_vs_q": "fuerza bruta",
+        "a_estrella_subconjuntos_vs_r": "subconjuntos de categorías",
+    }
+    familias = {f["familia"] for f in filas}
+    assert familias == set(metodo) | {"dp_vs_n"}
+    for familia in familias:
+        puntos = [f for f in filas if f["familia"] == familia]
+        assert len({f["tamano"] for f in puntos}) >= 5
+        assert all(f["tiempo_s"] > 0 and f["valor_teorico"] > 0 for f in puntos)
+        if familia in metodo:
+            assert {f["metodo_a_estrella"] for f in puntos} == {metodo[familia]}

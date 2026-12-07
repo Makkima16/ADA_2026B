@@ -113,6 +113,13 @@ python3 run_all.py --casos CARPETA_CON_LOS_DATOS --salida salida_prueba/
 | Variante 3, aristas de la guía ($B = 4$) | `python3 run_all.py --casos pruebas/casos_propios/variante3 --salida pruebas/resultados_propios/variante3` | `simulado_sin_cruce_variante3.txt`: óptimo 37, heurística 42 |
 | Variante 4, aristas de la guía ($B = 7$) | `python3 run_all.py --casos pruebas/casos_propios/variante4 --salida pruebas/resultados_propios/variante4` | `simulado_cruces_variante4.txt`: óptimo 16, heurística 22, la mochila sobre una ruta promete 12 y el flujo dura 30 |
 
+Las mismas dos carpetas tienen además un segundo caso con valores propios que reproducen las cifras de la guía (no son los datos oficiales):
+
+| Caso | Evidencia | Resultado |
+| --- | --- | --- |
+| `guia_sin_cruce_valores_propios` | `guia_sin_cruce_valores_propios_variante3.txt` | óptimo {C} 28, heurística {B} 35 |
+| `guia_cruces_valores_propios` | `guia_cruces_valores_propios_variante4.txt` | óptimo {A, E, F} 15, heurística {B, F} 22, la mochila sobre A → C → E → F promete 14 y el flujo dura 20 |
+
 Los dos casos con las aristas de la guía usan valores de $t_i$, $c_i$ y $d_i$ propios, porque el resumen de la guía no los incluye; por eso sus resultados no son los del caso de control oficial.
 
 ## Pendiente por confirmar

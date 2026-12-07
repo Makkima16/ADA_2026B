@@ -1,8 +1,15 @@
 caso,parte,resultado,tiempo_s,traza
-simulado_sin_cruce,parte1,A=[3] costo=4 ahorro=8 duración 45 -> 37,0.000026,simulado_sin_cruce_parte1.txt
-simulado_sin_cruce,parte1_presupuesto,ahorro=8 costo=4 celdas=25,0.000026,simulado_sin_cruce_parte1_enfoques.txt
-simulado_sin_cruce,parte1_valor,ahorro=8 costo=4 celdas=105,0.000027,simulado_sin_cruce_parte1_enfoques.txt
+guia_sin_cruce_valores_propios,parte1,A=[3] costo=4 ahorro=10 duración 38 -> 28,0.000044,guia_sin_cruce_valores_propios_parte1.txt
+guia_sin_cruce_valores_propios,parte1_presupuesto,ahorro=10 costo=4 celdas=25,0.000044,guia_sin_cruce_valores_propios_parte1_enfoques.txt
+guia_sin_cruce_valores_propios,parte1_valor,ahorro=10 costo=4 celdas=115,0.000047,guia_sin_cruce_valores_propios_parte1_enfoques.txt
+guia_sin_cruce_valores_propios,parte2,no aplica: el caso no trae datos de la Parte 2,,
+guia_sin_cruce_valores_propios,variante1,no aplica: el caso no trae datos de la Parte 2,,
+guia_sin_cruce_valores_propios,variante2,no aplica: el caso no trae presupuesto conjunto,,
+guia_sin_cruce_valores_propios,variante3,óptimo A=[3] duración 38 -> 28 | heurística A=[2] duración 35 (brecha 7),0.000049,guia_sin_cruce_valores_propios_variante3.txt
+simulado_sin_cruce,parte1,A=[3] costo=4 ahorro=8 duración 45 -> 37,0.000013,simulado_sin_cruce_parte1.txt
+simulado_sin_cruce,parte1_presupuesto,ahorro=8 costo=4 celdas=25,0.000013,simulado_sin_cruce_parte1_enfoques.txt
+simulado_sin_cruce,parte1_valor,ahorro=8 costo=4 celdas=105,0.000028,simulado_sin_cruce_parte1_enfoques.txt
 simulado_sin_cruce,parte2,no aplica: el caso no trae datos de la Parte 2,,
 simulado_sin_cruce,variante1,no aplica: el caso no trae datos de la Parte 2,,
 simulado_sin_cruce,variante2,no aplica: el caso no trae presupuesto conjunto,,
-simulado_sin_cruce,variante3,óptimo A=[3] duración 45 -> 37 | heurística A=[2] duración 42 (brecha 5),0.000061,simulado_sin_cruce_variante3.txt
+simulado_sin_cruce,variante3,óptimo A=[3] duración 45 -> 37 | heurística A=[2] duración 42 (brecha 5),0.000042,simulado_sin_cruce_variante3.txt

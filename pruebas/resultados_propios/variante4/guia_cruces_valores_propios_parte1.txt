@@ -1,0 +1,30 @@
+Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: guia_cruces_valores_propios.json
+==============================================================================
+AVISO: el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)
+
+Caso: guia_cruces_valores_propios   (n = 6 etapas, B = 7)
+
+Etapas aceleradas: [1, 3]   (A, C)
+Costo usado: 7 de B = 7
+Ahorro: 9
+Duración final: 25 (original 34)
+Tiempo de la DP: 0.000030 s
+Solución válida (costo <= B y sumas coherentes): sí
+Ahorro por fuerza bruta: 9 (coincide)
+
+Decisiones (de la última etapa a la primera):
+Etapa 6 (F): no se acelera (DP[6][7] = DP[5][7] = 9)
+Etapa 5 (E): no se acelera (DP[5][7] = DP[4][7] = 9)
+Etapa 4 (D): no se acelera (DP[4][7] = DP[3][7] = 9)
+Etapa 3 (C): acelerada, costo 4, ahorro 5; presupuesto restante 7 -> 3
+Etapa 2 (B): no se acelera (DP[2][3] = DP[1][3] = 4)
+Etapa 1 (A): acelerada, costo 3, ahorro 4; presupuesto restante 3 -> 0
+
+Tabla DP (ahorro máximo; fila i = primeras i etapas, columna b = presupuesto b):
+i=0: [0, 0, 0, 0, 0, 0, 0, 0]
+i=1: [0, 0, 0, 4, 4, 4, 4, 4]
+i=2: [0, 0, 0, 4, 4, 8, 8, 8]
+i=3: [0, 0, 0, 4, 5, 8, 8, 9]
+i=4: [0, 0, 0, 4, 5, 8, 8, 9]
+i=5: [0, 0, 0, 4, 5, 8, 8, 9]
+i=6: [0, 1, 1, 4, 5, 8, 9, 9]

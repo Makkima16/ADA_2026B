@@ -1,0 +1,16 @@
+LOG DE EJECUCIÓN - Variante 2: presupuesto conjunto
+Versión del código: 67489de (con cambios sin commit)
+Fecha: 2026-12-07 07:25:15
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/variante3 --salida pruebas/resultados_propios/variante3
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante3/guia_sin_cruce_valores_propios.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante3/simulado_sin_cruce.json
+==============================================================================
+
+[1/2] Caso: guia_sin_cruce_valores_propios
+  - variante2: no aplica: el caso no trae presupuesto conjunto (sin medición)
+
+[2/2] Caso: simulado_sin_cruce
+  - variante2: no aplica: el caso no trae presupuesto conjunto (sin medición)
+
+==============================================================================
+Fin de la ejecución: 2 caso(s), 0 error(es).

@@ -1,0 +1,17 @@
+RESULTADOS - Parte 1: aceleración de la cadena
+Versión del código: 67489de (con cambios sin commit)
+Fecha: 2026-12-07 07:25:15
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/variante4 --salida pruebas/resultados_propios/variante4
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante4/guia_cruces_valores_propios.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante4/simulado_cruces.json
+==============================================================================
+
+Caso: guia_cruces_valores_propios
+  Versión: solución
+  Resultado: A=[1, 3] costo=7 ahorro=9 duración 34 -> 25 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]
+  Tiempo: 0.000030 s
+
+Caso: simulado_cruces
+  Versión: solución
+  Resultado: A=[1, 2, 4, 5] costo=7 ahorro=33 duración 57 -> 24 [el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)]
+  Tiempo: 0.000020 s

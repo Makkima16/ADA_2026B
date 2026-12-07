@@ -1,0 +1,65 @@
+Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: guia_cruces_valores_propios.json
+==============================================================================
+Caso: guia_cruces_valores_propios
+Variante 4: etapas en paralelo con cruces (n = 6, m = 8, B = 7)
+Duración sin acelerar: 24
+Ruta crítica sin acelerar: A -> B -> E -> F
+
+Exacto (enumeración de subconjuntos)
+  Etapas aceleradas: A, E, F
+  Costo: 7 de 7
+  Duración final: 15 (ahorro 9)
+  Ruta crítica final: A -> B -> E -> F
+  Comprobación de la solución: correcta
+  Tiempo: 0.000107 s
+
+Heurística (mejor d/c en la ruta crítica; sin garantía)
+  Etapas aceleradas: B, F
+  Costo: 6 de 7
+  Duración final: 22 (ahorro 2)
+  Ruta crítica final: A -> C -> E -> F
+  Comprobación de la solución: correcta
+  Tiempo: 0.000035 s
+
+Brecha de la heurística (duración menos la óptima): 7
+
+Traza de la heurística
+  Paso 1
+    Ruta crítica (duración 24): A -> B -> E -> F
+    Candidatas: A (d=4, c=3), B (d=8, c=5), E (d=4, c=3), F (d=1, c=1)
+    Se acelera B: duración 23, presupuesto restante 2
+  Paso 2
+    Ruta crítica (duración 23): A -> C -> E -> F
+    Candidatas: F (d=1, c=1)
+    Se acelera F: duración 22, presupuesto restante 1
+  Fin: ninguna etapa de la ruta crítica actual reduce algo y cabe en el presupuesto restante (1).
+
+Mochila resuelta sobre una sola ruta (como si el flujo fuera una cadena)
+
+Sobre la ruta crítica sin acelerar
+  Ruta usada (duración 24): A -> B -> E -> F
+  Etapas aceleradas: B, F
+  Costo: 6 de 7
+  Duración de esa ruta después: 15
+  Duración del flujo completo: 22
+  Ruta crítica del flujo: A -> C -> E -> F
+  Tiempo: 0.000025 s
+  La ruta promete 15, pero el flujo dura 22 (7 más): otra ruta quedó siendo la crítica.
+
+Sobre la ruta crítica final de la heurística
+  Ruta usada (duración 23): A -> C -> E -> F
+  Etapas aceleradas: A, C
+  Costo: 7 de 7
+  Duración de esa ruta después: 14
+  Duración del flujo completo: 20
+  Ruta crítica del flujo: A -> B -> E -> F
+  Tiempo: 0.000019 s
+  La ruta promete 14, pero el flujo dura 20 (6 más): otra ruta quedó siendo la crítica.
+
+Rutas completas del flujo: 4
+  Ruta                           Sin acelerar  Mochila 1 ruta      Heurística          Óptimo
+  A -> B -> D -> F                         19              10              10              14
+  A -> B -> E -> F                         24              15              15              15
+  A -> C -> D -> F                         18              17              17              13
+  A -> C -> E -> F                         23              22              22              14
+  Máximo (duración del flujo)              24              22              22              15
