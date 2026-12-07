@@ -230,3 +230,7 @@ solo cuenta lo que revisó.
 - Las páginas y las rutas de la Parte 1 se prueban en `tests/test_frontend_aceleracion.py` (levanta el servidor en un
   puerto libre y compara contra la DP y la fuerza bruta). El dibujo en el navegador no tiene pruebas automáticas; el visor
   de la Parte 2 se probó con un barrido de casos aleatorios en el navegador. La lógica de los algoritmos está cubierta por `tests/`.
+
+## Página de resultados (`/resultados`)
+
+Muestra, caso por caso, el resultado, el tiempo y la traza que `run_all.py` dejó en la carpeta de salida. `run_all.py` la abre al terminar; también se puede abrir con `python3 frontend/servidor.py --resultados CARPETA --pagina /resultados`.

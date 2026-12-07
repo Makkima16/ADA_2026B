@@ -135,7 +135,7 @@ def test_mediciones_vacia_la_carpeta_y_corre_cada_experimento(tmp_path, monkeypa
 
 def test_varias_carpetas_de_casos(tmp_path, monkeypatch):
     abiertos = []
-    monkeypatch.setattr(run_all, "abrir_visor", abiertos.append)
+    monkeypatch.setattr(run_all, "abrir_visor", lambda *args: abiertos.append(args))
     una, otra = tmp_path / "a", tmp_path / "b"
     una.mkdir()
     otra.mkdir()

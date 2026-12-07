@@ -94,7 +94,7 @@ python3 probar_aleatorios.py                                               # cas
 python3 frontend/servidor.py                                               # visor local (abre el navegador)
 ```
 
-`run_all.py` admite `--partes parte1 parte2 variante variante2 variante3 variante4` (por defecto, todas) y `--sin-enfoques`. `--casos` acepta varias carpetas a la vez (los nombres de los casos no se pueden repetir). Al ejecutarlo desde una terminal abre el visor al terminar (Ctrl+C para cerrarlo); se evita con `--sin-visor` y el puerto se cambia con `--puerto`.
+`run_all.py` admite `--partes parte1 parte2 variante variante2 variante3 variante4` (por defecto, todas) y `--sin-enfoques`. `--casos` acepta varias carpetas a la vez (los nombres de los casos no se pueden repetir). Al ejecutarlo desde una terminal abre el visor al terminar en la página `/resultados`, con el resultado, el tiempo y la traza de cada caso de esa corrida (Ctrl+C para cerrarlo); se evita con `--sin-visor` y el puerto se cambia con `--puerto`.
 
 ## Casos de control
 

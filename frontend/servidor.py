@@ -101,7 +101,12 @@ TIPOS_ESTATICOS = {
     "graficas.html": "text/html; charset=utf-8",
     "graficas.js": "application/javascript; charset=utf-8",
     "graficas.css": "text/css; charset=utf-8",
+    "resultados.html": "text/html; charset=utf-8",
+    "resultados.js": "application/javascript; charset=utf-8",
 }
+
+# Carpeta que muestra /resultados: la de la última corrida de run_all.py (se cambia con --resultados).
+CARPETA_RESULTADOS = RAIZ / "resultados"
 
 # Generar y probar casos aleatorios usa las mismas dos carpetas de la raíz: de a un pedido por vez.
 CANDADO_ALEATORIOS = threading.Lock()
@@ -115,6 +120,7 @@ PAGINAS = {
     "/paralelo": "paralelo.html",
     "/conjunto": "conjunto.html",
     "/graficas": "graficas.html",
+    "/resultados": "resultados.html",
 }
 
 
@@ -399,6 +405,14 @@ class Visor(BaseHTTPRequestHandler):
             self._json(200, {"ejemplos": visor_conjunto.ejemplos()})
         elif ruta == "/api/graficas":
             self._json(200, visor_graficas.datos())
+        elif ruta == "/api/resultados":
+            self._json(200, estado_resultados())
+        elif ruta == "/api/resultados/traza":
+            archivo = parse_qs(urlparse(self.path).query).get("archivo", [""])[0]
+            try:
+                self._json(200, {"texto": probar_casos.leer_traza(archivo, CARPETA_RESULTADOS)})
+            except FileNotFoundError:
+                self._json(404, {"error": "esa traza no está en la carpeta de resultados (quizá se regeneró)"})
         elif ruta.startswith("/api/aleatorios/"):
             self._api_aleatorios_get(ruta)
         elif ruta.startswith("/index"):
@@ -755,19 +769,32 @@ class Visor(BaseHTTPRequestHandler):
         """Consola limpia: solo errores de transporte, no cada request."""
 
 
+def estado_resultados() -> dict:
+    """Filas de resumen.csv de CARPETA_RESULTADOS y la versión con la que se generaron."""
+    version = CARPETA_RESULTADOS / "version.txt"
+    lineas = version.read_text(encoding="utf-8").splitlines() if version.is_file() else []
+    return {"carpeta": str(CARPETA_RESULTADOS), "resumen": probar_casos.leer_resumen(CARPETA_RESULTADOS),
+            "version": " · ".join(l for l in lineas if l.startswith(("Commit:", "Fecha:")))}
+
+
 def main(argv=None) -> int:
+    global CARPETA_RESULTADOS
     parser = argparse.ArgumentParser(
         description="Visor local: inicio, Parte 1 (programación dinámica) y Parte 2 (voraz), con ingreso de casos y traza paso a paso."
     )
     parser.add_argument("--puerto", type=int, default=8765, help="puerto local (por defecto 8765)")
     parser.add_argument("--no-abrir", action="store_true", help="no abrir el navegador")
+    parser.add_argument("--resultados", help="carpeta de evidencias que muestra /resultados (por defecto, resultados/)")
+    parser.add_argument("--pagina", default="/", help="página que se abre en el navegador (por defecto, el inicio)")
     args = parser.parse_args(argv)
+    if args.resultados:
+        CARPETA_RESULTADOS = Path(args.resultados).resolve()
 
     servidor = ThreadingHTTPServer(("127.0.0.1", args.puerto), Visor)
     url = "http://127.0.0.1:%d" % args.puerto
     print("Visor del proyecto (inicio, Parte 1, Parte 2 y Variante 3) en %s  (Ctrl+C para detener)" % url)
     if not args.no_abrir:
-        abrir_navegador(url)
+        abrir_navegador(url + args.pagina.rstrip("/"))
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:

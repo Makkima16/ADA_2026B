@@ -42,7 +42,7 @@ Reglas que cumple (CLAUDE.md):
   Se lee archivo por archivo con `leer_instancia` (la función que usa `leer_casos` por
   dentro) para que un caso mal formado no detenga los demás: el error queda en su evidencia.
 * No escribe nada en `--casos` (acepta una o varias carpetas; los nombres de los casos no se pueden repetir).
-* Al ejecutarlo desde una terminal abre el visor al terminar (Ctrl+C para cerrarlo); se evita con --sin-visor.
+* Al ejecutarlo desde una terminal abre el visor en la página de resultados al terminar (Ctrl+C para cerrarlo); se evita con --sin-visor.
   Si lo ejecuta otro programa o una prueba, no se abre.
 * Regenera todo `--salida`: antes de escribir borra SOLO los archivos que este script
   genera (*_parte1.txt, *_parte2.txt, *_variante*.txt, *_enfoques.txt, resumen.csv, version.txt, comparacion.md).
@@ -597,18 +597,16 @@ def listar_archivos_de_casos(carpetas):
     return sorted(archivos, key=lambda p: p.name)
 
 
-def abrir_visor(puerto):
-    """Levanta el visor local (frontend/servidor.py), abre el navegador y queda atendiendo hasta Ctrl+C."""
+def abrir_visor(puerto, salida):
+    """Levanta el visor local, abre la página de resultados de `salida` y queda atendiendo hasta Ctrl+C."""
     carpeta = str(Path(__file__).resolve().parent / "frontend")
     if carpeta not in sys.path:
         sys.path.insert(0, carpeta)
     import servidor
     try:
-        servidor.main(["--puerto", str(puerto)])
-    except OSError:                                  # el puerto está ocupado: casi siempre, el visor ya abierto
-        url = "http://127.0.0.1:%d" % puerto
-        print("El puerto %d ya está en uso; se abre %s (si no es el visor, usa --puerto)." % (puerto, url))
-        servidor.abrir_navegador(url)
+        servidor.main(["--puerto", str(puerto), "--resultados", str(salida), "--pagina", "/resultados"])
+    except OSError:                                  # el puerto está ocupado: casi siempre, un visor ya abierto
+        print("El puerto %d ya está en uso (¿otro visor abierto?). Ciérralo con Ctrl+C o usa --puerto con otro número." % puerto)
 
 
 def main(argv=None, visor=False):
@@ -714,7 +712,7 @@ def main(argv=None, visor=False):
     if sucio:
         print("Aviso: hay cambios sin commit; para la entrega, haz commit y vuelve a correr.")
     if visor and not args.sin_visor and sys.stdout.isatty():
-        abrir_visor(args.puerto)
+        abrir_visor(args.puerto, salida)
     return 1 if errores else 0
 
 
