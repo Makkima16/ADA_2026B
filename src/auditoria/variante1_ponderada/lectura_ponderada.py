@@ -24,7 +24,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import List, Optional, Union
 
-from .resolver import Instancia
+from auditoria.base.resolver import Instancia
 
 CAMPO_COSTO_JSON = "costo_auditoria"   # forma anterior (una sola opción por interacción)
 CAMPO_VARIACIONES_JSON = "variaciones_auditoria"   # forma del JSON de la profesora

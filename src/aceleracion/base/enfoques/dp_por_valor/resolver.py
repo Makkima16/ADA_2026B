@@ -7,8 +7,8 @@ ahorro v), no DP[i][b]. No lee archivos ni escribe nada.
 
 import time
 
-from aceleracion.resolver import InstanciaAceleracion, ResultadoCaso, solucion_valida
-from aceleracion.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta
+from aceleracion.base.resolver import InstanciaAceleracion, ResultadoCaso, solucion_valida
+from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta
 
 from .dp_por_valor import resolver_valor
 

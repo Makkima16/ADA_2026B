@@ -13,10 +13,10 @@ No lee archivos ni escribe nada. Costo de un caso: la suma de las ocho combinaci
 from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Sequence
 
-from auditoria.auditoria import cota_aproximacion, cubre_todo, verificar_factibilidad
-from auditoria.verificacion_exacta import optimo_de_referencia
-from auditoria.enfoques.comparacion.ablacion import COMBINACIONES, clave, correr_combinacion
-from auditoria.resolver import Instancia
+from auditoria.base.auditoria import cota_aproximacion, cubre_todo, verificar_factibilidad
+from auditoria.base.verificacion_exacta import optimo_de_referencia
+from auditoria.base.enfoques.comparacion.ablacion import COMBINACIONES, clave, correr_combinacion
+from auditoria.base.resolver import Instancia
 
 # Nombre en el CSV y el texto: (clave de ablacion, nombre legible, identificador corto).
 IDENTIFICADORES = {

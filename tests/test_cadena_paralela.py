@@ -7,16 +7,16 @@ from pathlib import Path
 
 import pytest
 
-from aceleracion.aceleracion import ErrorDeEntrada
-from aceleracion.aceleracion import resolver as resolver_dp
-from aceleracion.lectura import ErrorDeLectura
-from cadena_paralela.contraejemplo import buscar
-from cadena_paralela.exacto import N_MAX_EXACTO, exacto
-from cadena_paralela.heuristica import heuristica
-from cadena_paralela.lectura import leer_instancia, trae_datos
-from cadena_paralela.resolver import resolver_caso
-from cadena_paralela.ruta import ErrorDeCiclo, orden_topologico, ruta_mas_larga
-from cadena_paralela.traza import formatear_resultado
+from aceleracion.base.aceleracion import ErrorDeEntrada
+from aceleracion.base.aceleracion import resolver as resolver_dp
+from aceleracion.base.lectura import ErrorDeLectura
+from aceleracion.variante3_paralelo.contraejemplo import buscar
+from aceleracion.variante3_paralelo.exacto import N_MAX_EXACTO, exacto
+from aceleracion.variante3_paralelo.heuristica import heuristica
+from aceleracion.variante3_paralelo.lectura import leer_instancia, trae_datos
+from aceleracion.variante3_paralelo.resolver import resolver_caso
+from aceleracion.variante3_paralelo.ruta import ErrorDeCiclo, orden_topologico, ruta_mas_larga
+from aceleracion.variante3_paralelo.traza import formatear_resultado
 
 CASO_DOCENTE = Path(__file__).resolve().parents[1] / "casos" / "entrada_G3_mochila_20_nodos.json"
 
@@ -49,6 +49,20 @@ def escribir_caso(tmp_path, flujo, n=3):
     return ruta
 
 
+def rutas_completas(n, aristas):
+    """Todas las rutas de una etapa sin predecesores a una sin sucesores."""
+    sucesores = {v: [w for u, w in aristas if u == v] for v in range(1, n + 1)}
+    con_predecesor = {w for _, w in aristas}
+
+    def seguir(ruta):
+        if not sucesores[ruta[-1]]:
+            yield ruta
+        for w in sucesores[ruta[-1]]:
+            yield from seguir(ruta + [w])
+
+    return [r for v in range(1, n + 1) if v not in con_predecesor for r in seguir([v])]
+
+
 def test_ruta_mas_larga_contra_enumeracion():
     azar = random.Random(2026)
     for _ in range(500):
@@ -59,6 +73,13 @@ def test_ruta_mas_larga_contra_enumeracion():
         assert longitud == mas_larga_enumerando(duraciones, aristas)
         assert sum(duraciones[v - 1] for v in camino) == longitud
         assert all((u, v) in aristas for u, v in zip(camino, camino[1:]))
+        assert camino == min(r for r in rutas_completas(n, aristas)
+                             if sum(duraciones[v - 1] for v in r) == longitud)
+
+
+def test_ruta_critica_lexicografica_no_se_decide_por_el_final():
+    # Dos rutas de la misma longitud: 1 -> 4 y 2 -> 3. Gana 1 -> 4, aunque termine en una etapa mayor.
+    assert ruta_mas_larga([1, 1, 1, 1], [(1, 4), (2, 3)]) == (2, [1, 4])
 
 
 def test_orden_topologico_respeta_las_aristas():
@@ -74,7 +95,7 @@ def test_orden_topologico_respeta_las_aristas():
 def test_ramas_paralelas_y_desempate():
     rombo = [(1, 2), (1, 3), (2, 4), (3, 4)]
     assert ruta_mas_larga([1, 2, 5, 1], rombo) == (7, [1, 3, 4])
-    assert ruta_mas_larga([1, 5, 5, 1], rombo) == (7, [1, 2, 4])  # empate: menor índice
+    assert ruta_mas_larga([1, 5, 5, 1], rombo) == (7, [1, 2, 4])  # empate: la lexicográficamente menor
 
 
 def test_casos_borde():
@@ -181,9 +202,12 @@ def test_exacto_empate_menor_costo_y_luego_primero_encontrado():
 
 def test_heuristica_razon_costo_cero_y_empate():
     cadena = [(1, 2), (2, 3)]
-    # La etapa 3 cuesta 0 (razón infinita); las otras dos empatan y gana la de menor índice.
+    # La etapa 3 cuesta 0 (razón infinita); las otras dos empatan en razón y gana la de mayor d.
     pasos = heuristica([9, 9, 9], [2, 4, 0], [3, 6, 1], cadena, 6)[3]
-    assert [p.etapa for p in pasos] == [3, 1, 2]
+    assert [p.etapa for p in pasos] == [3, 2, 1]
+    # Con la misma razón y la misma reducción gana el menor índice.
+    pasos = heuristica([9, 9, 9], [2, 2, 2], [3, 3, 3], cadena, 2)[3]
+    assert [p.etapa for p in pasos] == [1]
 
 
 def test_heuristica_ignora_etapas_sin_reduccion():
@@ -205,7 +229,7 @@ def test_caso_docente_resultado_y_traza():
     assert "Traza de la heurística" in texto
 
 
-@pytest.mark.parametrize("clase, n, optimo, heuristico", [("cualquiera", 2, 5, 6), ("ramas", 3, 4, 5)])
+@pytest.mark.parametrize("clase, n, optimo, heuristico", [("cualquiera", 2, 8, 9), ("ramas", 3, 8, 9)])
 def test_contraejemplos_reproducibles_y_reales(clase, n, optimo, heuristico):
     inst = buscar(clase)
     datos = (inst.t, inst.c, inst.d, inst.aristas, inst.B)

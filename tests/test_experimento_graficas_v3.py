@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from cadena_paralela.experimento_graficas import main
+from aceleracion.variante3_paralelo.experimento_graficas import main
 
 ARCHIVOS_SALIDA = (
     "tiempos_exacto.csv",

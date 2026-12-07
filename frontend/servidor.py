@@ -39,28 +39,28 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 
-from auditoria.lectura import ErrorDeLectura, leer_instancia  # noqa: E402
-from auditoria.resolver import resolver_caso                   # noqa: E402
-from auditoria.traza import formatear_resultado                # noqa: E402
-from auditoria.lectura_ponderada import ErrorDeCostos, leer_opciones  # noqa: E402  (variante ponderada)
-from auditoria.opciones import depurar, formatear_opciones      # noqa: E402
-from auditoria.resolver_ponderada import resolver_caso_ponderado  # noqa: E402
-from auditoria.traza_ponderada import formatear_resultado_ponderado  # noqa: E402
+from auditoria.base.lectura import ErrorDeLectura, leer_instancia  # noqa: E402
+from auditoria.base.resolver import resolver_caso                   # noqa: E402
+from auditoria.base.traza import formatear_resultado                # noqa: E402
+from auditoria.variante1_ponderada.lectura_ponderada import ErrorDeCostos, leer_opciones  # noqa: E402  (variante ponderada)
+from auditoria.variante1_ponderada.opciones import depurar, formatear_opciones      # noqa: E402
+from auditoria.variante1_ponderada.resolver_ponderada import resolver_caso_ponderado  # noqa: E402
+from auditoria.variante1_ponderada.traza_ponderada import formatear_resultado_ponderado  # noqa: E402
 from fuerza_bruta_demo import analizar as analizar_fuerza_bruta  # noqa: E402  (mismo directorio)
-from auditoria.enfoques.comparacion.experimento import comparar_caso  # noqa: E402  (enfoques aparte del voraz base)
-from aceleracion.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA  # noqa: E402  (Parte 1)
-from aceleracion.lectura import ErrorDeLectura as ErrorDeLecturaAceleracion  # noqa: E402
-from aceleracion.lectura import leer_instancia as leer_instancia_aceleracion  # noqa: E402
-from aceleracion.resolver import resolver_caso as resolver_caso_aceleracion  # noqa: E402
-from aceleracion.traza import formatear_caso as formatear_caso_aceleracion  # noqa: E402
-from aceleracion.enfoques.dp_por_valor.resolver import resolver_caso_valor  # noqa: E402  (enfoque aparte de la DP base)
-from aceleracion.enfoques.dp_por_valor.traza import formatear_caso_valor  # noqa: E402
-from aceleracion.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, tamanos_de_tablas  # noqa: E402
-from aceleracion.enfoques.dp_por_valor import pruebas_aleatorias as pruebas_pd  # noqa: E402  (pruebas aleatorias de la Parte 1)
-from auditoria.enfoques.comparacion.ablacion import COMBINACIONES, ablacion_detalle  # noqa: E402  (pruebas aleatorias de la Parte 2)
-from auditoria.enfoques.comparacion.experimento import FAMILIAS  # noqa: E402
-from aceleracion.verificacion import N_MAX_FUERZA_BRUTA as N_MAX_FB_ACELERACION  # noqa: E402
-from aceleracion.verificacion import fuerza_bruta as fuerza_bruta_aceleracion  # noqa: E402
+from auditoria.base.enfoques.comparacion.experimento import comparar_caso  # noqa: E402  (enfoques aparte del voraz base)
+from aceleracion.base.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA  # noqa: E402  (Parte 1)
+from aceleracion.base.lectura import ErrorDeLectura as ErrorDeLecturaAceleracion  # noqa: E402
+from aceleracion.base.lectura import leer_instancia as leer_instancia_aceleracion  # noqa: E402
+from aceleracion.base.resolver import resolver_caso as resolver_caso_aceleracion  # noqa: E402
+from aceleracion.base.traza import formatear_caso as formatear_caso_aceleracion  # noqa: E402
+from aceleracion.base.enfoques.dp_por_valor.resolver import resolver_caso_valor  # noqa: E402  (enfoque aparte de la DP base)
+from aceleracion.base.enfoques.dp_por_valor.traza import formatear_caso_valor  # noqa: E402
+from aceleracion.base.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, tamanos_de_tablas  # noqa: E402
+from aceleracion.base.enfoques.dp_por_valor import pruebas_aleatorias as pruebas_pd  # noqa: E402  (pruebas aleatorias de la Parte 1)
+from auditoria.base.enfoques.comparacion.ablacion import COMBINACIONES, ablacion_detalle  # noqa: E402  (pruebas aleatorias de la Parte 2)
+from auditoria.base.enfoques.comparacion.experimento import FAMILIAS  # noqa: E402
+from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA as N_MAX_FB_ACELERACION  # noqa: E402
+from aceleracion.base.verificacion import fuerza_bruta as fuerza_bruta_aceleracion  # noqa: E402
 import visor_paralelo  # noqa: E402  (Variante 3: etapas en paralelo; mismo directorio)
 import visor_conjunto  # noqa: E402  (Variante 2: presupuesto conjunto; mismo directorio)
 import visor_graficas  # noqa: E402  (página /graficas: lee resultados/mediciones/ y pruebas/; mismo directorio)

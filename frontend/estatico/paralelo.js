@@ -1,6 +1,6 @@
 "use strict";
 
-/* Visor de la Variante 3 (etapas en paralelo). Toda la lógica del problema vive en src/cadena_paralela,
+/* Visor de la Variante 3 (etapas en paralelo). Toda la lógica del problema vive en src/aceleracion/variante3_paralelo,
    invocada desde el servidor local: aquí solo se pide el análisis y se dibuja el grafo y el paso a paso. */
 
 const $ = (sel) => document.querySelector(sel);
@@ -145,14 +145,15 @@ function dibujarResumen() {
 
 /* ------------------------- cuadros del paso a paso --------------------- */
 
-/* Por qué se elige esa etapa; si hay empate en d / c se dice, porque entonces decide el número. */
+/* Por qué se elige esa etapa; si hay empate en d / c se dice qué lo decidió: el ahorro d o el número. */
 function motivo(p) {
   const r = estado.res, e = p.etapa - 1;
   const empatadas = p.candidatas.filter((i) => i !== p.etapa && r.d[i - 1] * r.c[e] === r.d[e] * r.c[i - 1]);
+  if (!empatadas.length) return "se elige " + nombre(p.etapa) + ": es la que más ahorra por unidad de costo entre las que se pueden pagar.";
   const grupo = [p.etapa].concat(empatadas).map(nombre);
-  return empatadas.length
-    ? "empatan " + grupo.slice(0, -1).join(", ") + " y " + grupo[grupo.length - 1] + " en ahorro por unidad de costo; se elige " + nombre(p.etapa) + " por tener el número menor."
-    : "se elige " + nombre(p.etapa) + ": es la que más ahorra por unidad de costo entre las que se pueden pagar.";
+  const porAhorro = empatadas.every((i) => r.d[i - 1] < r.d[e]);
+  return "empatan " + grupo.slice(0, -1).join(", ") + " y " + grupo[grupo.length - 1] + " en ahorro por unidad de costo; se elige " + nombre(p.etapa) +
+    (porAhorro ? " porque es la que más tiempo ahorra." : " por tener el número menor entre las que más tiempo ahorran.");
 }
 
 function cuadrosDeLaHeuristica() {
@@ -173,7 +174,7 @@ function cuadrosDeLaHeuristica() {
       candidatas: p.candidatas, elegida: p.etapa,
       frase: "En la ruta crítica " + lista(p.ruta, " → ") + " " + motivo(p),
       detalle: '<table class="tabla-cmp"><thead><tr><th>Candidata</th><th>Ahorra (d)</th><th>Cuesta (c)</th><th>Ahorro por unidad de costo (d / c)</th></tr></thead><tbody>' +
-        filas + "</tbody></table><p>Si dos empatan en d / c, gana la de menor número.</p>",
+        filas + "</tbody></table><p>Si dos empatan en d / c, gana la que más ahorra (d); si también empatan, la de menor número.</p>",
     });
     aceleradas.push(p.etapa);
     const siguiente = r.pasos[k + 1];

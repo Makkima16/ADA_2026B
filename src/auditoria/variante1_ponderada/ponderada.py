@@ -30,7 +30,7 @@ Las operaciones sobre conjuntos de a lo sumo r elementos cuestan O(r); len() es 
 from dataclasses import dataclass
 from typing import List, Sequence, Set, Tuple
 
-from .auditoria import N_MAX_FUERZA_BRUTA, cubre_todo, verificar_factibilidad
+from auditoria.base.auditoria import N_MAX_FUERZA_BRUTA, cubre_todo, verificar_factibilidad
 
 
 @dataclass(frozen=True)

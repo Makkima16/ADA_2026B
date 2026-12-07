@@ -2,7 +2,7 @@
 
 import pytest
 
-from auditoria import experimento_ponderada as exp
+from auditoria.variante1_ponderada import experimento_ponderada as exp
 
 
 def test_nunca_supera_la_cota_y_es_reproducible():
@@ -22,7 +22,7 @@ def test_formatear_y_main(capsys):
     r = exp.correr(10, 1)
     texto = exp.formatear(r, exp.medir_tiempos((6,), repeticiones=1))
     assert "30 instancias" in texto and "Superan H(d)" in texto and "Tiempo / (n·r·min(n, r))" in texto
-    assert exp.main(["--instancias", "5", "--sin-tiempos"]) == 0
+    assert exp.main(["--instancias", "5", "--sin-tiempos", "--solo-imprimir"]) == 0
     assert "Total: óptimo en" in capsys.readouterr().out
     assert exp.main(["--instancias", "0"]) == 2
 

@@ -15,8 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import List, Tuple, Union
 
-from aceleracion.lectura import ErrorDeLectura, solo_presupuesto_conjunto
-from aceleracion.lectura import leer_instancia as leer_etapas
+from aceleracion.base.lectura import ErrorDeLectura, solo_presupuesto_conjunto
+from aceleracion.base.lectura import leer_instancia as leer_etapas
 
 from .ruta import ErrorDeCiclo, orden_topologico
 

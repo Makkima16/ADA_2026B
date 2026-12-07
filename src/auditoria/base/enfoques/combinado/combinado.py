@@ -32,10 +32,10 @@ empata, por cantidad de categorías nuevas.
 from dataclasses import dataclass
 from typing import List, Sequence, Set, Tuple
 
-from auditoria.enfoques.esenciales.esenciales import interacciones_esenciales
-from auditoria.enfoques.rareza.rareza import frecuencias
-from auditoria.enfoques.vision_futuro.vision_futuro import PasoFuturo
-from auditoria.auditoria import Paso, verificar_factibilidad
+from auditoria.base.enfoques.esenciales.esenciales import interacciones_esenciales
+from auditoria.base.enfoques.rareza.rareza import frecuencias
+from auditoria.base.enfoques.vision_futuro.vision_futuro import PasoFuturo
+from auditoria.base.auditoria import Paso, verificar_factibilidad
 
 
 @dataclass(frozen=True)

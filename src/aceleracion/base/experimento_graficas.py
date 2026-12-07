@@ -12,7 +12,7 @@ Genera, con semilla fija y sin dependencias externas (cero matplotlib):
    y una vista_previa.html.
 
 Uso (desde la raiz del proyecto):
-    python3 src/aceleracion/experimento_graficas.py
+    python3 src/aceleracion/base/experimento_graficas.py
 """
 
 import argparse
@@ -27,16 +27,16 @@ import time
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
-SRC = Path(__file__).resolve().parents[1]
+SRC = Path(__file__).resolve().parents[2]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from aceleracion.aceleracion import resolver as resolver_dp                     # noqa: E402
-from aceleracion.lectura_variante2 import leer_instancia_variante2              # noqa: E402
-from aceleracion.resolver import InstanciaAceleracion                           # noqa: E402
-from aceleracion.variante2 import resolver_variante2                            # noqa: E402
-from auditoria.lectura_ponderada import OpcionesAuditoria, TIPO_UNICA           # noqa: E402
-from auditoria.resolver import Instancia as InstanciaAuditoria                  # noqa: E402
+from aceleracion.base.aceleracion import resolver as resolver_dp                     # noqa: E402
+from aceleracion.variante2_presupuesto.lectura_variante2 import leer_instancia_variante2              # noqa: E402
+from aceleracion.base.resolver import InstanciaAceleracion                           # noqa: E402
+from aceleracion.variante2_presupuesto.variante2 import resolver_variante2                            # noqa: E402
+from auditoria.variante1_ponderada.lectura_ponderada import OpcionesAuditoria, TIPO_UNICA           # noqa: E402
+from auditoria.base.resolver import Instancia as InstanciaAuditoria                  # noqa: E402
 from registro_mediciones import guardar                                        # noqa: E402
 
 SALIDA_DEFAULT = Path("pruebas/resultados_propios/parte1_v2_graficas")

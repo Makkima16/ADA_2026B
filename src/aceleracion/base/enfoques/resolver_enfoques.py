@@ -15,9 +15,9 @@ No lee archivos ni escribe nada. Costo: el de las dos DP, Θ(n·B) y Θ(n·D); e
 from dataclasses import dataclass, replace
 from typing import Dict, List, Optional
 
-from aceleracion.aceleracion import MAX_CELDAS_TABLA
-from aceleracion.resolver import InstanciaAceleracion, ResultadoCaso, resolver_caso
-from aceleracion.traza import formatear_caso
+from aceleracion.base.aceleracion import MAX_CELDAS_TABLA
+from aceleracion.base.resolver import InstanciaAceleracion, ResultadoCaso, resolver_caso
+from aceleracion.base.traza import formatear_caso
 
 from .dp_por_valor.resolver import resolver_caso_valor
 from .dp_por_valor.traza import formatear_caso_valor

@@ -8,7 +8,7 @@ según la relación entre B y D = suma de los ahorros.
 
 Uso (desde la raíz del proyecto):
 
-    python3 src/aceleracion/enfoques/dp_por_valor/pruebas_aleatorias.py [--instancias N] [--semilla S]
+    python3 src/aceleracion/base/enfoques/dp_por_valor/pruebas_aleatorias.py [--instancias N] [--semilla S]
         [--n-min A --n-max B] [--costo-min A --costo-max B] [--ahorro-min A --ahorro-max B] [--presupuesto-pct P]
 """
 
@@ -19,15 +19,15 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional
 
-SRC = Path(__file__).resolve().parents[3]
+SRC = Path(__file__).resolve().parents[4]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from aceleracion.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver  # noqa: E402
-from aceleracion.enfoques.dp_por_valor.dp_por_valor import resolver_valor  # noqa: E402
-from aceleracion.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, tamanos_de_tablas  # noqa: E402
-from aceleracion.resolver import InstanciaAceleracion  # noqa: E402
-from aceleracion.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta  # noqa: E402
+from aceleracion.base.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver  # noqa: E402
+from aceleracion.base.enfoques.dp_por_valor.dp_por_valor import resolver_valor  # noqa: E402
+from aceleracion.base.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, tamanos_de_tablas  # noqa: E402
+from aceleracion.base.resolver import InstanciaAceleracion  # noqa: E402
+from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta  # noqa: E402
 
 # Una tabla solo se corre en el experimento si tiene a lo sumo estas celdas (para no tardar minutos).
 CELDAS_EXPERIMENTO = 1_500_000

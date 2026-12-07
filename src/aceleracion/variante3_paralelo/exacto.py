@@ -11,7 +11,7 @@ Eficiencia: T(n, m) = O(2^n * (n + m)). Al final del archivo está la explicaci�
 Variables: n = número de etapas, m = número de aristas, B = presupuesto.
 """
 
-from aceleracion.aceleracion import ErrorDeEntrada, validar_entrada
+from aceleracion.base.aceleracion import ErrorDeEntrada, validar_entrada
 
 from .ruta import ruta_mas_larga
 

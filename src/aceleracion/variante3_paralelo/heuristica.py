@@ -3,11 +3,11 @@
 En cada paso se calcula la ruta crítica con las duraciones actuales y, entre las
 etapas de esa ruta que todavía no se aceleraron, reducen algo (d_i > 0) y caben en
 el presupuesto restante, se acelera la de mayor razón d_i / c_i. Con c_i = 0 la
-razón es infinita; los empates los gana el menor índice. Se detiene cuando ninguna
-etapa de la ruta crítica sirve.
+razón es infinita. Si dos razones empatan gana la de mayor d_i y, si también empatan,
+la de menor índice. Se detiene cuando ninguna etapa de la ruta crítica sirve.
 
-Si hay varias rutas críticas solo se mira una (la que entrega ruta_mas_larga), así
-que un paso puede gastar presupuesto sin bajar la duración. No tiene garantía de
+Si hay varias rutas críticas solo se mira una, la lexicográficamente menor (la que
+entrega ruta_mas_larga), así que un paso puede gastar presupuesto sin bajar la duración. No tiene garantía de
 aproximación.
 
 Eficiencia: T(n, m) = O(n * (n + m)). Al final del archivo está la explicación.
@@ -18,7 +18,7 @@ Variables: n = número de etapas, m = número de aristas, B = presupuesto.
 from dataclasses import dataclass
 from typing import List
 
-from aceleracion.aceleracion import validar_entrada
+from aceleracion.base.aceleracion import validar_entrada
 
 from .ruta import ruta_mas_larga
 
@@ -35,10 +35,17 @@ class Paso:
 
 
 def _mejor_razon(i, j, c, d):
-    """¿La etapa i gana a la j? Compara d_i / c_i con d_j / c_j sin dividir."""
+    """¿La etapa i gana a la j? Mayor razón d / c; empate: mayor d; después, menor índice.
+
+    Las razones se comparan sin dividir (multiplicando en cruz).
+    """
     izquierda = d[i - 1] * c[j - 1]
     derecha = d[j - 1] * c[i - 1]
-    return izquierda > derecha or (izquierda == derecha and i < j)
+    if izquierda != derecha:
+        return izquierda > derecha
+    if d[i - 1] != d[j - 1]:
+        return d[i - 1] > d[j - 1]
+    return i < j
 
 
 def heuristica(t, c, d, aristas, B):
@@ -78,8 +85,8 @@ def heuristica(t, c, d, aristas, B):
 # n = etapas, m = aristas.
 #
 # _mejor_razon -> Θ(1)
-#   Por qué: dos multiplicaciones y a lo sumo tres comparaciones. Multiplicar en cruz
-#   evita dividir por cero y trabajar con decimales.
+#   Por qué: dos multiplicaciones y a lo sumo tres comparaciones (razón, d e índice).
+#   Multiplicar en cruz evita dividir por cero y trabajar con decimales.
 #
 # heuristica -> T(n, m) = O(n · (n + m))
 #   Por qué: cada vuelta del while acelera una etapa distinta, así que hay a lo sumo n

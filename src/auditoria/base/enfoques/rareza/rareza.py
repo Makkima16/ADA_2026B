@@ -28,7 +28,7 @@ el resultado no dependa del orden en que se suman los decimales.
 from dataclasses import dataclass
 from typing import List, Sequence, Set, Tuple
 
-from auditoria.auditoria import Paso, verificar_factibilidad
+from auditoria.base.auditoria import Paso, verificar_factibilidad
 
 
 @dataclass(frozen=True)

@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from aceleracion.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver
-from aceleracion.enfoques.dp_por_valor.dp_por_valor import resolver_valor
-from aceleracion.enfoques.seleccion import elegir_enfoque, resolver_auto, tamanos_de_tablas
-from aceleracion.lectura import leer_casos
-from aceleracion.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta
+from aceleracion.base.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver
+from aceleracion.base.enfoques.dp_por_valor.dp_por_valor import resolver_valor
+from aceleracion.base.enfoques.seleccion import elegir_enfoque, resolver_auto, tamanos_de_tablas
+from aceleracion.base.lectura import leer_casos
+from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta
 
 CARPETA = Path(__file__).resolve().parents[1] / "pruebas" / "casos_propios" / "pd"
 sys.path.insert(0, str(CARPETA))

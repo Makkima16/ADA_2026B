@@ -12,10 +12,10 @@ import time
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence
 
-from .auditoria import cobertura_final, cota_aproximacion, cubre_todo, verificar_factibilidad
+from auditoria.base.auditoria import cobertura_final, cota_aproximacion, cubre_todo, verificar_factibilidad
 from .ponderada import PasoPonderado, validar_costos, voraz_ponderado
-from .resolver import Instancia
-from .verificacion_exacta import optimo_de_referencia
+from auditoria.base.resolver import Instancia
+from auditoria.base.verificacion_exacta import optimo_de_referencia
 
 
 @dataclass(frozen=True)

@@ -10,7 +10,7 @@ elementales; O(...) es el costo asintótico de la línea o de la función.
 
 from typing import Iterable, Optional
 
-from .resolver import Instancia
+from auditoria.base.resolver import Instancia
 from .resolver_ponderada import ResultadoPonderado
 
 

@@ -22,7 +22,7 @@ Al final del archivo están el costo y por qué sale, y los invariantes de ciclo
 
 from typing import Dict, List, Sequence
 
-from aceleracion.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA, validar_entrada
+from aceleracion.base.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA, validar_entrada
 
 
 def verificar_tamano_tabla_valor(n: int, D: int) -> None:

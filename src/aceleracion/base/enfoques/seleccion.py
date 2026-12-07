@@ -9,8 +9,8 @@ No modifica ninguna de las dos DP: solo decide cuál llamar.
 
 from typing import Dict, Tuple
 
-from aceleracion.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA
-from aceleracion.resolver import InstanciaAceleracion, ResultadoCaso, resolver_caso
+from aceleracion.base.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA
+from aceleracion.base.resolver import InstanciaAceleracion, ResultadoCaso, resolver_caso
 
 from .dp_por_valor.resolver import resolver_caso_valor
 

@@ -4,14 +4,14 @@ import math
 import random
 from pathlib import Path
 
-from aceleracion.aceleracion import resolver as resolver_p1
-from aceleracion.lectura import leer_instancia as leer_p1
-from aceleracion.lectura_variante2 import leer_instancia_variante2
-from aceleracion.traza_variante2 import formatear_variante2
-from aceleracion.variante2 import resolver_variante2
-from auditoria.lectura_ponderada import OpcionesAuditoria, TIPO_COMPLETA, TIPO_PARCIAL, TIPO_UNICA
-from auditoria.resolver import Instancia as InstanciaAuditoria
-from aceleracion.resolver import InstanciaAceleracion
+from aceleracion.base.aceleracion import resolver as resolver_p1
+from aceleracion.base.lectura import leer_instancia as leer_p1
+from aceleracion.variante2_presupuesto.lectura_variante2 import leer_instancia_variante2
+from aceleracion.variante2_presupuesto.traza_variante2 import formatear_variante2
+from aceleracion.variante2_presupuesto.variante2 import resolver_variante2
+from auditoria.variante1_ponderada.lectura_ponderada import OpcionesAuditoria, TIPO_COMPLETA, TIPO_PARCIAL, TIPO_UNICA
+from auditoria.base.resolver import Instancia as InstanciaAuditoria
+from aceleracion.base.resolver import InstanciaAceleracion
 
 
 def _caso_sintetico(costos_auditoria, B_conjunto):

@@ -1,6 +1,6 @@
 # Enfoques sobre la DP (Parte 1)
 
-Algoritmos **aparte** de la DP base (`src/aceleracion/aceleracion.py`, función `resolver`), que sigue siendo la solución
+Algoritmos **aparte** de la DP base (`src/aceleracion/base/aceleracion.py`, función `resolver`), que sigue siendo la solución
 de la entrega y no se modifica. A diferencia de los enfoques del voraz (Parte 2), que intentan acercarse al óptimo, estos
 son **exactos**: se distinguen por cuánto cuestan según el tipo de instancia.
 

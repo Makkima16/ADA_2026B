@@ -31,14 +31,14 @@ import time
 from dataclasses import dataclass
 from typing import List, Optional, Sequence
 
-from auditoria.auditoria import cota_aproximacion, verificar_factibilidad
-from auditoria.lectura_ponderada import OpcionesAuditoria
-from auditoria.opciones import depurar
-from auditoria.ponderada import voraz_ponderado
-from auditoria.verificacion_exacta import optimo_de_referencia
+from auditoria.base.auditoria import cota_aproximacion, verificar_factibilidad
+from auditoria.variante1_ponderada.lectura_ponderada import OpcionesAuditoria
+from auditoria.variante1_ponderada.opciones import depurar
+from auditoria.variante1_ponderada.ponderada import voraz_ponderado
+from auditoria.base.verificacion_exacta import optimo_de_referencia
 
-from .aceleracion import resolver as resolver_dp
-from .resolver import InstanciaAceleracion
+from aceleracion.base.aceleracion import resolver as resolver_dp
+from aceleracion.base.resolver import InstanciaAceleracion
 
 
 @dataclass(frozen=True)

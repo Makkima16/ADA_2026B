@@ -26,8 +26,8 @@ DAG con generar_dag(n, densidad, semilla) y B = mitad de la suma de los c_i.
 
 Uso (desde la raíz del proyecto):
 
-    python3 src/cadena_paralela/experimento_graficas.py
-    python3 src/cadena_paralela/experimento_graficas.py --rapido
+    python3 src/aceleracion/variante3_paralelo/experimento_graficas.py
+    python3 src/aceleracion/variante3_paralelo/experimento_graficas.py --rapido
 
 El script no cambia ningún algoritmo: usa `exacto`, `heuristica` y
 `generador_dag.generar_dag` tal como están, con time.perf_counter().
@@ -44,13 +44,13 @@ import time
 from pathlib import Path
 from typing import List, Sequence, Tuple
 
-SRC = Path(__file__).resolve().parents[1]
+SRC = Path(__file__).resolve().parents[2]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from cadena_paralela.exacto import exacto                                    # noqa: E402
-from cadena_paralela.generador_dag import generar_dag                         # noqa: E402
-from cadena_paralela.heuristica import heuristica                            # noqa: E402
+from aceleracion.variante3_paralelo.exacto import exacto                                    # noqa: E402
+from aceleracion.variante3_paralelo.generador_dag import generar_dag                         # noqa: E402
+from aceleracion.variante3_paralelo.heuristica import heuristica                            # noqa: E402
 
 SALIDA = Path("pruebas/resultados_propios/parte3_graficas")
 MEDICIONES = Path("resultados/mediciones")
@@ -211,7 +211,7 @@ def comparar(semilla: int, tamanos: Sequence[int], cantidad: int) -> List[dict]:
 
 
 # --------------------------------------------------------------------- SVG
-# Ayudantes de dibujo con el mismo estilo de src/auditoria/experimento_graficas.py.
+# Ayudantes de dibujo con el mismo estilo de src/auditoria/base/experimento_graficas.py.
 
 def _esc(texto: str) -> str:
     return (texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
@@ -484,7 +484,7 @@ img{max-width:100%;border:1px solid #e5e7eb;margin:8px 0 18px}
 .nota{color:#555;font-size:13px}
 </style></head><body>
 <h1>Variante 3 — datos y figuras</h1>
-<p class="nota">Generado por <code>src/cadena_paralela/experimento_graficas.py</code>. Los tiempos dependen de la máquina.</p>
+<p class="nota">Generado por <code>src/aceleracion/variante3_paralelo/experimento_graficas.py</code>. Los tiempos dependen de la máquina.</p>
 <h2>Tiempo del exacto contra 2^n · (n + m)</h2>
 <table><tr><th>n</th><th>m</th><th>Trabajo teórico</th><th>Mediana (s)</th><th>Cociente</th></tr>
 __EXACTO__</table>

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from auditoria.lectura import leer_casos
-from auditoria.resolver import resolver_caso
+from auditoria.base.lectura import leer_casos
+from auditoria.base.resolver import resolver_caso
 
 CARPETA = Path(__file__).resolve().parents[1] / "pruebas" / "casos_propios" / "voraz"
 

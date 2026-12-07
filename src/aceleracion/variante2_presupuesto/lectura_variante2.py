@@ -13,12 +13,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Union
 
-from auditoria import lectura as lectura_p2
-from auditoria.lectura_ponderada import OpcionesAuditoria, leer_opciones
+from auditoria.base import lectura as lectura_p2
+from auditoria.variante1_ponderada.lectura_ponderada import OpcionesAuditoria, leer_opciones
 
-from . import lectura as lectura_p1
-from .lectura import ErrorDeLectura, _entero
-from .resolver import InstanciaAceleracion
+from aceleracion.base import lectura as lectura_p1
+from aceleracion.base.lectura import ErrorDeLectura, _entero
+from aceleracion.base.resolver import InstanciaAceleracion
 
 CAMPO_PRESUPUESTO_CONJUNTO = "presupuesto_conjunto_aceleracion_y_auditoria"
 

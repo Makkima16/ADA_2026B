@@ -4,7 +4,7 @@ Devuelve texto; no calcula nada del problema. La evidencia de un caso es
 `formatear_caso_valor(resultado)`, con un `ResultadoCaso` de `resolver_caso_valor`.
 """
 
-from aceleracion.resolver import ResultadoCaso
+from aceleracion.base.resolver import ResultadoCaso
 
 # La tabla tiene (n+1) x (D+1) celdas: solo se imprime completa si D es pequeño.
 D_MAX_TABLA = 100

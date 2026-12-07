@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from aceleracion import lectura as lectura_p1
-from aceleracion.lectura_variante2 import leer_instancia_variante2, trae_datos as trae_v2
-from aceleracion.variante2 import resolver_variante2
-from auditoria import lectura as lectura_p2
-from cadena_paralela import lectura as lectura_v3
+from aceleracion.base import lectura as lectura_p1
+from aceleracion.variante2_presupuesto.lectura_variante2 import leer_instancia_variante2, trae_datos as trae_v2
+from aceleracion.variante2_presupuesto.variante2 import resolver_variante2
+from auditoria.base import lectura as lectura_p2
+from aceleracion.variante3_paralelo import lectura as lectura_v3
 
 
 def _caso(tmp_path, parametros):

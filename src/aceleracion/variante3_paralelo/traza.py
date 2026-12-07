@@ -22,12 +22,12 @@ def _bloque_solucion(resultado, titulo, s):
     ]
 
 
-def formatear_resultado(resultado: ResultadoCaso) -> str:
+def formatear_resultado(resultado: ResultadoCaso, titulo: str = "Variante 3: etapas en paralelo") -> str:
     inst = resultado.instancia
     lineas = [
         "Caso: %s" % resultado.nombre,
-        "Variante 3: etapas en paralelo (n = %d, m = %d, B = %d)"
-        % (resultado.n, resultado.m, resultado.B),
+        "%s (n = %d, m = %d, B = %d)"
+        % (titulo, resultado.n, resultado.m, resultado.B),
         "Duración sin acelerar: %d" % resultado.duracion_original,
         "Ruta crítica sin acelerar: %s" % _nombres(resultado, resultado.ruta_original, " -> "),
         "",

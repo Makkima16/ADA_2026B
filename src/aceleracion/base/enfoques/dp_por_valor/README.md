@@ -1,7 +1,7 @@
 # Enfoque — DP por valor (Parte 1)
 
 Programación dinámica **exacta** que indexa la tabla por el **ahorro** v en vez de por el presupuesto b. No reemplaza a la
-DP base (`src/aceleracion/aceleracion.py`), que sigue siendo la solución de la entrega.
+DP base (`src/aceleracion/base/aceleracion.py`), que sigue siendo la solución de la entrega.
 
 - **Tabla:** `C[i][v]` = menor costo para lograr exactamente un ahorro v con las primeras i etapas; INF (= B + 1) si no
   se puede o si el costo pasa de B. Recurrencia: `C[i][v] = mín( C[i-1][v] , c_i + C[i-1][v-d_i] )` (la segunda opción solo
@@ -22,5 +22,5 @@ DP base (`src/aceleracion/aceleracion.py`), que sigue siendo la solución de la 
     solución de este enfoque es el mínimo para ese ahorro.
 - **Pruebas:** `tests/test_enfoque_dp_por_valor.py` (contra la DP base y la fuerza bruta en instancias con semilla fija,
   casos borde, elección y error de memoria).
-- **Experimento:** `python3 src/aceleracion/enfoques/dp_por_valor/experimento.py [--semilla S]` (desde la raíz) muestra
+- **Experimento:** `python3 src/aceleracion/base/enfoques/dp_por_valor/experimento.py [--semilla S]` (desde la raíz) muestra
   dónde se cruzan las dos.

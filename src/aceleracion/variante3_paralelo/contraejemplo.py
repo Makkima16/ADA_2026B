@@ -14,7 +14,7 @@ Se buscan dos clases de contraejemplo:
 "La más simple" se refiere a las instancias muestreadas: no demuestra que no exista
 otra más pequeña.
 
-Comando: python3 src/cadena_paralela/contraejemplo.py [--intentos N] [--semilla S]
+Comando: python3 src/aceleracion/variante3_paralelo/contraejemplo.py [--intentos N] [--semilla S]
 """
 
 import argparse
@@ -24,13 +24,13 @@ from pathlib import Path
 from typing import Optional
 
 if __package__ in (None, ""):  # ejecutado como archivo
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from cadena_paralela.exacto import exacto
-from cadena_paralela.heuristica import heuristica
-from cadena_paralela.lectura import InstanciaDAG
-from cadena_paralela.resolver import resolver_caso
-from cadena_paralela.traza import formatear_resultado
+from aceleracion.variante3_paralelo.exacto import exacto
+from aceleracion.variante3_paralelo.heuristica import heuristica
+from aceleracion.variante3_paralelo.lectura import InstanciaDAG
+from aceleracion.variante3_paralelo.resolver import resolver_caso
+from aceleracion.variante3_paralelo.traza import formatear_resultado
 
 SEMILLA = 2026
 INTENTOS_POR_N = 20000

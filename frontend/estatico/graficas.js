@@ -12,7 +12,7 @@ const FUENTE = "Segoe UI, system-ui, -apple-system, Roboto, Ubuntu, Arial, sans-
 const FUENTE_MONO = "ui-monospace, Consolas, 'DeVu Sans Mono', Menlo, monospace";
 
 const ORDEN = [["parte1", "Parte 1"], ["parte2", "Parte 2"], ["variante1", "Variante 1"],
-  ["variante2", "Variante 2"], ["variante3", "Variante 3"]];
+  ["variante2", "Variante 2"], ["variante3", "Variante 3"], ["variante4", "Variante 4"]];
 
 const estado = { datos: null, parte: null };
 
@@ -292,7 +292,7 @@ function panelBarras(g, destino) {
   el("text", { x: 16, y: 22, "font-family": FUENTE, "font-size": 15, "font-weight": 750, fill: PALETA.texto }, svg)
     .textContent = g.titulo.split("·").pop().trim();
   el("text", { x: 16, y: 40, "font-family": FUENTE, "font-size": 11.5, "font-weight": 650, fill: PALETA.texto2 }, svg)
-    .textContent = "% de instancias con tamaño óptimo";
+    .textContent = "% de instancias con " + (g.que || "tamaño") + " óptimo";
   const py = (v) => H - M.f - v / 100 * (H - M.s - M.f);
   const p = pasoBueno(100, 5);
   for (let v = 0; v <= 100; v += p) {
@@ -310,7 +310,7 @@ function panelBarras(g, destino) {
       fill: color, rx: 6, tabindex: "0", role: "img",
       "aria-label": f.etiqueta + ": " + coma(f.proporcion * 100) + " % óptimas" }, svg);
     agregarTip(rect, tipHTML([
-      [g.eje_x, f.etiqueta], ["Instancias", f.instancias], ["Con tamaño óptimo", f.optimas],
+      [g.eje_x, f.etiqueta], ["Instancias", f.instancias], ["Con " + (g.que || "tamaño") + " óptimo", f.optimas],
       ["Proporción", f.proporcion * 100], ["Razón máxima voraz ÷ óptimo", f.razon_maxima],
       ["H(d) máxima", f.H_d_maxima], ["Veces que superó H(d)", f.superan_H_d]]));
     el("text", { x: cx, y: py(f.proporcion * 100) - 8, "text-anchor": "middle", "font-family": FUENTE, "font-size": 13, "font-weight": 750, fill: PALETA.texto }, svg)
@@ -322,7 +322,7 @@ function panelBarras(g, destino) {
     el("text", { x: cx, y: H - M.f + 53, "text-anchor": "middle", "font-family": FUENTE, "font-size": 10.5, fill: PALETA.texto3 }, svg)
       .textContent = f.instancias + " instancias";
   });
-  destino.appendChild(bloqueGraf("Proporción de instancias en que el voraz da el tamaño óptimo; bajo cada barra, la razón máxima frente a H(d)", svg, g.id));
+  destino.appendChild(bloqueGraf("Proporción de instancias en que el voraz da el " + (g.que || "tamaño") + " óptimo; bajo cada barra, la razón máxima frente a H(d)", svg, g.id));
 }
 
 function panelLineas(g, destino, extra) {

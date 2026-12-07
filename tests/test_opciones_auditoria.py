@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from auditoria.lectura import leer_instancia
-from auditoria.lectura_ponderada import ErrorDeCostos, TIPO_COMPLETA, TIPO_PARCIAL, leer_opciones
-from auditoria.opciones import depurar, formatear_opciones
-from auditoria.resolver_ponderada import resolver_caso_ponderado
-from auditoria.traza_ponderada import formatear_resultado_ponderado
+from auditoria.base.lectura import leer_instancia
+from auditoria.variante1_ponderada.lectura_ponderada import ErrorDeCostos, TIPO_COMPLETA, TIPO_PARCIAL, leer_opciones
+from auditoria.variante1_ponderada.opciones import depurar, formatear_opciones
+from auditoria.variante1_ponderada.resolver_ponderada import resolver_caso_ponderado
+from auditoria.variante1_ponderada.traza_ponderada import formatear_resultado_ponderado
 
 PROFESORA = Path(__file__).resolve().parents[1] / "pruebas" / "casos_propios" / "pd" / "entrada_G3_mochila_20_nodos.json"
 

@@ -9,7 +9,7 @@ Eficiencia: T(n, m) = O(n + m). Al final del archivo está la explicación.
 Variables: n = número de etapas, m = número de aristas.
 """
 
-from aceleracion.aceleracion import ErrorDeEntrada
+from aceleracion.base.aceleracion import ErrorDeEntrada
 
 
 class ErrorDeCiclo(ErrorDeEntrada):
@@ -82,9 +82,9 @@ def orden_topologico(n, aristas):
 def ruta_mas_larga(duraciones, aristas):
     """Devuelve (longitud, camino) de la ruta más larga; duraciones[i - 1] es la de la etapa i.
 
-    Si hay varias rutas críticas devuelve una sola, siempre la misma: termina en la
-    etapa de menor índice entre las que acaban más tarde y, hacia atrás, toma en cada
-    paso el predecesor de menor índice entre los que acaban más tarde.
+    El camino va de una etapa sin predecesores a una sin sucesores. Si hay varias
+    rutas críticas devuelve la lexicográficamente menor: la de menor primera etapa y,
+    si coinciden, la de menor segunda etapa, y así sucesivamente.
     Con n = 0 devuelve (0, []). Las duraciones deben ser no negativas.
     """
     n = len(duraciones)
@@ -93,28 +93,27 @@ def ruta_mas_larga(duraciones, aristas):
     if n == 0:
         return 0, []
 
-    fin = [0] * (n + 1)     # fin[v] = longitud de la ruta más larga que termina en v
-    previo = [0] * (n + 1)  # etapa anterior en esa ruta; 0 si v la inicia
-    for v in orden:
+    cola = [0] * (n + 1)       # cola[v] = longitud de la ruta más larga que empieza en v
+    siguiente = [0] * (n + 1)  # etapa que sigue a v en esa ruta; 0 si v la termina
+    for v in reversed(orden):
         mejor = 0
-        for u in predecesores[v]:
-            if mejor == 0 or fin[u] > fin[mejor] or (fin[u] == fin[mejor] and u < mejor):
+        for u in sucesores[v]:
+            if mejor == 0 or cola[u] > cola[mejor] or (cola[u] == cola[mejor] and u < mejor):
                 mejor = u
-        previo[v] = mejor
-        fin[v] = fin[mejor] + duraciones[v - 1]  # fin[0] = 0
+        siguiente[v] = mejor
+        cola[v] = duraciones[v - 1] + cola[mejor]  # cola[0] = 0
 
-    ultima = 1
-    for v in range(2, n + 1):
-        if fin[v] > fin[ultima]:
-            ultima = v
+    primera = 0
+    for v in range(1, n + 1):
+        if not predecesores[v] and (primera == 0 or cola[v] > cola[primera]):
+            primera = v
 
     camino = []
-    v = ultima
+    v = primera
     while v != 0:
         camino.append(v)
-        v = previo[v]
-    camino.reverse()
-    return fin[ultima], camino
+        v = siguiente[v]
+    return cola[primera], camino
 
 
 # =============================================================================
@@ -132,9 +131,11 @@ def ruta_mas_larga(duraciones, aristas):
 #   lista de predecesores una sola vez.
 #
 # ruta_mas_larga -> T(n, m) = Θ(n + m)
-#   Por qué: vecinos (n + m) + orden (n + m) + programación dinámica sobre el orden (una
-#   vuelta por etapa y, en total, una por arista) + buscar la etapa final (n) +
-#   reconstruir el camino (a lo sumo n).
+#   Por qué: vecinos (n + m) + orden (n + m) + programación dinámica sobre el orden al
+#   revés (una vuelta por etapa y, en total, una por arista) + buscar la etapa inicial (n)
+#   + reconstruir el camino (a lo sumo n). Se calcula desde el final hacia el inicio para
+#   poder armar el camino hacia adelante, eligiendo en cada paso el menor índice: eso es
+#   lo que da la ruta lexicográficamente menor sin comparar rutas completas.
 #
 # Memoria: Θ(n + m).
 # =============================================================================

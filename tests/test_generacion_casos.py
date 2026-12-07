@@ -94,7 +94,7 @@ def test_probar_de_punta_a_punta_y_sin_acumular(tmp_path):
         proceso = probar.probar(casos, salida)
         assert proceso.returncode == 0, proceso.stderr
         filas = probar.leer_resumen(salida)
-        assert len(filas) == 4 * 14                             # por caso: parte1 (+2 tablas), parte2 (+8 enfoques), variante1 y variante1_parcial
+        assert len(filas) == 4 * 16                             # por caso: parte1 (+2 tablas), parte2 (+8 enfoques), variante1, variante1_parcial, variante2 y variante3
         partes = {f["parte"] for f in filas}
         assert {"parte1", "parte1_presupuesto", "parte1_valor", "parte2", "parte2_voraz", "parte2_todo", "variante1", "variante1_parcial"} <= partes
     assert "Parte 1" in probar.leer_comparacion(salida)

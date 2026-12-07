@@ -7,7 +7,7 @@ ahorro y cuál elige `elegir_enfoque`. Todo con semilla fija: mismo código = mi
 
 Uso (desde la raíz del proyecto):
 
-    python3 src/aceleracion/enfoques/dp_por_valor/experimento.py [--semilla S]
+    python3 src/aceleracion/base/enfoques/dp_por_valor/experimento.py [--semilla S]
 """
 
 import argparse
@@ -16,15 +16,15 @@ import sys
 import time
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parents[3]
+SRC = Path(__file__).resolve().parents[4]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from aceleracion.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada  # noqa: E402
-from aceleracion.enfoques.dp_por_valor.dp_por_valor import resolver_valor  # noqa: E402
-from aceleracion.enfoques.seleccion import elegir_enfoque, tamanos_de_tablas  # noqa: E402
-from aceleracion.aceleracion import resolver  # noqa: E402
-from aceleracion.resolver import InstanciaAceleracion  # noqa: E402
+from aceleracion.base.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada  # noqa: E402
+from aceleracion.base.enfoques.dp_por_valor.dp_por_valor import resolver_valor  # noqa: E402
+from aceleracion.base.enfoques.seleccion import elegir_enfoque, tamanos_de_tablas  # noqa: E402
+from aceleracion.base.aceleracion import resolver  # noqa: E402
+from aceleracion.base.resolver import InstanciaAceleracion  # noqa: E402
 
 
 def _instancia(rng, n, max_c, max_d, B):

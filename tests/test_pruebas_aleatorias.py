@@ -10,8 +10,8 @@ from http.server import ThreadingHTTPServer
 
 import pytest
 
-from aceleracion.enfoques.dp_por_valor import pruebas_aleatorias as pd
-from auditoria.enfoques.comparacion.ablacion import COMBINACIONES, ablacion, ablacion_detalle
+from aceleracion.base.enfoques.dp_por_valor import pruebas_aleatorias as pd
+from auditoria.base.enfoques.comparacion.ablacion import COMBINACIONES, ablacion, ablacion_detalle
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "frontend"))
 import servidor  # noqa: E402
@@ -89,7 +89,7 @@ def test_voraz_detalle_con_una_sola_familia():
 
 
 def test_voraz_ejemplos_son_casos_donde_la_combinacion_empeora_al_voraz():
-    from auditoria.auditoria import voraz
+    from auditoria.base.auditoria import voraz
     d = ablacion_detalle(150, 2026, None, ejemplos=2)
     assert d["ejemplos"]
     for nombre, lista in d["ejemplos"].items():
@@ -170,7 +170,7 @@ def test_generar_probar_y_resumen_por_parte(url, carpetas):
     estado, d = _post(url, "/api/aleatorios/generar", {"cantidad": 6, "semilla": 3, "n_min": 5, "n_max": 9, "r_min": 4, "r_max": 7})
     assert estado == 200 and len(d["casos"]) == 6 and d["enfoques"] == {}
     estado, d = _post(url, "/api/aleatorios/probar", {})
-    assert estado == 200 and len(d["resumen"]) == 6 * 14
+    assert estado == 200 and len(d["resumen"]) == 6 * 16
     e = d["enfoques"]
     assert e["casos"] == 6 and e["parte1"]["hechas"] == 6 and e["parte2"]["instancias"] == 6 and e["variante"]["casos"] == 6
     assert e["variante_parcial"]["casos"] == 6 and e["variante_parcial"]["con_parcial"] > 0    # la extensión con parciales se mide aparte
@@ -235,9 +235,9 @@ def _caso_con_costos():
 
 
 def test_variante_devuelve_las_dos_versiones_paso_a_paso(url):
-    from auditoria.lectura_ponderada import leer_opciones
-    from auditoria.opciones import depurar
-    from auditoria.resolver_ponderada import resolver_caso_ponderado
+    from auditoria.variante1_ponderada.lectura_ponderada import leer_opciones
+    from auditoria.variante1_ponderada.opciones import depurar
+    from auditoria.variante1_ponderada.resolver_ponderada import resolver_caso_ponderado
     texto = _caso_con_costos()
     estado, d = _post(url, "/api/auditoria/variante", {"texto": texto, "nombre": "v"})
     assert estado == 200 and not d["sin_costos"] and d["n"] == 8 and d["r"] == 6 and d["n_parciales"] > 0
@@ -253,7 +253,7 @@ def test_variante_devuelve_las_dos_versiones_paso_a_paso(url):
     import tempfile, pathlib
     ruta = pathlib.Path(tempfile.mkdtemp()) / "v.json"
     ruta.write_text(texto, encoding="utf-8")
-    from auditoria.lectura import leer_instancia
+    from auditoria.base.lectura import leer_instancia
     op = leer_opciones(ruta, leer_instancia(ruta))
     rv = resolver_caso_ponderado(op.instancia, op.costos)
     assert p["costo_real"] == depurar(rv.J, op).costo_real and p["optimo_costo"] == rv.optimo_costo

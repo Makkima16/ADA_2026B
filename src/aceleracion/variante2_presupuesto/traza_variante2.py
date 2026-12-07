@@ -1,6 +1,6 @@
 """Traza y formateo de resultados para la Variante 2 (presupuesto conjunto).  [Integrante 1]"""
 
-from .traza import B_MAX_TABLA, formatear_decisiones, formatear_tabla
+from aceleracion.base.traza import B_MAX_TABLA, formatear_decisiones, formatear_tabla
 from .variante2 import ResultadoVariante2
 
 

@@ -5,13 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from auditoria.auditoria import cubre_todo, fuerza_bruta
-from auditoria.lectura import leer_instancia
-from auditoria.lectura_ponderada import leer_opciones
-from auditoria.ponderada import fuerza_bruta_ponderada
-from auditoria.resolver import resolver_caso
-from auditoria.resolver_ponderada import resolver_caso_ponderado
-from auditoria.verificacion_exacta import (METODO_FUERZA_BRUTA, METODO_SUBCONJUNTOS, R_MAX_EXACTO, minimo_por_subconjuntos,
+from auditoria.base.auditoria import cubre_todo, fuerza_bruta
+from auditoria.base.lectura import leer_instancia
+from auditoria.variante1_ponderada.lectura_ponderada import leer_opciones
+from auditoria.variante1_ponderada.ponderada import fuerza_bruta_ponderada
+from auditoria.base.resolver import resolver_caso
+from auditoria.variante1_ponderada.resolver_ponderada import resolver_caso_ponderado
+from auditoria.base.verificacion_exacta import (METODO_FUERZA_BRUTA, METODO_SUBCONJUNTOS, R_MAX_EXACTO, minimo_por_subconjuntos,
                                            optimo_de_referencia)
 
 PROFESORA = Path(__file__).resolve().parents[1] / "pruebas" / "casos_propios" / "pd" / "entrada_G3_mochila_20_nodos.json"

@@ -2,10 +2,10 @@
 
 import pytest
 
-from aceleracion.aceleracion import ErrorDeEntrada
-from aceleracion.resolver import InstanciaAceleracion, resolver_caso
-from aceleracion.traza import B_MAX_TABLA, formatear_caso
-from aceleracion.verificacion import N_MAX_FUERZA_BRUTA
+from aceleracion.base.aceleracion import ErrorDeEntrada
+from aceleracion.base.resolver import InstanciaAceleracion, resolver_caso
+from aceleracion.base.traza import B_MAX_TABLA, formatear_caso
+from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA
 
 
 def _ejemplo(**cambios):

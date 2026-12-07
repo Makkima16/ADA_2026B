@@ -3,11 +3,11 @@
 Herramienta de apoyo con una **página de inicio** y un visor por parte: **Parte 1 (aceleración de la cadena, programación dinámica)** y **Parte 2 (cobertura mínima de auditoría, voraz)**. Más abajo, la sección de la Parte 1; lo que sigue de esta introducción describe la Parte 2.
 
 La Parte 2 permite Permite cargar un caso, ejecutar el
-voraz de la entrega y los enfoques de `src/auditoria/enfoques/`, y ver paso a paso cómo decide cada uno y por qué.
+voraz de la entrega y los enfoques de `src/auditoria/base/enfoques/`, y ver paso a paso cómo decide cada uno y por qué.
 Sirve para explicar y defender el algoritmo con lenguaje entendible para cualquier persona.
 
 El visor **no es un entregable** ni reemplaza las evidencias: las evidencias de la entrega salen de
-`resolver_caso` y de la traza de `src/auditoria/`. Está en el repositorio como herramienta de demostración.
+`resolver_caso` y de la traza de `src/auditoria/base/`. Está en el repositorio como herramienta de demostración.
 
 ## Variante 2: presupuesto conjunto (`/conjunto`)
 
@@ -25,7 +25,7 @@ Se entra desde la página de inicio o con el selector de arriba. Carga un caso (
 - el grafo con la ruta crítica, las etapas aceleradas y las candidatas, en tres vistas: sin acelerar, heurística paso a paso (elegir y volver a medir) y solución exacta;
 - la evidencia en texto.
 
-El exacto solo se corre con n ≤ 20 y la página admite hasta 200 etapas. El servidor (`visor_paralelo.py`) usa `leer_instancia`, `resolver_caso` y `formatear_resultado` de `src/cadena_paralela/`; solo calcula la columna de cada etapa para dibujarla. Pruebas en `tests/test_frontend_paralelo.py`.
+El exacto solo se corre con n ≤ 20 y la página admite hasta 200 etapas. El servidor (`visor_paralelo.py`) usa `leer_instancia`, `resolver_caso` y `formatear_resultado` de `src/aceleracion/variante3_paralelo/`; solo calcula la columna de cada etapa para dibujarla. Pruebas en `tests/test_frontend_paralelo.py`.
 
 ## Pensado para quien no sabe de algoritmos (2026-11-28)
 
@@ -54,7 +54,7 @@ para cambiar de puerto y `--no-abrir` para no abrir el navegador. El navegador s
   con casillas los riesgos que revisa. Sirve para transcribir un caso venga como venga.
 - **Desde texto:** pegar el caso. Si el texto empieza con `{` se lee como JSON; si no, como el formato `.txt`.
 
-La lectura es la de `src/auditoria/lectura.py`: si un caso viene mal escrito, el mensaje de error es el del lector del
+La lectura es la de `src/auditoria/base/lectura.py`: si un caso viene mal escrito, el mensaje de error es el del lector del
 proyecto. Los riesgos se numeran del 1 al r.
 
 ## Qué muestra
@@ -99,7 +99,7 @@ cuenta el problema, por qué no se prueba todo, qué es la programación dinámi
 con un ejemplo pequeño que se puede desplegar) y una comparación; en la Parte 2 cuenta el problema, qué es un método voraz y qué
 hace cada uno (voraz normal, esenciales, rareza, parejas), cómo se combinan y cuáles tienen garantía demostrada. Una barra de botones elige qué enfoque se explica y solo se muestra
 ese (Parte 1: por presupuesto, por valor, compararlos; Parte 2: voraz normal, esenciales, rareza, parejas y las combinaciones); la lógica es `estatico/explicacion.js`, común a las dos páginas, y se maneja también con las flechas del teclado.
-La pestaña "Armar una combinación" de la Parte 2 deja encender los ingredientes (esenciales, rareza, parejas) y muestra el detalle de esa combinación: la idea, cómo decide paso a paso, qué arregla, qué aporta cada ingrediente (cuántas fallas habría sin él), cuántas veces falla en 9000 instancias, cómo se compara con el voraz normal (mejora / igual / peor), el peor caso medido, el costo y la garantía (solo el voraz normal y las esenciales la tienen demostrada). La lógica es `estatico/combinador.js` y las cifras salen de `ablacion_detalle(3000, 2026)` (`src/auditoria/enfoques/comparacion/ablacion.py`); una prueba en `tests/test_enfoques.py` comprueba que las cifras escritas en el visor sean las del código.
+La pestaña "Armar una combinación" de la Parte 2 deja encender los ingredientes (esenciales, rareza, parejas) y muestra el detalle de esa combinación: la idea, cómo decide paso a paso, qué arregla, qué aporta cada ingrediente (cuántas fallas habría sin él), cuántas veces falla en 9000 instancias, cómo se compara con el voraz normal (mejora / igual / peor), el peor caso medido, el costo y la garantía (solo el voraz normal y las esenciales la tienen demostrada). La lógica es `estatico/combinador.js` y las cifras salen de `ablacion_detalle(3000, 2026)` (`src/auditoria/base/enfoques/comparacion/ablacion.py`); una prueba en `tests/test_enfoques.py` comprueba que las cifras escritas en el visor sean las del código.
 El panel "Las combinaciones" de la Parte 2 explica qué arregla cada ingrediente, por qué juntos funcionan mejor, cuántas veces falla cada
 combinación (9000 instancias con n ≤ 12, con barras), cuándo brilla cada una, el costo en tiempo y las limitaciones (sin garantía demostrada,
 instancias pequeñas y ingredientes elegidos mirando los mismos resultados). Las cifras salen de `comparacion/experimento.py` con semilla 2026 y están escritas a mano en `index.html`: si cambia el experimento hay que actualizarlas.
@@ -148,7 +148,7 @@ Sobre la sección de resultados hay un selector **«Qué quieres ver»**: **Vora
 
 Mismo esquema y misma paleta que el visor de la Parte 2: primero se carga el caso y luego se ve el resultado paso a paso.
 
-- **Cargar el caso:** subir o arrastrar un `.json` (formato de la profesora, lo lee `src/aceleracion/lectura.py`), crear el
+- **Cargar el caso:** subir o arrastrar un `.json` (formato de la profesora, lo lee `src/aceleracion/base/lectura.py`), crear el
   caso a mano (cantidad de etapas, presupuesto B y, por etapa, duración t, costo c y ahorro d, con validación de
   d ≤ t) o pegar el JSON. La vista previa avisa si el presupuesto alcanza para acelerarlo todo, si alguna etapa cuesta
   más que B o no ahorra nada, y ordena las etapas por ahorro por unidad de costo.
@@ -164,7 +164,7 @@ Mismo esquema y misma paleta que el visor de la Parte 2: primero se carga el cas
   comparación); los de la simulación cambian solo la tabla y el paso a paso. Así se puede ver el resultado de un enfoque
   mientras la simulación sigue en otro. Lo mismo vale en el visor del voraz (voraz normal e ingredientes).
 - **Dos enfoques, a elegir:** arriba de la tabla, un selector con **Por presupuesto** (la DP base) y **Por valor**
-  (`src/aceleracion/enfoques/dp_por_valor/`). Muestra cuántas celdas tendría cada tabla y cuál conviene (la de menos
+  (`src/aceleracion/base/enfoques/dp_por_valor/`). Muestra cuántas celdas tendría cada tabla y cuál conviene (la de menos
   celdas); la que no cabe en memoria queda deshabilitada. Al cargar un caso se muestra el recomendado en ambos lados y se puede cambiar en
   cualquier momento: el otro enfoque se pide al servidor una sola vez y queda en memoria. En la tabla por valor las columnas son el
   ahorro que se quiere lograr, cada celda es el menor costo (∞ si no se puede o pasa de B) y la reconstrucción parte del
@@ -178,7 +178,7 @@ Mismo esquema y misma paleta que el visor de la Parte 2: primero se carga el cas
 ## Decisiones
 
 - **No duplica la lógica de los algoritmos.** El navegador le habla al servidor local (`servidor.py`, `http.server`),
-  que importa `leer_instancia` y `resolver_caso` de `src/auditoria/` (y los equivalentes de `src/aceleracion/` para la Parte 1) y las combinaciones de `src/auditoria/enfoques/`
+  que importa `leer_instancia` y `resolver_caso` de `src/auditoria/base/` (y los equivalentes de `src/aceleracion/base/` para la Parte 1) y las combinaciones de `src/auditoria/base/enfoques/`
   (`comparar_caso`, vía `voraz_ablacion_traza`). Lo que se ve es lo que calculan esos módulos.
 - **Los textos de las explicaciones son plantillas.** Están escritas en `estatico/app.js` (funciones
   `razonEleccion`, `explicacionPaso`, `introMetodo` y `dibujarCosto`) y se rellenan con los datos reales de la traza.
@@ -187,7 +187,7 @@ Mismo esquema y misma paleta que el visor de la Parte 2: primero se carga el cas
   se recuerda siempre, haya o no empate) y el visor no recalcula "ninguna otra pareja revisa más": se apoya en el
   algoritmo.
 - **Lenguaje no técnico en pantalla** (riesgos, interacciones) y notación formal en el costo y la vista técnica.
-- **Formato de la profesora:** si cambia, se adapta únicamente `src/auditoria/lectura.py` y el visor sigue funcionando.
+- **Formato de la profesora:** si cambia, se adapta únicamente `src/auditoria/base/lectura.py` y el visor sigue funcionando.
 - **Sin dependencias nuevas:** nada que registrar en `requirements.txt`. Requiere un navegador.
 
 ## Archivos
@@ -216,7 +216,7 @@ python3 frontend/fuerza_bruta_demo.py ruta/al/caso.txt
 
 Acepta uno o varios archivos `.json` o `.txt`. Para cada caso con n ≤ 12 muestra, por tamaño de combinación, cuántas se
 probaron, el mínimo real, cuántas combinaciones revisó de 2^n, el tiempo y la comparación con el voraz. Con n > 12 o un
-caso no factible avisa y no ejecuta. No reimplementa el algoritmo: llama a `fuerza_bruta` de `src/auditoria/auditoria.py` y
+caso no factible avisa y no ejecuta. No reimplementa el algoritmo: llama a `fuerza_bruta` de `src/auditoria/base/auditoria.py` y
 solo cuenta lo que revisó.
 
 ## Limitaciones

@@ -1,6 +1,6 @@
 """Datos de la Variante 3 para el visor (página /paralelo).
 
-No contiene lógica del problema: lee con `cadena_paralela.lectura`, resuelve con
+No contiene lógica del problema: lee con `aceleracion.variante3_paralelo.lectura`, resuelve con
 `resolver_caso` y toma la evidencia de `formatear_resultado`. Solo agrega lo que
 hace falta para dibujar (la columna de cada etapa) y los casos de ejemplo.
 """
@@ -10,12 +10,12 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
-from cadena_paralela.contraejemplo import buscar
-from cadena_paralela.exacto import N_MAX_EXACTO
-from cadena_paralela.lectura import leer_instancia
-from cadena_paralela.resolver import resolver_caso
-from cadena_paralela.ruta import orden_topologico
-from cadena_paralela.traza import formatear_resultado
+from aceleracion.variante3_paralelo.contraejemplo import buscar
+from aceleracion.variante3_paralelo.exacto import N_MAX_EXACTO
+from aceleracion.variante3_paralelo.lectura import leer_instancia
+from aceleracion.variante3_paralelo.resolver import resolver_caso
+from aceleracion.variante3_paralelo.ruta import orden_topologico
+from aceleracion.variante3_paralelo.traza import formatear_resultado
 
 RAIZ = Path(__file__).resolve().parents[1]
 CASO_DOCENTE = RAIZ / "casos" / "entrada_G3_mochila_20_nodos.json"

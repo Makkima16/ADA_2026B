@@ -22,7 +22,7 @@ faltan). Total: |J| ≤ |E| + H(d)·(OPT − |E|) ≤ H(d)·OPT, porque H(d) ≥
 
 from typing import List, Sequence, Set, Tuple
 
-from auditoria.auditoria import Paso, paso_voraz, verificar_factibilidad
+from auditoria.base.auditoria import Paso, paso_voraz, verificar_factibilidad
 
 
 def interacciones_esenciales(r: int, S: Sequence[Set[int]]) -> List[int]:

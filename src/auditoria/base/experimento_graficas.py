@@ -11,8 +11,8 @@ Genera, con semilla fija:
 
 Uso (desde la raiz del proyecto):
 
-    python3 src/auditoria/experimento_graficas.py
-    python3 src/auditoria/experimento_graficas.py --instancias 100 --sin-9000
+    python3 src/auditoria/base/experimento_graficas.py
+    python3 src/auditoria/base/experimento_graficas.py --instancias 100 --sin-9000
 
 Para pasar los SVG a PNG (Word no inserta SVG con el flujo actual del informe):
 
@@ -37,12 +37,13 @@ import time
 from pathlib import Path
 from typing import Dict, List, Sequence, Tuple
 
-SRC = Path(__file__).resolve().parents[1]
+SRC = Path(__file__).resolve().parents[2]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from auditoria.auditoria import cota_aproximacion, fuerza_bruta, voraz          # noqa: E402
-from auditoria.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instancia_aleatoria  # noqa: E402
+import registro_mediciones                                                          # noqa: E402
+from auditoria.base.auditoria import cota_aproximacion, fuerza_bruta, voraz          # noqa: E402
+from auditoria.base.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instancia_aleatoria  # noqa: E402
 
 SALIDA = Path("pruebas/resultados_propios/parte2_graficas")
 TAMANOS_TIEMPO = (20, 40, 80, 120, 160, 320)
@@ -289,7 +290,8 @@ def _ajuste_potencial(filas: Sequence[dict]) -> Tuple[float, float]:
     return a, b
 
 
-def figura_tiempo(filas: Sequence[dict], destino: Path) -> None:
+def figura_tiempo(filas: Sequence[dict], destino: Path,
+                  titulo: str = "Tiempo del voraz frente a n · r · min(n, r)") -> None:
     """SVG de tiempo contra n*r*min(n, r), con aleatorio y peor caso."""
     left, right, top, bottom = 95, 30, 82, 82
     p0x, p1x = left, 900 - right
@@ -299,7 +301,7 @@ def figura_tiempo(filas: Sequence[dict], destino: Path) -> None:
     xmin, xmax = min(trabajos) * 0.75, max(trabajos) * 2.0
     ymin, ymax = min(tiempos) * 0.55, max(tiempos) * 1.8
     partes = _svg_inicio(
-        "Tiempo del voraz frente a n · r · min(n, r)",
+        titulo,
         "Mediana de %d corridas; ejes logarítmicos; n = r en el caso aleatorio y r = 2n − 1 en el peor caso"
         % REPETICIONES,
     )
@@ -351,7 +353,10 @@ def figura_tiempo(filas: Sequence[dict], destino: Path) -> None:
     destino.write_text("\n".join(partes) + "\n", encoding="utf-8")
 
 
-def figura_razon(filas: Sequence[dict], resumen: Dict[str, dict], destino: Path) -> None:
+def figura_razon(filas: Sequence[dict], resumen: Dict[str, dict], destino: Path,
+                 titulo: str = "Razón voraz/óptimo frente a H(d) en 9000 instancias",
+                 subtitulo: str = "Cada punto es una instancia (n ≤ 12, r ≤ 14, semilla 2026); la línea roja es la cota H(d)",
+                 eje_y: str = "Razón |J| / óptimo") -> None:
     """SVG de razón |J|/óptimo contra H(d) para las 9000 instancias."""
     left, right, top, bottom = 80, 30, 82, 82
     p0x, p1x = left, 900 - right
@@ -361,8 +366,8 @@ def figura_razon(filas: Sequence[dict], resumen: Dict[str, dict], destino: Path)
     xmin, xmax = 1.0, max(h_max, razon_max) + 0.35
     ymin, ymax = 1.0, max(h_max, razon_max) + 0.35
     partes = _svg_inicio(
-        "Razón voraz/óptimo frente a H(d) en 9000 instancias",
-        "Cada punto es una instancia (n ≤ 12, r ≤ 14, semilla 2026); la línea roja es la cota H(d)",
+        titulo,
+        subtitulo,
     )
     partes.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#fbfbfb" stroke="#cccccc"/>'
                   % (left, top, p1x - p0x, p0y - top))
@@ -385,7 +390,7 @@ def figura_razon(filas: Sequence[dict], resumen: Dict[str, dict], destino: Path)
     partes.append(_linea(p0x, p0y, p1x, p0y, "#888888", 1.2))
     partes.append(_linea(p0x, p0y, p0x, p1y, "#888888", 1.2))
     partes.append(_texto((p0x + p1x) / 2, 548, "H(d) = 1 + 1/2 + … + 1/d", 13, "middle"))
-    partes.append(_texto(24, (p0y + p1y) / 2, "Razón |J| / óptimo", 13, "middle", rotar=True))
+    partes.append(_texto(24, (p0y + p1y) / 2, eje_y, 13, "middle", rotar=True))
 
     x1 = _escala_lineal(xmin, xmin, xmax, p0x, p1x)
     y1 = _escala_lineal(xmin, ymin, ymax, p0y, p1y)
@@ -455,7 +460,7 @@ img{max-width:100%;border:1px solid #e5e7eb;margin:8px 0 18px}
 .nota{color:#555;font-size:13px}
 </style></head><body>
 <h1>Parte 2 — datos y figuras</h1>
-<p class="nota">Generado por <code>src/auditoria/experimento_graficas.py</code> con semilla 2026. Los tiempos dependen de la máquina.</p>
+<p class="nota">Generado por <code>src/auditoria/base/experimento_graficas.py</code> con semilla 2026. Los tiempos dependen de la máquina.</p>
 <h2>Razón voraz/óptimo en 9000 instancias</h2>
 <table><tr><th>Familia</th><th>Instancias</th><th>Óptimas</th><th>No óptimas</th><th>Razón media</th><th>Razón máxima</th><th>Superan H(d)</th></tr>
 __FILAS__</table>
@@ -477,6 +482,8 @@ def main(argv=None) -> int:
     ap.add_argument("--instancias", type=int, default=3000, help="instancias por familia (por defecto 3000)")
     ap.add_argument("--semilla", type=int, default=2026)
     ap.add_argument("--salida", type=Path, default=SALIDA)
+    ap.add_argument("--mediciones", type=Path, default=Path("resultados/mediciones"),
+                    help="carpeta de los JSON de mediciones que lee el visor")
     ap.add_argument("--sin-9000", action="store_true", help="no correr las 9000 instancias; solo tiempos y figuras")
     args = ap.parse_args(argv)
 
@@ -506,6 +513,13 @@ def main(argv=None) -> int:
             "resumen": resumen,
             "tiempos": tiempos,
         }, f, ensure_ascii=False, indent=2)
+
+    registro_mediciones.guardar(args.mediciones, "parte2_tiempo.json", {
+        "algoritmo": "voraz", "semilla": args.semilla, "puntos": tiempos})
+    if not args.sin_9000:
+        registro_mediciones.guardar(args.mediciones, "parte2_razon.json", {
+            "algoritmo": "voraz_vs_optimo", "semilla": args.semilla,
+            "instancias_por_familia": args.instancias, "resumen": resumen})
 
     escribir_vista_previa(resumen, tiempos, salida / "vista_previa.html")
     print("Listo: %s" % salida, file=sys.stderr)

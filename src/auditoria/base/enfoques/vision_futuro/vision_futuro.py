@@ -30,7 +30,7 @@ aplica. Se evalúa solo de forma empírica (ver `comparacion/`).
 from dataclasses import dataclass
 from typing import List, Sequence, Set, Tuple
 
-from auditoria.auditoria import Paso, verificar_factibilidad
+from auditoria.base.auditoria import Paso, verificar_factibilidad
 
 
 @dataclass(frozen=True)

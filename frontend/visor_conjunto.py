@@ -10,9 +10,9 @@ import tempfile
 from functools import lru_cache
 from pathlib import Path
 
-from aceleracion.lectura_variante2 import leer_instancia_variante2, trae_datos
-from aceleracion.traza_variante2 import formatear_variante2
-from aceleracion.variante2 import resolver_variante2
+from aceleracion.variante2_presupuesto.lectura_variante2 import leer_instancia_variante2, trae_datos
+from aceleracion.variante2_presupuesto.traza_variante2 import formatear_variante2
+from aceleracion.variante2_presupuesto.variante2 import resolver_variante2
 
 RAIZ = Path(__file__).resolve().parents[1]
 CASO_SEGUNDA_ENTREGA = RAIZ / "data" / "data-segunda-entrega" / "g3" / "variante_2.json"

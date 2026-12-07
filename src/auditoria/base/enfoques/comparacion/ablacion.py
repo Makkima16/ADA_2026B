@@ -13,7 +13,7 @@ O(n²·r·min(n, r)).
 
 Uso (desde la raíz del proyecto), con la tabla de las ocho combinaciones:
 
-    python3 src/auditoria/enfoques/comparacion/ablacion.py [--instancias N] [--semilla S]
+    python3 src/auditoria/base/enfoques/comparacion/ablacion.py [--instancias N] [--semilla S]
 
 Genera N instancias aleatorias por familia de densidad (ralo, medio, denso; n <= 12 para poder
 calcular el mínimo real por fuerza bruta) y cuenta, por combinación, cuántas veces no llega al
@@ -27,15 +27,15 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
-SRC = Path(__file__).resolve().parents[3]
+SRC = Path(__file__).resolve().parents[4]
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from auditoria.enfoques.combinado.combinado import paso_parejas_rareza
-from auditoria.enfoques.rareza.rareza import frecuencias, paso_rareza
-from auditoria.enfoques.esenciales.esenciales import interacciones_esenciales
-from auditoria.enfoques.vision_futuro.vision_futuro import paso_futuro
-from auditoria.auditoria import Paso, paso_voraz, verificar_factibilidad
+from auditoria.base.enfoques.combinado.combinado import paso_parejas_rareza
+from auditoria.base.enfoques.rareza.rareza import frecuencias, paso_rareza
+from auditoria.base.enfoques.esenciales.esenciales import interacciones_esenciales
+from auditoria.base.enfoques.vision_futuro.vision_futuro import paso_futuro
+from auditoria.base.auditoria import Paso, paso_voraz, verificar_factibilidad
 
 # (nombre, esenciales, rareza, parejas)
 COMBINACIONES = [
@@ -106,7 +106,7 @@ def correr_combinacion(r: int, S: Sequence[Set[int]], esenciales: bool, rareza: 
 
 def ablacion(cantidad: int, semilla: int) -> Dict[str, dict]:
     """Por familia (ralo, medio, denso) y en total: cuántas veces cada combinación no llega al óptimo."""
-    from auditoria.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instancia_aleatoria, optimo_de
+    from auditoria.base.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instancia_aleatoria, optimo_de
     (n_min, n_max), (r_min, r_max) = TAMANOS["pequenos"]
     salida: Dict[str, dict] = {}
     for fam, p in FAMILIAS.items():
@@ -135,8 +135,8 @@ def ablacion_detalle(cantidad: int, semilla: int, familias: Optional[Sequence[st
     desglosa `no_optimo`. Usa las mismas instancias que `ablacion` (misma semilla y mismo orden), así que
     `no_optimo` coincide con ella.
     """
-    from auditoria.auditoria import cota_aproximacion
-    from auditoria.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instancia_aleatoria, optimo_de
+    from auditoria.base.auditoria import cota_aproximacion
+    from auditoria.base.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instancia_aleatoria, optimo_de
     (n_min, n_max), (r_min, r_max) = TAMANOS["pequenos"]
     elegidas = list(FAMILIAS) if familias is None else [f for f in FAMILIAS if f in familias]
     salida = {nombre: {"clave": clave(e, ra, pa), "no_optimo": 0, "mejora": 0, "igual": 0, "peor": 0,

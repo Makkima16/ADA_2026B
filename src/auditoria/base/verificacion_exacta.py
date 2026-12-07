@@ -21,7 +21,7 @@ O(2^r · m) con m opciones (en la práctica mucho menos: solo se visitan los est
 from typing import List, Optional, Sequence, Set, Tuple
 
 from .auditoria import N_MAX_FUERZA_BRUTA, fuerza_bruta, verificar_factibilidad
-from .ponderada import fuerza_bruta_ponderada
+from auditoria.variante1_ponderada.ponderada import fuerza_bruta_ponderada
 
 R_MAX_EXACTO = 16                       # con r mayor, 2^r estados ya no son razonables para una verificación
 METODO_FUERZA_BRUTA = "fuerza bruta"
