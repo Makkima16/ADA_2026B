@@ -1,27 +1,27 @@
 {
- "version": "deceef6 (con cambios sin commit)",
- "fecha": "2026-11-06 22:39:29",
- "casos": 1,
+ "version": "6e79d9d (con cambios sin commit)",
+ "fecha": "2026-12-06 19:16:39",
+ "casos": 5,
  "parte1": {
   "parametros": {
-   "instancias": 1
+   "instancias": 4
   },
-  "hechas": 1,
+  "hechas": 4,
   "detenido_por_tiempo": false,
   "recomendado": {
-   "presupuesto": 1,
+   "presupuesto": 4,
    "valor": 0,
    "empate": 0,
    "ninguna": 0
   },
   "ambas": {
-   "corridas": 1,
-   "coinciden": 1
+   "corridas": 4,
+   "coinciden": 4
   },
   "fuerza_bruta": {
-   "comparadas": 0,
-   "presupuesto_ok": 0,
-   "valor_ok": 0
+   "comparadas": 3,
+   "presupuesto_ok": 3,
+   "valor_ok": 3
   },
   "no_corridas": {
    "presupuesto": 0,
@@ -29,14 +29,14 @@
   },
   "regiones": {
    "B menor que D": {
-    "casos": 1,
-    "corridas": 1,
-    "celdas_presupuesto": 1533,
-    "celdas_valor": 3486,
-    "tiempo_presupuesto": 0.0006579070031875744,
-    "tiempo_valor": 0.0007169090094976127,
-    "regla_mas_rapida": 1,
-    "regla_valida": 1
+    "casos": 4,
+    "corridas": 4,
+    "celdas_presupuesto": 2050,
+    "celdas_valor": 5070,
+    "tiempo_presupuesto": 0.0003345001023262739,
+    "tiempo_valor": 0.0006091997493058443,
+    "regla_mas_rapida": 4,
+    "regla_valida": 4
    },
    "B igual a D": {
     "casos": 0,
@@ -72,80 +72,80 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 7.859799370635301e-05
+   "tiempo_medio_s": 2.115997485816479e-05
   },
   "Esenciales": {
    "clave": "e",
    "no_optimo": 0,
    "mejora": 0,
-   "igual": 1,
+   "igual": 5,
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 9.082999895326793e-05
+   "tiempo_medio_s": 1.6620010137557985e-05
   },
   "Rareza": {
    "clave": "r",
    "no_optimo": 0,
    "mejora": 0,
-   "igual": 1,
+   "igual": 5,
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.00034811499062925577
+   "tiempo_medio_s": 4.958002828061581e-05
   },
   "Parejas": {
    "clave": "p",
    "no_optimo": 0,
    "mejora": 0,
-   "igual": 1,
+   "igual": 5,
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.000424919999204576
+   "tiempo_medio_s": 6.904001347720622e-05
   },
   "Esenciales + rareza": {
    "clave": "er",
    "no_optimo": 0,
    "mejora": 0,
-   "igual": 1,
+   "igual": 5,
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.00025402799656149
+   "tiempo_medio_s": 4.8239994794130335e-05
   },
   "Esenciales + parejas": {
    "clave": "ep",
    "no_optimo": 0,
    "mejora": 0,
-   "igual": 1,
+   "igual": 5,
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0004030279960716143
+   "tiempo_medio_s": 4.95600514113903e-05
   },
   "Rareza + parejas": {
    "clave": "rp",
    "no_optimo": 0,
    "mejora": 0,
-   "igual": 1,
+   "igual": 5,
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.002039797996985726
+   "tiempo_medio_s": 0.00019637998193502428
   },
   "Los tres (enfoque D)": {
    "clave": "erp",
    "no_optimo": 0,
    "mejora": 0,
-   "igual": 1,
+   "igual": 5,
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0020047819998580962
+   "tiempo_medio_s": 0.00017744009383022786
   },
-  "instancias": 1,
-  "con_optimo": 1,
+  "instancias": 5,
+  "con_optimo": 5,
   "por_familia": {
    "ralo": {
     "Voraz base": 0,
@@ -180,24 +180,24 @@
   },
   "casos_por_familia": {
    "ralo": 0,
-   "medio": 1,
-   "denso": 0
+   "medio": 3,
+   "denso": 2
   },
   "fallan_cobertura": 0,
   "ejemplos": {}
  },
  "variante": {
-  "casos": 1,
+  "casos": 5,
   "con_parcial": 0,
   "con_depuracion": 0,
-  "con_optimo": 1,
-  "optimo_ok": 0,
-  "razon_max": 1.0384615384615385,
+  "con_optimo": 5,
+  "optimo_ok": 2,
+  "razon_max": 1.4285714285714286,
   "viola_cota": 0,
-  "mas_barata": 1,
-  "igual": 0,
-  "mas_cara": 0,
-  "ahorro_medio_pct": 6.896551724137931
+  "mas_barata": 2,
+  "igual": 2,
+  "mas_cara": 1,
+  "ahorro_medio_pct": 3.1741821396993806
  },
  "variante_parcial": {
   "casos": 1,
@@ -212,6 +212,88 @@
   "mas_cara": 0,
   "ahorro_medio_pct": 3.7037037037037033
  },
- "sin_parte1": [],
- "sin_parte2": []
+ "sin_parte1": [
+  "variante_2"
+ ],
+ "sin_parte2": [],
+ "variante2": [
+  {
+   "caso": "entrada_G3_mochila_20_nodos",
+   "version": "solo completas",
+   "hay_solucion": true,
+   "a_estrella": 26,
+   "costo_voraz": 27,
+   "ahorro": 56,
+   "duracion_final": 445,
+   "perdida_real": 1,
+   "cota_perdida": 22,
+   "tiempo_s": 0.0006067000795155764
+  },
+  {
+   "caso": "entrada_G3_mochila_20_nodos",
+   "version": "con parciales",
+   "hay_solucion": true,
+   "a_estrella": 24,
+   "costo_voraz": 26,
+   "ahorro": 58,
+   "duracion_final": 443,
+   "perdida_real": 2,
+   "cota_perdida": 20,
+   "tiempo_s": 0.0006419999990612268
+  },
+  {
+   "caso": "variante_2",
+   "version": "única",
+   "hay_solucion": true,
+   "a_estrella": 7,
+   "costo_voraz": 10,
+   "ahorro": 31,
+   "duracion_final": 89,
+   "perdida_real": 4,
+   "cota_perdida": 11,
+   "tiempo_s": 0.0025913999415934086
+  }
+ ],
+ "variante3": [
+  {
+   "caso": "entrada_G3_mochila_20_nodos",
+   "n": 20,
+   "m": 19,
+   "B": 72,
+   "cadena": true,
+   "duracion_original": 501,
+   "duracion_exacto": 446,
+   "duracion_heuristica": 446
+  },
+  {
+   "caso": "variante_1",
+   "n": 10,
+   "m": 9,
+   "B": 0,
+   "cadena": true,
+   "duracion_original": 90,
+   "duracion_exacto": 90,
+   "duracion_heuristica": 90
+  },
+  {
+   "caso": "variante_3",
+   "n": 10,
+   "m": 11,
+   "B": 20,
+   "cadena": false,
+   "duracion_original": 69,
+   "duracion_exacto": 48,
+   "duracion_heuristica": 57
+  },
+  {
+   "caso": "variante_4",
+   "n": 10,
+   "m": 16,
+   "B": 24,
+   "cadena": false,
+   "duracion_original": 75,
+   "duracion_exacto": 49,
+   "duracion_heuristica": 52
+  }
+ ]
 }

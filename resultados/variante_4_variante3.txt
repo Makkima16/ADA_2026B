@@ -1,0 +1,51 @@
+Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: variante_4.json
+==============================================================================
+Caso: variante_4
+Variante 3: etapas en paralelo (n = 10, m = 16, B = 24)
+Duración sin acelerar: 75
+Ruta crítica sin acelerar: E01 -> E02 -> E05 -> E07 -> E09 -> E10
+
+Exacto (enumeración de subconjuntos)
+  Etapas aceleradas: E01, E05, E07, E09, E10
+  Costo: 23 de 24
+  Duración final: 49 (ahorro 26)
+  Ruta crítica final: E01 -> E02 -> E04 -> E06 -> E08 -> E10
+  Comprobación de la solución: correcta
+  Tiempo: 0.004958 s
+
+Heurística (mejor d/c en la ruta crítica; sin garantía)
+  Etapas aceleradas: E01, E02, E07, E08, E09, E10
+  Costo: 24 de 24
+  Duración final: 52 (ahorro 23)
+  Ruta crítica final: E01 -> E03 -> E05 -> E06 -> E09 -> E10
+  Comprobación de la solución: correcta
+  Tiempo: 0.000072 s
+
+Brecha de la heurística (duración menos la óptima): 3
+
+Traza de la heurística
+  Paso 1
+    Ruta crítica (duración 75): E01 -> E02 -> E05 -> E07 -> E09 -> E10
+    Candidatas: E01 (d=4, c=3), E02 (d=6, c=5), E05 (d=7, c=6), E07 (d=8, c=5), E09 (d=9, c=6), E10 (d=5, c=3)
+    Se acelera E10: duración 70, presupuesto restante 21
+  Paso 2
+    Ruta crítica (duración 70): E01 -> E02 -> E05 -> E07 -> E09 -> E10
+    Candidatas: E01 (d=4, c=3), E02 (d=6, c=5), E05 (d=7, c=6), E07 (d=8, c=5), E09 (d=9, c=6)
+    Se acelera E07: duración 66, presupuesto restante 16
+  Paso 3
+    Ruta crítica (duración 66): E01 -> E02 -> E05 -> E06 -> E09 -> E10
+    Candidatas: E01 (d=4, c=3), E02 (d=6, c=5), E05 (d=7, c=6), E06 (d=4, c=4), E09 (d=9, c=6)
+    Se acelera E09: duración 58, presupuesto restante 10
+  Paso 4
+    Ruta crítica (duración 58): E01 -> E02 -> E05 -> E06 -> E08 -> E10
+    Candidatas: E01 (d=4, c=3), E02 (d=6, c=5), E05 (d=7, c=6), E06 (d=4, c=4), E08 (d=2, c=2)
+    Se acelera E01: duración 54, presupuesto restante 7
+  Paso 5
+    Ruta crítica (duración 54): E01 -> E02 -> E05 -> E06 -> E08 -> E10
+    Candidatas: E02 (d=6, c=5), E05 (d=7, c=6), E06 (d=4, c=4), E08 (d=2, c=2)
+    Se acelera E02: duración 53, presupuesto restante 2
+  Paso 6
+    Ruta crítica (duración 53): E01 -> E03 -> E05 -> E06 -> E08 -> E10
+    Candidatas: E08 (d=2, c=2)
+    Se acelera E08: duración 52, presupuesto restante 0
+  Fin: ninguna etapa de la ruta crítica actual reduce algo y cabe en el presupuesto restante (0).

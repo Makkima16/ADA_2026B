@@ -1,0 +1,22 @@
+Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: variante_1.json
+==============================================================================
+Caso: variante_1
+Voraz — traza de elecciones
+  Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8}
+  Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5}
+  Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
+Cobertura final (categoría -> interacción):
+  categoría R1 (r1) -> interacción E01
+  categoría R2 (r2) -> interacción E01
+  categoría R3 (r3) -> interacción E01
+  categoría R4 (r4) -> interacción E05
+  categoría R5 (r5) -> interacción E05
+  categoría R6 (r6) -> interacción E06
+  categoría R7 (r7) -> interacción E06
+  categoría R8 (r8) -> interacción E06
+Interacciones auditadas: [1, 6, 5] (3): E01, E06, E05
+Cubre todas las categorías: sí
+Tiempo: 0.000044 s
+Óptimo (fuerza bruta): [1, 5, 6] (3): E01, E05, E06
+Razón voraz / óptimo: 1.0000
+Cota H(d): 1.8333

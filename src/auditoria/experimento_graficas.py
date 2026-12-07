@@ -43,6 +43,7 @@ if str(SRC) not in sys.path:
 
 from auditoria.auditoria import cota_aproximacion, fuerza_bruta, voraz          # noqa: E402
 from auditoria.enfoques.comparacion.experimento import FAMILIAS, TAMANOS, instancia_aleatoria  # noqa: E402
+from registro_mediciones import CARPETA as MEDICIONES, guardar, guardar_experimento, punto        # noqa: E402
 
 SALIDA = Path("pruebas/resultados_propios/parte2_graficas")
 TAMANOS_TIEMPO = (20, 40, 80, 120, 160, 320)
@@ -472,12 +473,46 @@ __TIEMPOS__</table>
 
 # ----------------------------------------------------------------------- CLI
 
+def razon_por_d(filas: Sequence[dict]) -> List[dict]:
+    """Razón voraz/óptimo agrupada por d (máximo |S_j|): instancias, media, máxima y H(d) de cada grupo."""
+    grupos: Dict[int, List[dict]] = {}
+    for f in filas:
+        grupos.setdefault(f["d"], []).append(f)
+    salida = []
+    for d in sorted(grupos):
+        g = grupos[d]
+        razones = [f["razon"] for f in g]
+        salida.append({"d": d, "H_d": g[0]["H_d"], "instancias": len(g),
+                       "optimas": sum(abs(x - 1) < 1e-9 for x in razones),
+                       "razon_media": sum(razones) / len(razones), "razon_maxima": max(razones),
+                       "superan_H_d": sum(x > f["H_d"] + 1e-9 for x, f in zip(razones, g))})
+    return salida
+
+
+def exportar_mediciones(carpeta: Path, semilla: int, instancias: int, tiempos: Sequence[dict],
+                        filas: Sequence[dict], resumen: Dict[str, dict]) -> None:
+    """JSON comunes en resultados/mediciones/: tiempo contra n·r·min(n, r) y razón contra H(d)."""
+    guardar_experimento(
+        carpeta, "parte2_tiempo.json", algoritmo="voraz (Parte 2)",
+        formula_teorica="n·r·min(n, r)", semilla=semilla, repeticiones=REPETICIONES, eje_x="trabajo",
+        descripcion="Familia aleatoria (n = r, p = 0,05) y de peor caso (r = 2n − 1, n pasos)",
+        puntos=[punto(f["n"], f["tiempo_s"], f["trabajo"], familia=f["familia"], n=f["n"], r=f["r"],
+                      pasos=f["pasos"], trabajo=f["trabajo"]) for f in tiempos])
+    if filas:
+        guardar(carpeta, "parte2_razon.json", {
+            "algoritmo": "voraz (Parte 2)", "semilla": semilla, "instancias_por_familia": instancias,
+            "cota": "H(d) = 1 + 1/2 + … + 1/d (Johnson, 1974; Chvátal, 1979)",
+            "resumen": resumen, "por_d": razon_por_d(filas)})
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Datos y figuras de la Parte 2 (voraz, H(d) y tiempo).")
     ap.add_argument("--instancias", type=int, default=3000, help="instancias por familia (por defecto 3000)")
     ap.add_argument("--semilla", type=int, default=2026)
     ap.add_argument("--salida", type=Path, default=SALIDA)
     ap.add_argument("--sin-9000", action="store_true", help="no correr las 9000 instancias; solo tiempos y figuras")
+    ap.add_argument("--mediciones", type=Path, default=MEDICIONES,
+                    help="carpeta de los JSON de mediciones (por defecto resultados/mediciones/)")
     args = ap.parse_args(argv)
 
     salida = args.salida
@@ -508,6 +543,7 @@ def main(argv=None) -> int:
         }, f, ensure_ascii=False, indent=2)
 
     escribir_vista_previa(resumen, tiempos, salida / "vista_previa.html")
+    exportar_mediciones(args.mediciones, args.semilla, args.instancias, tiempos, filas, resumen)
     print("Listo: %s" % salida, file=sys.stderr)
     return 0
 

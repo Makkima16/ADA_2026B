@@ -1,0 +1,144 @@
+{
+  "descripcion": "Familia aleatoria (n = r, p = 0,05) y de peor caso (r = 2n − 1, n pasos)",
+  "algoritmo": "voraz (Parte 2)",
+  "formula_teorica": "n·r·min(n, r)",
+  "semilla": 2026,
+  "repeticiones": 7,
+  "estadistico": "mediana",
+  "eje_x": "trabajo",
+  "puntos": [
+    {
+      "familia": "aleatoria",
+      "n": 20,
+      "r": 20,
+      "pasos": 10,
+      "trabajo": 8000,
+      "tamano": 20,
+      "tiempo_s": 3.42000275850296e-05,
+      "valor_teorico": 8000,
+      "cociente": 4.2750034481287e-09
+    },
+    {
+      "familia": "peor",
+      "n": 20,
+      "r": 39,
+      "pasos": 20,
+      "trabajo": 15600,
+      "tamano": 20,
+      "tiempo_s": 9.460002183914185e-05,
+      "valor_teorico": 15600,
+      "cociente": 6.064103964047554e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 40,
+      "r": 40,
+      "pasos": 14,
+      "trabajo": 64000,
+      "tamano": 40,
+      "tiempo_s": 9.190011769533157e-05,
+      "valor_teorico": 64000,
+      "cociente": 1.435939338989556e-09
+    },
+    {
+      "familia": "peor",
+      "n": 40,
+      "r": 79,
+      "pasos": 40,
+      "trabajo": 126400,
+      "tamano": 40,
+      "tiempo_s": 0.0005482002161443233,
+      "valor_teorico": 126400,
+      "cociente": 4.337027026458254e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 80,
+      "r": 80,
+      "pasos": 18,
+      "trabajo": 512000,
+      "tamano": 80,
+      "tiempo_s": 0.00033179996535182,
+      "valor_teorico": 512000,
+      "cociente": 6.480468073277734e-10
+    },
+    {
+      "familia": "peor",
+      "n": 80,
+      "r": 159,
+      "pasos": 80,
+      "trabajo": 1017600,
+      "tamano": 80,
+      "tiempo_s": 0.0023246000055223703,
+      "valor_teorico": 1017600,
+      "cociente": 2.284394659514908e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 120,
+      "r": 120,
+      "pasos": 21,
+      "trabajo": 1728000,
+      "tamano": 120,
+      "tiempo_s": 0.0007007000967860222,
+      "valor_teorico": 1728000,
+      "cociente": 4.0549774119561467e-10
+    },
+    {
+      "familia": "peor",
+      "n": 120,
+      "r": 239,
+      "pasos": 120,
+      "trabajo": 3441600,
+      "tamano": 120,
+      "tiempo_s": 0.006792400032281876,
+      "valor_teorico": 3441600,
+      "cociente": 1.9736169317415955e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 160,
+      "r": 160,
+      "pasos": 27,
+      "trabajo": 4096000,
+      "tamano": 160,
+      "tiempo_s": 0.0012075998820364475,
+      "valor_teorico": 4096000,
+      "cociente": 2.9482418995030456e-10
+    },
+    {
+      "familia": "peor",
+      "n": 160,
+      "r": 319,
+      "pasos": 160,
+      "trabajo": 8166400,
+      "tamano": 160,
+      "tiempo_s": 0.025288800010457635,
+      "valor_teorico": 8166400,
+      "cociente": 3.0966888727539226e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 320,
+      "r": 320,
+      "pasos": 33,
+      "trabajo": 32768000,
+      "tamano": 320,
+      "tiempo_s": 0.007649100152775645,
+      "valor_teorico": 32768000,
+      "cociente": 2.334320114982802e-10
+    },
+    {
+      "familia": "peor",
+      "n": 320,
+      "r": 639,
+      "pasos": 320,
+      "trabajo": 65433600,
+      "tamano": 320,
+      "tiempo_s": 0.11671139998361468,
+      "valor_teorico": 65433600,
+      "cociente": 1.783661604796537e-09
+    }
+  ],
+  "version": "6e79d9d+cambios"
+}

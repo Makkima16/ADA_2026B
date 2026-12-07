@@ -1,4 +1,4 @@
-Versión del código: deceef6 (con cambios sin commit) | Generado: 2026-11-06 22:39:29 | Archivo: entrada_G3_mochila_20_nodos.json
+Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: entrada_G3_mochila_20_nodos.json
 ==============================================================================
 Caso: entrada_G3_mochila_20_nodos
 Voraz ponderado — traza de elecciones
@@ -22,7 +22,7 @@ Cobertura final (categoría -> interacción):
 Interacciones auditadas: [1, 16, 6, 23] (4): E01 (completa), E16 (completa), E06 (completa), E03 (parcial)
 Costo total: 26
 Cubre todas las categorías: sí
-Tiempo: 0.000126 s
+Tiempo: 0.000042 s
 Óptimo (subconjuntos de categorías): costo 24 con [7, 17, 35, 18]: E07 (completa), E17 (completa), E19 (parcial), E18 (completa)
 Razón voraz / óptimo: 1.0833
 Cota H(d): 2.0833

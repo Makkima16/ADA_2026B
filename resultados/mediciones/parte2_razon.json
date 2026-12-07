@@ -1,0 +1,168 @@
+{
+  "algoritmo": "voraz (Parte 2)",
+  "semilla": 2026,
+  "instancias_por_familia": 3000,
+  "cota": "H(d) = 1 + 1/2 + … + 1/d (Johnson, 1974; Chvátal, 1979)",
+  "resumen": {
+    "ralo": {
+      "instancias": 3000,
+      "optimas": 2864,
+      "no_optimas": 136,
+      "razon_media": 1.011431746031746,
+      "razon_maxima": 1.6,
+      "superan_H_d": 0,
+      "d_maximo": 10,
+      "H_d_maxima": 2.9289682539682538
+    },
+    "medio": {
+      "instancias": 3000,
+      "optimas": 2777,
+      "no_optimas": 223,
+      "razon_media": 1.0259222222222224,
+      "razon_maxima": 2.0,
+      "superan_H_d": 0,
+      "d_maximo": 12,
+      "H_d_maxima": 3.103210678210678
+    },
+    "denso": {
+      "instancias": 3000,
+      "optimas": 2846,
+      "no_optimas": 154,
+      "razon_media": 1.0244722222222222,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0,
+      "d_maximo": 13,
+      "H_d_maxima": 3.180133755133755
+    },
+    "total": {
+      "instancias": 9000,
+      "optimas": 8487,
+      "no_optimas": 513,
+      "razon_media": 1.02060873015873,
+      "razon_maxima": 2.0,
+      "superan_H_d": 0,
+      "d_maximo": 13,
+      "H_d_maxima": 3.180133755133755
+    }
+  },
+  "por_d": [
+    {
+      "d": 1,
+      "H_d": 1.0,
+      "instancias": 97,
+      "optimas": 97,
+      "razon_media": 1.0,
+      "razon_maxima": 1.0,
+      "superan_H_d": 0
+    },
+    {
+      "d": 2,
+      "H_d": 1.5,
+      "instancias": 925,
+      "optimas": 890,
+      "razon_media": 1.0143603603603604,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0
+    },
+    {
+      "d": 3,
+      "H_d": 1.8333333333333333,
+      "instancias": 1502,
+      "optimas": 1447,
+      "razon_media": 1.0122344810094477,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0
+    },
+    {
+      "d": 4,
+      "H_d": 2.0833333333333335,
+      "instancias": 1511,
+      "optimas": 1423,
+      "razon_media": 1.017473448677949,
+      "razon_maxima": 1.6,
+      "superan_H_d": 0
+    },
+    {
+      "d": 5,
+      "H_d": 2.283333333333333,
+      "instancias": 1448,
+      "optimas": 1355,
+      "razon_media": 1.021339779005525,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0
+    },
+    {
+      "d": 6,
+      "H_d": 2.45,
+      "instancias": 1160,
+      "optimas": 1079,
+      "razon_media": 1.0252011494252873,
+      "razon_maxima": 1.6666666666666667,
+      "superan_H_d": 0
+    },
+    {
+      "d": 7,
+      "H_d": 2.592857142857143,
+      "instancias": 884,
+      "optimas": 816,
+      "razon_media": 1.0294494720965308,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0
+    },
+    {
+      "d": 8,
+      "H_d": 2.717857142857143,
+      "instancias": 627,
+      "optimas": 577,
+      "razon_media": 1.0333599149388621,
+      "razon_maxima": 2.0,
+      "superan_H_d": 0
+    },
+    {
+      "d": 9,
+      "H_d": 2.828968253968254,
+      "instancias": 472,
+      "optimas": 443,
+      "razon_media": 1.0282485875706213,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0
+    },
+    {
+      "d": 10,
+      "H_d": 2.9289682539682538,
+      "instancias": 258,
+      "optimas": 246,
+      "razon_media": 1.0232558139534884,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0
+    },
+    {
+      "d": 11,
+      "H_d": 3.019877344877345,
+      "instancias": 84,
+      "optimas": 82,
+      "razon_media": 1.0119047619047619,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0
+    },
+    {
+      "d": 12,
+      "H_d": 3.103210678210678,
+      "instancias": 31,
+      "optimas": 31,
+      "razon_media": 1.0,
+      "razon_maxima": 1.0,
+      "superan_H_d": 0
+    },
+    {
+      "d": 13,
+      "H_d": 3.180133755133755,
+      "instancias": 1,
+      "optimas": 1,
+      "razon_media": 1.0,
+      "razon_maxima": 1.0,
+      "superan_H_d": 0
+    }
+  ],
+  "version": "6e79d9d+cambios"
+}

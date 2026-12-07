@@ -1,0 +1,13 @@
+Versión del código: 6e79d9d | Generado: 2026-12-06 17:02:55 | Archivo: variante_4.json
+==============================================================================
+Caso: variante_4
+Voraz — traza de elecciones
+  Paso 1: interacción 1 (E01) | categorías nuevas {R1} | faltan {}
+Cobertura final (categoría -> interacción):
+  categoría R1 (r1) -> interacción E01
+Interacciones auditadas: [1] (1): E01
+Cubre todas las categorías: sí
+Tiempo: 0.000008 s
+Óptimo (fuerza bruta): [1] (1): E01
+Razón voraz / óptimo: 1.0000
+Cota H(d): 1.0000

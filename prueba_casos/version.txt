@@ -1,0 +1,6 @@
+Commit: 6e79d9d
+Cambios sin commit en src/ o run_all.py: no
+Fecha: 2026-12-06 17:02:55
+Python: 3.12.10
+Comando: python3 run_all.py --casos casos/ --salida prueba_casos/
+Casos: 1

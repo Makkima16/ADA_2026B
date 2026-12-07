@@ -2,9 +2,8 @@
   "experimentos": [
     "parte1_tiempo_vs_B.json",
     "parte1_tiempo_vs_n.json",
-    "v3_brecha.json",
-    "v3_exacto.json",
-    "v3_heuristica.json",
+    "parte2_razon.json",
+    "parte2_tiempo.json",
     "variante2_perdida_vs_B.json"
   ]
 }
