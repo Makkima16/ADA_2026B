@@ -5,7 +5,8 @@ categorías de riesgo) como la aceleración de etapas de la cadena.
 
 Idea del algoritmo exacto:
 1. Hallar el costo mínimo exacto a* de una auditoría factible (Variante 1 exacta,
-   usando `auditoria.verificacion_exacta.optimo_de_referencia`).
+   usando `auditoria.verificacion_exacta.optimo_de_referencia`; si la instancia no
+   cabe en sus dos métodos, `auditoria.base.ramificacion_poda`).
 2. Si la auditoría no es factible o si a* > B, no existe solución factible y se avisa.
 3. Con el presupuesto restante B_dp = B - a*, ejecutar la DP exacta de la Parte 1
    (`aceleracion.aceleracion.resolver`) sin modificarla.
@@ -24,11 +25,20 @@ y la cota H(d), porque ambos gastan en auditoría al menos a*.
 Además se ejecuta el voraz ponderado (`auditoria.ponderada.voraz_ponderado` +
 `depurar`) para medir cuánto ahorro de aceleración se pierde si, en lugar de
 pagar el óptimo a*, se usa el voraz (que puede gastar hasta H(d) * a*).
+
+Sustentación individual: `aplicar_reglas` reparte B entre auditoría y aceleración con
+tres reglas distintas. El resultado exacto anterior no cambia y sirve de referencia.
+- Regla 1: parte del plan del voraz y cambia una etapa acelerada o una interacción
+  auditada por otra mientras la duración baje y las categorías sigan cubiertas.
+- Regla 2: guarda dos costos de auditoría (a* y el del voraz), acelera con lo que
+  sobra en cada uno y devuelve el plan de menor duración.
+- Regla 3: parte las etapas en dos mitades, acelera cada una con B - a* y devuelve
+  la de menor duración.
 """
 
 import math
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import List, Optional, Sequence
 
 from auditoria.base.auditoria import cota_aproximacion, verificar_factibilidad
@@ -36,9 +46,27 @@ from auditoria.variante1_ponderada.lectura_ponderada import OpcionesAuditoria
 from auditoria.variante1_ponderada.opciones import depurar
 from auditoria.variante1_ponderada.ponderada import voraz_ponderado
 from auditoria.base.verificacion_exacta import optimo_de_referencia
+from auditoria.base.ramificacion_poda import METODO_RAMIFICACION, minimo_por_ramificacion
 
-from aceleracion.base.aceleracion import resolver as resolver_dp
+from aceleracion.base.aceleracion import reconstruir, resolver as resolver_dp
 from aceleracion.base.resolver import InstanciaAceleracion
+
+# Sustentación individual: regla (1, 2 o 3) con la que la variante reparte B.
+# Con None devuelve la solución exacta (a* y DP con B - a*).
+REGLA = None
+
+
+@dataclass(frozen=True)
+class PlanRegla:
+    """Plan que devuelve una de las reglas de reparto del presupuesto."""
+
+    regla: int
+    J: List[int]                          # interacciones auditadas
+    costo_auditoria: float
+    aceleradas: List[int]
+    costo_aceleracion: int
+    duracion: Optional[int]               # None si la regla no halla un plan que quepa en B
+    pasos: List[str]                      # traza de las decisiones de la regla
 
 
 @dataclass(frozen=True)
@@ -54,7 +82,7 @@ class ResultadoVariante2:
     motivo_sin_solucion: str              # vacío si hay_solucion; mensaje claro si no
     a_estrella: Optional[float]           # costo mínimo exacto de auditoría (a*)
     J_optimo: Optional[List[int]]         # interacciones elegidas en a*
-    metodo_a_estrella: str                # fuerza bruta o subconjuntos de categorías
+    metodo_a_estrella: str                # fuerza bruta, subconjuntos de categorías o ramificación y poda
     costo_voraz_auditoria: Optional[float]  # costo real del voraz ponderado tras depurar
     J_voraz: Optional[List[int]]
     B_restante_exacto: Optional[int]      # floor(B_conjunto - a*)
@@ -74,6 +102,10 @@ class ResultadoVariante2:
     tabla_dp: Optional[List[List[int]]] = None
     instancia_p1: Optional[InstanciaAceleracion] = None
     opciones_auditoria: Optional[OpcionesAuditoria] = None
+    reglas: Optional[List[PlanRegla]] = None
+    regla: Optional[int] = None           # regla con la que se eligió el plan devuelto
+    costo_auditoria_elegido: Optional[float] = None
+    duracion_exacta: Optional[int] = None  # referencia: a* y DP con B - a*
 
 
 def _validar_costos_no_negativos(S: Sequence, a: Sequence[float]) -> None:
@@ -95,6 +127,128 @@ def _presupuesto_entero_disponible(B_conjunto: int, costo_auditoria: float) -> i
     if sobrante < -1e-9:
         return -1
     return max(0, int(math.floor(sobrante + 1e-9)))
+
+
+def aplicar_reglas(
+    inst_p1: InstanciaAceleracion,
+    opciones: OpcionesAuditoria,
+    B_conjunto: int,
+    tabla: List[List[int]],
+    J_optimo: List[int],
+    a_star: float,
+    J_voraz: List[int],
+    costo_voraz: float,
+) -> List[PlanRegla]:
+    """Reparte B entre auditoría y aceleración con cada una de las tres reglas.
+
+    `tabla` es la tabla DP de la Parte 1 llenada con B - a*: sirve para cualquier
+    presupuesto de aceleración menor o igual.
+    """
+    t, c, d = inst_p1.t, inst_p1.c, inst_p1.d
+    n, total = len(t), sum(t)
+    S = opciones.instancia.S
+    categorias = set(range(1, opciones.instancia.r + 1))
+    etq = opciones.instancia.etiqueta_interaccion
+    etapa = inst_p1.etiqueta_etapa
+
+    def acelerar(costo_auditoria):
+        """Mejor aceleración con lo que sobra de B; None si la auditoría no cabe."""
+        sobrante = _presupuesto_entero_disponible(B_conjunto, costo_auditoria)
+        if sobrante < 0:
+            return None
+        return reconstruir(tabla, c, sobrante)
+
+    def duracion(A):
+        return total - sum(d[i - 1] for i in A)
+
+    def plan(regla, J, costo_auditoria, A, pasos):
+        if A is None:
+            return PlanRegla(regla, J, costo_auditoria, [], 0, None, pasos)
+        return PlanRegla(regla, J, costo_auditoria, A, sum(c[i - 1] for i in A), duracion(A), pasos)
+
+    # --- Regla 1: mejorar por intercambios el plan del voraz ---
+    J, costo = list(J_voraz), costo_voraz
+    A = acelerar(costo)
+
+    def cambiar_etapa():
+        """Primer cambio de una etapa acelerada por otra que baja la duración."""
+        if A is None:
+            return None
+        sobrante = _presupuesto_entero_disponible(B_conjunto, costo)
+        gastado = sum(c[i - 1] for i in A)
+        dentro = set(A)
+        for sale in A:
+            for entra in range(1, n + 1):
+                if (entra not in dentro and d[entra - 1] > d[sale - 1]
+                        and gastado - c[sale - 1] + c[entra - 1] <= sobrante):
+                    return sale, entra, sorted(dentro - {sale} | {entra})
+        return None
+
+    def cambiar_interaccion():
+        """Primer cambio de una interacción auditada por otra que baja la duración."""
+        actual = math.inf if A is None else duracion(A)
+        for sale in sorted(J):
+            for entra in range(1, len(S) + 1):
+                if entra in J:
+                    continue
+                candidato = [j for j in J if j != sale] + [entra]
+                if set().union(*(S[j - 1] for j in candidato)) != categorias:
+                    continue
+                dep = depurar(candidato, opciones)
+                nuevas = acelerar(dep.costo_real)
+                if nuevas is not None and duracion(nuevas) < actual:
+                    return sale, entra, dep, nuevas
+        return None
+
+    pasos = ["Plan inicial (voraz): costo de auditoría %g, %s"
+             % (costo, "no cabe en B" if A is None else "duración %d" % duracion(A))]
+    while True:
+        cambio = cambiar_etapa()
+        if cambio is not None:
+            sale, entra, A = cambio
+            pasos.append("Etapa: sale %s, entra %s; duración %d" % (etapa(sale), etapa(entra), duracion(A)))
+            continue
+        cambio = cambiar_interaccion()
+        if cambio is None:
+            break
+        sale, entra, dep, A = cambio
+        J, costo = dep.conservadas, dep.costo_real
+        pasos.append("Interacción: sale %s, entra %s; costo de auditoría %g, duración %d"
+                     % (etq(sale), etq(entra), costo, duracion(A)))
+    pasos.append("Ningún otro cambio baja la duración.")
+    regla1 = plan(1, sorted(J), costo, A, pasos)
+
+    # --- Regla 2: dos costos de auditoría, gana la menor duración ---
+    pasos = []
+    candidatos = []
+    for origen, J_c, costo_c in (("mínimo a*", J_optimo, a_star), ("voraz", J_voraz, costo_voraz)):
+        A_c = acelerar(costo_c)
+        if A_c is None:
+            pasos.append("Auditoría %s: costo %g, no cabe en B" % (origen, costo_c))
+            continue
+        pasos.append("Auditoría %s: costo %g, sobran %d, duración %d"
+                     % (origen, costo_c, _presupuesto_entero_disponible(B_conjunto, costo_c), duracion(A_c)))
+        candidatos.append((duracion(A_c), costo_c, J_c, A_c, origen))
+    _, costo_2, J_2, A_2, origen = min(candidatos, key=lambda x: (x[0], x[1]))
+    pasos.append("Se devuelve la de menor duración: %s." % origen)
+    regla2 = plan(2, sorted(J_2), costo_2, A_2, pasos)
+
+    # --- Regla 3: cada mitad de las etapas se acelera con B - a* ---
+    pasos = []
+    sobrante = _presupuesto_entero_disponible(B_conjunto, a_star)
+    mitades = []
+    for inicio, fin in ((0, n // 2), (n // 2, n)):
+        parte = resolver_dp(t[inicio:fin], c[inicio:fin], d[inicio:fin], sobrante)
+        A_m = [inicio + i for i in parte["aceleradas"]]
+        nombre = "etapas %d a %d" % (inicio + 1, fin) if fin > inicio else "mitad vacía"
+        pasos.append("Mitad (%s): sobran %d, ahorro %d, duración %d"
+                     % (nombre, sobrante, parte["ahorro"], duracion(A_m)))
+        mitades.append((duracion(A_m), A_m, nombre))
+    _, A_3, nombre = min(mitades, key=lambda x: x[0])
+    pasos.append("Se devuelve la de menor duración: %s." % nombre)
+    regla3 = plan(3, sorted(J_optimo), a_star, A_3, pasos)
+
+    return [regla1, regla2, regla3]
 
 
 def resolver_variante2(
@@ -164,11 +318,11 @@ def resolver_variante2(
         metodo_a = "auditoría de costo cero"
     else:
         ref = optimo_de_referencia(len(pendientes), S_res, costos_res)
-        if ref is None:
-            raise ValueError(
-                "%s: no se puede calcular a* exacto (q = %d > 12 y r = %d > 16)"
-                % (inst_p1.nombre, len(S_res), len(pendientes))
-            )
+        if ref is None:                     # q' > 12 y r' > 16
+            try:
+                ref = (*minimo_por_ramificacion(len(pendientes), S_res, costos_res), METODO_RAMIFICACION)
+            except ValueError as error:
+                raise ValueError("%s: no se puede calcular a* exacto (%s)" % (inst_p1.nombre, error))
         a_star, j_res, metodo_a = ref
         j_opt = depurar(gratis + [idx_res[j - 1] for j in j_res], opciones).conservadas
 
@@ -218,7 +372,10 @@ def resolver_variante2(
         perdida_real = None
         hay_sol_voraz = False
 
-    return ResultadoVariante2(
+    reglas = aplicar_reglas(inst_p1, opciones, B_conjunto, res_dp["tabla"],
+                            j_opt, a_star, j_voraz, costo_voraz)
+
+    exacto = ResultadoVariante2(
         nombre=inst_p1.nombre,
         version_auditoria=opciones.version,
         n=n,
@@ -249,6 +406,27 @@ def resolver_variante2(
         tabla_dp=res_dp["tabla"],
         instancia_p1=inst_p1,
         opciones_auditoria=opciones,
+        reglas=reglas,
+    )
+
+    if REGLA is None:
+        return exacto
+
+    # El plan que devuelve la variante es el de la regla elegida.
+    plan = reglas[REGLA - 1]
+    if plan.duracion is None:
+        return replace(exacto, regla=REGLA, hay_solucion=False, duracion_exacta=exacto.duracion_final,
+                       motivo_sin_solucion="no hay solución: la regla %d no encuentra un plan que quepa en B" % REGLA)
+    return replace(
+        exacto,
+        regla=REGLA,
+        J_optimo=plan.J,
+        costo_auditoria_elegido=plan.costo_auditoria,
+        aceleradas=plan.aceleradas,
+        costo_aceleracion=plan.costo_aceleracion,
+        ahorro_exacto=dur_orig - plan.duracion,
+        duracion_final=plan.duracion,
+        duracion_exacta=exacto.duracion_final,
     )
 
 
@@ -264,17 +442,30 @@ def resolver_variante2(
 #      (q' opciones y r' categorías pendientes, ambas <= las originales):
 #      - si q' <= 12: fuerza bruta sobre subconjuntos .............. O(2^q' · q' · r')
 #      - si q' > 12 y r' <= 16: DP sobre subconjuntos de categorías . O(2^r' · q')
-#      - en otro caso lanza ValueError. T_a*(q', r') es el caso que toque.
+#      - en otro caso: ramificación y poda ......................... O(2^q' · q' · (r' + log q')) en el peor caso
+#        (con límite de nodos: si lo supera, lanza ValueError). T_a*(q', r') es el caso que toque.
 #   4. Verificación a* <= B y cálculo de B_restante = floor(B - a*) . O(1)
 #   5. Programación dinámica de aceleración (`resolver_dp`) con
 #      presupuesto B_restante <= B ................................. O(n · (B - a*)) = O(n · B)
 #   6. Comparación con el voraz ponderado .......................... O(q · r · min(q, r))
 #      Los ahorros del voraz y de la cota se leen de la última fila DP[n][·]: O(1).
 #
+# aplicar_reglas (fuera del tiempo medido). k = |J| <= min(q, r) interacciones auditadas.
+#   Regla 1 ........................................ O((I + 1) · (n² + q · k · (k · r + n)))
+#      I = cambios aceptados; cada uno baja la duración al menos 1, así que I es finito
+#      y no supera la pérdida de ahorro del voraz respecto al óptimo (si el voraz cabe en B).
+#      Por vuelta: n² parejas de etapas con trabajo O(1) y k · q parejas de interacciones,
+#      cada una con la unión de k conjuntos (O(k · r)), depurar y reconstruir (O(n)):
+#      en total O(q · k · (k · r + n)).
+#   Regla 2 ........................................ O(n): dos reconstrucciones de la tabla ya llena.
+#   Regla 3 ........................................ O(n · B): dos DP de n/2 etapas con B - a*.
+#
 # Costo total del algoritmo exacto de la Variante 2:
 #   T(n, r, q, B) = T_a*(q', r') + O(q · r) + O(n · B), es decir
-#   O(2^q' · q' · r' + q · r + n · B) si q' <= 12, y O(2^r' · q' + q · r + n · B) si q' > 12 (con r' <= 16).
+#   O(2^q' · q' · r' + q · r + n · B) si q' <= 12, y O(2^r' · q' + q · r + n · B) si q' > 12 y r' <= 16.
+#   Con q' > 12 y r' > 16: O(2^q' · q' · (r' + log q') + q · r + n · B) en el peor caso.
 #   La comparación con el voraz (fuera del tiempo medido) suma O(q · r · min(q, r)).
 #   Espacio: O(n · (B - a*)) de la tabla, más O(q' + r') si a* sale por fuerza bruta (solo guarda la mejor) u O(2^r') si
-#   sale por la programación dinámica sobre categorías, más O(q · r) para la reducción.
+#   sale por la programación dinámica sobre categorías, más O(q · r) para la reducción;
+#   la ramificación y poda usa O(min(q', r') · q' · r').
 # ---------------------------------------------------------------------------

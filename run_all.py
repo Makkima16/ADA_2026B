@@ -304,6 +304,10 @@ def correr_variante2(archivo, encabezado, salida, datos):
             txt = ("a*=%g aceleradas=%s ahorro=%d duración %d -> %d | voraz cuesta %g, pérdida: %s"
                    % (r.a_estrella, r.aceleradas, r.ahorro_exacto, r.duracion_original, r.duracion_final,
                       r.costo_voraz_auditoria, perdida))
+            if r.regla is not None:
+                txt = ("regla %d: costo auditoría=%g aceleradas=%s duración %d -> %d (exacto: %d)"
+                       % (r.regla, r.costo_auditoria_elegido, r.aceleradas, r.duracion_original,
+                          r.duracion_final, r.duracion_exacta))
             filas.append((parte, (txt, "%.6f" % r.tiempo_s), camino))
         return filas
     except ValueError as e:

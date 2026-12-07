@@ -26,7 +26,7 @@ Dos problemas independientes, ambos NP-difíciles:
 2. **Parte 2 — Cobertura mínima de auditoría (Set Cover).** n interacciones, r categorías de riesgo; cada interacción cubre un subconjunto. Minimizar cuántas se auditan para cubrir las r categorías.
    - Aproximado: voraz (elige la que cubre más categorías aún no cubiertas), garantía H(d) = 1 + 1/2 + … + 1/d ≤ ln r + 1 (Johnson 1974; Chvátal 1979).
    - Eficiencia del voraz: T(n, r) = O(n·r·min(n, r)). Es más ajustada que O(n·r²) y ambas son correctas; usar la ajustada y mencionar la otra.
-   - Exacto (solo para verificar): fuerza bruta con n ≤ 12 y, para n mayor, el mínimo por subconjuntos de categorías con r ≤ 16 (`src/auditoria/base/verificacion_exacta.py`; coincide con la fuerza bruta donde las dos valen). Además de verificar en las Partes 1/2 y la Variante 1, la Variante 2 usa `optimo_de_referencia` como paso exacto para calcular a* (exponencial en r; con q > 12 requiere r ≤ 16).
+   - Exacto (solo para verificar): fuerza bruta con n ≤ 12 y, para n mayor, el mínimo por subconjuntos de categorías con r ≤ 16 (`src/auditoria/base/verificacion_exacta.py`; coincide con la fuerza bruta donde las dos valen). Además de verificar en las Partes 1/2 y la Variante 1, la Variante 2 usa `optimo_de_referencia` como paso exacto para calcular a*; con q > 12 y r > 16 usa `ramificacion_poda.py` (exacto, exponencial en el peor caso, con límite de nodos).
    - Reducción de NP-dureza: **desde Cobertura de Vértices** (aristas = categorías, vértices = interacciones, mismo k).
    - Verificar factibilidad (la unión cubre las r categorías) en O(n·r) **antes** de correr cualquier algoritmo.
 
@@ -62,7 +62,7 @@ src/aceleracion/      # lo que decide qué etapas acelerar, una carpeta por prob
   variante3_paralelo/ #   Variante 3 (DAG): lectura, ruta más larga, exacto, heurística, traza, contraejemplos, generador_dag.py y experimento_graficas.py
   variante4_cruces/   #   Variante 4 (ramas que se cruzan): variante4.py (mochila sobre una sola ruta, medida en el flujo) y traza.py; reutiliza la lectura, el exacto y la heurística de la Variante 3
 src/auditoria/        # lo que decide qué interacciones auditar
-  base/               #   Parte 2: voraz, fuerza bruta, lectura, resolver, traza, verificacion_exacta.py (mínimo real por subconjuntos de categorías), experimento_graficas.py y enfoques/ (aparte del voraz base; no reemplazan a auditoria.py)
+  base/               #   Parte 2: voraz, fuerza bruta, lectura, resolver, traza, verificacion_exacta.py (mínimo real por subconjuntos de categorías), ramificacion_poda.py (a* de la Variante 2 con instancias grandes), experimento_graficas.py y enfoques/ (aparte del voraz base; no reemplazan a auditoria.py)
   variante1_ponderada/ #  Variante 1: ponderada.py, opciones, lectura, resolver, traza y experimento_ponderada.py
 src/generacion_casos/ # generador de casos aleatorios (formato JSON de la profesora), vaciado seguro de las carpetas temporales y prueba vía run_all.py
 src/registro_ejecucion.py # resultados_*.txt, log_*.txt y zip de cada ejecución

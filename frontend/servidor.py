@@ -62,7 +62,8 @@ from auditoria.base.enfoques.comparacion.experimento import FAMILIAS  # noqa: E4
 from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA as N_MAX_FB_ACELERACION  # noqa: E402
 from aceleracion.base.verificacion import fuerza_bruta as fuerza_bruta_aceleracion  # noqa: E402
 import visor_paralelo  # noqa: E402  (Variante 3: etapas en paralelo; mismo directorio)
-import visor_conjunto  # noqa: E402  (Variante 2: presupuesto conjunto; mismo directorio)
+import visor_conjunto  # noqa: E402
+import visor_sustentacion  # noqa: E402  (sustentación individual: reglas de la Variante 2)  (Variante 2: presupuesto conjunto; mismo directorio)
 import visor_graficas  # noqa: E402  (página /graficas: lee resultados/mediciones/ y pruebas/; mismo directorio)
 from generacion_casos import carpetas as carpetas_temporales  # noqa: E402  (casos aleatorios y su prueba)
 from generacion_casos import generador as generador_casos  # noqa: E402
@@ -97,6 +98,9 @@ TIPOS_ESTATICOS = {
     "conjunto.html": "text/html; charset=utf-8",
     "conjunto.js": "application/javascript; charset=utf-8",
     "conjunto.css": "text/css; charset=utf-8",
+    "sustentacion.html": "text/html; charset=utf-8",
+    "sustentacion.js": "application/javascript; charset=utf-8",
+    "sustentacion.css": "text/css; charset=utf-8",
     "tipo_caso.js": "application/javascript; charset=utf-8",
     "graficas.html": "text/html; charset=utf-8",
     "graficas.js": "application/javascript; charset=utf-8",
@@ -119,6 +123,7 @@ PAGINAS = {
     "/cruces": "cruces.html",
     "/ponderada": "ponderada.html",
     "/conjunto": "conjunto.html",
+    "/sustentacion": "sustentacion.html",
     "/graficas": "graficas.html",
 }
 
@@ -402,6 +407,8 @@ class Visor(BaseHTTPRequestHandler):
             self._json(200, {"ejemplos": visor_paralelo.ejemplos()})
         elif ruta == "/api/cruces/ejemplos":
             self._json(200, {"ejemplos": visor_paralelo.ejemplos_cruces()})
+        elif ruta == "/api/sustentacion/ejemplos":
+            self._json(200, {"ejemplos": visor_sustentacion.ejemplos()})
         elif ruta == "/api/conjunto/ejemplos":
             self._json(200, {"ejemplos": visor_conjunto.ejemplos()})
         elif ruta == "/api/graficas":
@@ -436,6 +443,8 @@ class Visor(BaseHTTPRequestHandler):
             self._api_paralelo(visor_paralelo.analizar_cruces)
         elif self.path == "/api/conjunto/resolver":
             self._api_conjunto()
+        elif self.path == "/api/sustentacion/resolver":
+            self._api_conjunto(visor_sustentacion.analizar)
         elif self.path.startswith("/api/guardar/"):
             self._api_guardar(self.path[len("/api/guardar/"):])
         elif self.path == "/api/aleatorios/solo-voraz":
@@ -743,14 +752,14 @@ class Visor(BaseHTTPRequestHandler):
         except OSError as e:
             self._json(500, {"error": "no se pudo guardar el caso: %s" % e})
 
-    def _api_conjunto(self) -> None:
+    def _api_conjunto(self, analizar=None) -> None:
         """Variante 2: lee el caso del presupuesto conjunto y lo resuelve (a* + DP, y el voraz para comparar)."""
         pedido = self._leer_pedido()
         if pedido is None:
             return
         texto, nombre, _ = pedido
         try:
-            self._json(200, visor_conjunto.analizar(texto, _nombre_seguro(nombre)))
+            self._json(200, (analizar or visor_conjunto.analizar)(texto, _nombre_seguro(nombre)))
         except ValueError as e:  # errores de lectura, de costos o de tamaño (los del módulo)
             self._json(400, {"error": str(e)})
         except OSError as e:

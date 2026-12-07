@@ -1,0 +1,6 @@
+Commit: 9e922d5
+Cambios sin commit en src/ o run_all.py: sí
+Fecha: 2026-12-07 11:25:12
+Python: 3.12.3
+Comando: python3 run_all.py --casos datos_entrega/data-segunda-entrega/g3/ --salida sustentacion_individual/regla1/ --partes variante2
+Casos: 1

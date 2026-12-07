@@ -1,0 +1,2 @@
+caso,parte,resultado,tiempo_s,traza
+variante_2,variante2,"regla 1: costo auditoría=70 aceleradas=[3, 6, 11, 17, 19, 36, 42] duración 1400 -> 1204 (exacto: 1173)",0.126665,variante_2_variante2.txt

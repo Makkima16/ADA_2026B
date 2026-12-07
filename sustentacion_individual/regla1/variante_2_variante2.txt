@@ -1,0 +1,20 @@
+Versión del código: 9e922d5 (con cambios sin commit) | Generado: 2026-12-07 11:25:12 | Archivo: variante_2.json
+==============================================================================
+Caso: variante_2   (Variante 2 — Presupuesto conjunto: única)
+n = 50 etapas | r = 40 categorías | q = 50 opciones de auditoría | B conjunto = 109
+
+Regla 1 de reparto del presupuesto
+
+   Plan inicial (voraz): costo de auditoría 74, duración 1214
+   Interacción: sale E07, entra E22; costo de auditoría 71, duración 1207
+   Interacción: sale E28, entra E08; costo de auditoría 70, duración 1204
+   Ningún otro cambio baja la duración.
+
+Resultado de la variante:
+   Interacciones auditadas: E06, E08, E09, E15, E22, E29, E37, E39, E42, E43, E45
+   Etapas aceleradas: E03, E06, E11, E17, E19, E36, E42
+   Costo: auditoría 70 + aceleración 39 = 109 de B = 109
+   Duración final: 1204 (original 1400)
+
+Referencia exacta (a* = 61 y DP con B - a*): duración 1173
+Tiempo de a* y la DP: 0.126665 s

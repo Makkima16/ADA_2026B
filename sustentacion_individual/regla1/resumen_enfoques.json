@@ -1,0 +1,44 @@
+{
+ "version": "9e922d5 (con cambios sin commit)",
+ "fecha": "2026-12-07 11:25:12",
+ "casos": 1,
+ "parte1": null,
+ "parte2": null,
+ "variante": null,
+ "variante_parcial": null,
+ "variante2": {
+  "casos": 1,
+  "con_solucion": 1,
+  "comparables": 1,
+  "con_perdida": 1,
+  "perdida_max": 41,
+  "filas": [
+   {
+    "caso": "variante_2",
+    "B": 109,
+    "a_estrella": 61,
+    "voraz": 74,
+    "ahorro": 196,
+    "perdida": 41
+   }
+  ]
+ },
+ "variante3": {
+  "casos": 0,
+  "con_optimo": 0,
+  "optimas": 0,
+  "brecha_max": 0,
+  "una_ruta_engana": 0,
+  "filas": []
+ },
+ "variante4": {
+  "casos": 0,
+  "con_optimo": 0,
+  "optimas": 0,
+  "brecha_max": 0,
+  "una_ruta_engana": 0,
+  "filas": []
+ },
+ "sin_parte1": [],
+ "sin_parte2": []
+}

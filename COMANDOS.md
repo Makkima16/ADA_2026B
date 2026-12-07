@@ -1,7 +1,7 @@
 # Comandos del proyecto
 
 > Documento vivo: se agrega una fila cada vez que el proyecto suma un comando nuevo.
-> Última actualización: 2026-12-07 (casos con valores propios que reproducen las cifras de la guía en las carpetas de las Variantes 3 y 4); antes, 2026-12-07 2026-12-07 (el experimento de la Parte 1 y la V2 mide además el tiempo de la Variante 2); antes, 2026-12-06 (resultados y logs de cada ejecución; se quitó `/resultados` del visor y las opciones `--sin-visor` y `--puerto` de run_all); antes, 2026-12-06 (páginas `/ponderada` y `/cruces` del visor; `probar_aleatorios.py --flujo`; run_all acepta varias carpetas y abre el visor al terminar; mediciones de las Variantes 1 y 4 y de la Parte 2; casos simulados de las Variantes 3 y 4; run_all con las Variantes 2, 3 y 4; rutas nuevas tras reorganizar el código por base y variantes); antes, 2026-12-05 (gráficas de la Variante 3 y sus pruebas); antes, 2026-12-05 (gráficas de la Parte 1 y la Variante 2, del integrante 1, y sus pruebas); antes, 2026-12-02 (gráficas de la Parte 2 con `experimento_graficas.py` y conversión a PNG; validación del informe con LibreOffice y pdftotext); antes, 2026-11-28: pruebas, contraejemplos y visor de la Variante 3; antes, 2026-11-06: (`run_all.py --partes` y `--sin-enfoques`; vista de la variante ponderada paso a paso en `/auditoria`).
+> Última actualización: 2026-12-07 (corrida y prueba de las reglas de la sustentación individual); antes, 2026-12-07 (casos con valores propios que reproducen las cifras de la guía en las carpetas de las Variantes 3 y 4); antes, 2026-12-07 2026-12-07 (el experimento de la Parte 1 y la V2 mide además el tiempo de la Variante 2); antes, 2026-12-06 (resultados y logs de cada ejecución; se quitó `/resultados` del visor y las opciones `--sin-visor` y `--puerto` de run_all); antes, 2026-12-06 (páginas `/ponderada` y `/cruces` del visor; `probar_aleatorios.py --flujo`; run_all acepta varias carpetas y abre el visor al terminar; mediciones de las Variantes 1 y 4 y de la Parte 2; casos simulados de las Variantes 3 y 4; run_all con las Variantes 2, 3 y 4; rutas nuevas tras reorganizar el código por base y variantes); antes, 2026-12-05 (gráficas de la Variante 3 y sus pruebas); antes, 2026-12-05 (gráficas de la Parte 1 y la Variante 2, del integrante 1, y sus pruebas); antes, 2026-12-02 (gráficas de la Parte 2 con `experimento_graficas.py` y conversión a PNG; validación del informe con LibreOffice y pdftotext); antes, 2026-11-28: pruebas, contraejemplos y visor de la Variante 3; antes, 2026-11-06: (`run_all.py --partes` y `--sin-enfoques`; vista de la variante ponderada paso a paso en `/auditoria`).
 > Salvo que se indique otra cosa, todos los comandos se ejecutan **desde la raíz del proyecto** (la carpeta que contiene `README.md`).
 
 ## Entorno virtual
@@ -136,6 +136,15 @@ Imprime las etapas aceleradas, costo, ahorro, duración final, tiempo de la DP, 
 | `python3 frontend/fuerza_bruta_demo.py CASO [CASO ...]` | Raíz | Demostración de la fuerza bruta sobre uno o varios casos (`.json` o `.txt`): prueba las combinaciones por tamaño, muestra cuántas revisó de 2^n, el mínimo real, el tiempo y lo compara con el voraz. Solo con n ≤ 12; con más interacciones o si el caso no es factible avisa y no ejecuta. |
 
 El visor incluye además las páginas `/conjunto` (Variante 2) y `/graficas` (mediciones ya guardadas). Pruebas: `python3 -m pytest tests/test_visor_conjunto.py tests/test_visor_tipo_caso.py tests/test_visor_graficas.py` desde la raíz (la detección del tipo de caso usa `node` si está instalado).
+
+## Sustentación individual (presupuesto conjunto)
+
+| Comando | Ruta desde donde se ejecuta | Para qué sirve |
+| --- | --- | --- |
+| `python3 run_all.py --casos datos_entrega/data-segunda-entrega/g3/ --lista sustentacion_individual/lista.txt --partes variante2 --salida sustentacion_individual/` | Raíz | Corre la Variante 2 con el dato de la sustentación y deja el resultado, el log y la traza de las tres reglas. |
+| `.venv/bin/python -m pytest tests/test_reglas_variante2.py` | Raíz | Prueba las tres reglas: cobertura, presupuesto y que ninguna supere al exacto. |
+
+Para que la variante devuelva el plan de una regla, se cambia `REGLA = None` por 1, 2 o 3 en `src/aceleracion/variante2_presupuesto/variante2.py` (rama local `sustentación-_variante_2_Mateo`) y se corre el primer comando con `--salida sustentacion_individual/regla<N>/`. Con `None` devuelve la solución exacta y pasan todas las pruebas; con una regla fallan las pruebas que esperan la salida exacta.
 
 ## Validación de documentos
 

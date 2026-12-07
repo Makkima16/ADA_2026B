@@ -1,0 +1,34 @@
+LOG DE EJECUCIÓN - Variante 2: presupuesto conjunto
+Versión del código: 9e922d5 (con cambios sin commit)
+Fecha: 2026-12-07 11:25:58
+Python: 3.12.3
+Comando: python3 run_all.py --casos datos_entrega/data-segunda-entrega/g3/ --salida sustentacion_individual/regla2/ --partes variante2
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/datos_entrega/data-segunda-entrega/g3/variante_2.json
+==============================================================================
+
+[1/1] Caso: variante_2
+  - variante2: regla 2: costo auditoría=61 aceleradas=[3, 11, 17, 19, 20, 33, 36, 42] duración 1400 -> 1173 (exacto: 1173) (0.127181 s)
+
+--- Detalle del paso a paso (variante_2_variante2.txt) ---
+Versión del código: 9e922d5 (con cambios sin commit) | Generado: 2026-12-07 11:25:58 | Archivo: variante_2.json
+==============================================================================
+Caso: variante_2   (Variante 2 — Presupuesto conjunto: única)
+n = 50 etapas | r = 40 categorías | q = 50 opciones de auditoría | B conjunto = 109
+
+Regla 2 de reparto del presupuesto
+
+   Auditoría mínimo a*: costo 61, sobran 48, duración 1173
+   Auditoría voraz: costo 74, sobran 35, duración 1214
+   Se devuelve la de menor duración: mínimo a*.
+
+Resultado de la variante:
+   Interacciones auditadas: E06, E15, E29, E30, E37, E39, E43, E48
+   Etapas aceleradas: E03, E11, E17, E19, E20, E33, E36, E42
+   Costo: auditoría 61 + aceleración 48 = 109 de B = 109
+   Duración final: 1173 (original 1400)
+
+Referencia exacta (a* = 61 y DP con B - a*): duración 1173
+Tiempo de a* y la DP: 0.127181 s
+
+==============================================================================
+Fin de la ejecución: 1 caso(s), 0 error(es).

@@ -1,0 +1,2 @@
+caso,parte,resultado,tiempo_s,traza
+variante_2,variante2,"a*=61 aceleradas=[3, 11, 17, 19, 20, 33, 36, 42] ahorro=227 duración 1400 -> 1173 | voraz cuesta 74, pérdida: 41",0.123411,variante_2_variante2.txt

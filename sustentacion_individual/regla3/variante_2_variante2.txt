@@ -1,0 +1,19 @@
+Versión del código: 9e922d5 (con cambios sin commit) | Generado: 2026-12-07 11:26:42 | Archivo: variante_2.json
+==============================================================================
+Caso: variante_2   (Variante 2 — Presupuesto conjunto: única)
+n = 50 etapas | r = 40 categorías | q = 50 opciones de auditoría | B conjunto = 109
+
+Regla 3 de reparto del presupuesto
+
+   Mitad (etapas 1 a 25): sobran 48, ahorro 196, duración 1204
+   Mitad (etapas 26 a 50): sobran 48, ahorro 144, duración 1256
+   Se devuelve la de menor duración: etapas 1 a 25.
+
+Resultado de la variante:
+   Interacciones auditadas: E06, E15, E29, E30, E37, E39, E43, E48
+   Etapas aceleradas: E03, E06, E11, E15, E17, E19, E20, E25
+   Costo: auditoría 61 + aceleración 48 = 109 de B = 109
+   Duración final: 1204 (original 1400)
+
+Referencia exacta (a* = 61 y DP con B - a*): duración 1173
+Tiempo de a* y la DP: 0.100464 s

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sustentación individual — Reglas del presupuesto conjunto</title>
+  <link rel="stylesheet" href="/estatico/estilos.css">
+  <link rel="stylesheet" href="/estatico/conjunto.css">
+  <link rel="stylesheet" href="/estatico/sustentacion.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <div class="marca-titulo">
+      <div class="logo" aria-hidden="true"><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span></div>
+      <div>
+        <h1>Sustentación individual: reglas para repartir el presupuesto</h1>
+        <p class="subtitulo">Cambio pedido sobre el presupuesto conjunto (auditar y acelerar con un solo B) · Análisis y Diseño de Algoritmos · Universidad de Caldas</p>
+      </div>
+    </div>
+    <div class="acciones-cab">
+      <nav class="selector-parte" aria-label="Cambiar de parte">
+        <a href="/">Inicio</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas">Gráficas</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
+        <a href="/sustentacion" aria-current="page">Sustentación</a>
+      </nav>
+      <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="titulo-que">
+    <h2 id="titulo-que">Qué se cambió</h2>
+    <p class="nota">La función que reparte B entre auditar y acelerar elige con una de tres reglas. La regla se fija en
+      <span class="mono">REGLA</span>, en <span class="mono">src/aceleracion/variante2_presupuesto/variante2.py</span>
+      (1, 2 o 3; con <span class="mono">None</span> se devuelve la solución exacta). Esta página muestra las tres y resalta la activa.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-carga">
+    <h2 id="titulo-carga">Elegir el dato o subir un caso</h2>
+    <p class="nota-estado oculto" id="calculando" role="status">Calculando… hallar la auditoría más barata puede tardar unos segundos.</p>
+    <div class="ejemplos" id="ejemplos"><span class="nota">Preparando ejemplos…</span></div>
+    <label class="zona-archivo" id="zona-archivo" for="entrada-archivo">
+      <span>Subir un caso en JSON (con presupuesto conjunto)</span>
+      <input type="file" id="entrada-archivo" class="solo-lectores" accept=".json,application/json">
+    </label>
+    <div class="banner-error oculto" id="banner-error" role="alert"><div id="mensaje-error"></div></div>
+  </section>
+
+  <section class="panel oculto" id="panel-resultado" aria-labelledby="titulo-resultado">
+    <h2 id="titulo-resultado">Las tres reglas</h2>
+    <p class="ayuda-corta" id="subtitulo-caso"></p>
+    <div id="estado-regla"></div>
+    <div class="reglas" id="reglas"></div>
+  </section>
+
+  <footer>
+    Herramienta de apoyo local para la sustentación individual. Los cálculos los hace el mismo código del proyecto; esta página solo los muestra.
+  </footer>
+</div>
+<script src="/estatico/sustentacion.js"></script>
+</body>
+</html>

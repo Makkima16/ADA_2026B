@@ -31,6 +31,25 @@ def formatear_variante2(rv2: ResultadoVariante2) -> str:
     inst_p1 = rv2.instancia_p1
     etq_p1 = inst_p1.etiqueta_etapa if inst_p1 is not None else str
 
+    if rv2.regla is not None:
+        plan = rv2.reglas[rv2.regla - 1]
+        lineas += ["Regla %d de reparto del presupuesto" % rv2.regla, ""]
+        lineas += ["   %s" % paso for paso in plan.pasos]
+        lineas += [
+            "",
+            "Resultado de la variante:",
+            "   Interacciones auditadas: %s" % ", ".join(etq_aud(k) for k in plan.J),
+            "   Etapas aceleradas: %s" % (", ".join(etq_p1(i) for i in plan.aceleradas) or "ninguna"),
+            "   Costo: auditoría %g + aceleración %d = %g de B = %d"
+            % (plan.costo_auditoria, plan.costo_aceleracion,
+               plan.costo_auditoria + plan.costo_aceleracion, rv2.B_conjunto),
+            "   Duración final: %d (original %d)" % (plan.duracion, rv2.duracion_original),
+            "",
+            "Referencia exacta (a* = %g y DP con B - a*): duración %d" % (rv2.a_estrella, rv2.duracion_exacta),
+            "Tiempo de a* y la DP: %.6f s" % rv2.tiempo_s,
+        ]
+        return "\n".join(lineas)
+
     aud_opt_txt = ", ".join(etq_aud(k) for k in (rv2.J_optimo or []))
     aud_voraz_txt = ", ".join(etq_aud(k) for k in (rv2.J_voraz or []))
     acel_txt = ", ".join(etq_p1(i) for i in rv2.aceleradas) if rv2.aceleradas else "ninguna"
@@ -68,6 +87,23 @@ def formatear_variante2(rv2: ResultadoVariante2) -> str:
             "   - Pérdida real de ahorro respecto al óptimo: %d (todo el ahorro óptimo %d se pierde por infactibilidad)"
             % (rv2.ahorro_exacto, rv2.ahorro_exacto),
         ]
+
+    if rv2.reglas:
+        lineas += ["", "4. Reglas de reparto del presupuesto (referencia exacta: duración %d):" % rv2.duracion_final]
+        for p in rv2.reglas:
+            lineas += ["", "   Regla %d" % p.regla]
+            lineas += ["     %s" % paso for paso in p.pasos]
+            if p.duracion is None:
+                lineas.append("     Resultado: no hay un plan que quepa en B.")
+                continue
+            lineas += [
+                "     Interacciones auditadas: %s" % ", ".join(etq_aud(k) for k in p.J),
+                "     Etapas aceleradas: %s" % (", ".join(etq_p1(i) for i in p.aceleradas) or "ninguna"),
+                "     Costo: auditoría %g + aceleración %d = %g de B = %d"
+                % (p.costo_auditoria, p.costo_aceleracion,
+                   p.costo_auditoria + p.costo_aceleracion, rv2.B_conjunto),
+                "     Duración final: %d" % p.duracion,
+            ]
 
     lineas.append("")
     lineas.append("Tiempo total Variante 2 (a* + DP): %.6f s" % rv2.tiempo_s)

@@ -59,6 +59,26 @@ def _tabla(rv2):
     return DP
 
 
+def _sustentacion(rv2, etq_aud, etq_p1):
+    """Planes de las tres reglas de la sustentación individual y la regla activa (REGLA)."""
+    if not rv2.reglas:
+        return None
+    exacta = rv2.duracion_exacta if rv2.regla is not None else rv2.duracion_final
+    return {
+        "regla_activa": rv2.regla,
+        "duracion_exacta": exacta,
+        "reglas": [{
+            "regla": p.regla,
+            "J": [etq_aud(k) for k in p.J],
+            "costo_auditoria": _numero(p.costo_auditoria),
+            "aceleradas": [etq_p1(i) for i in p.aceleradas],
+            "costo_aceleracion": p.costo_aceleracion,
+            "duracion": p.duracion,
+            "pasos": list(p.pasos),
+        } for p in rv2.reglas],
+    }
+
+
 def _version(rv2) -> dict:
     """Serializa un ResultadoVariante2: todo lo que muestra la página sale de resolver_variante2."""
     op = rv2.opciones_auditoria
@@ -96,6 +116,7 @@ def _version(rv2) -> dict:
         "tabla_dp": _tabla(rv2),
         "tiempo_s": rv2.tiempo_s,
         "evidencia": formatear_variante2(rv2),
+        "sustentacion": _sustentacion(rv2, etq_aud, etq_p1),
     }
 
 
