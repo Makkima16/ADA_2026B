@@ -13,28 +13,28 @@ img{max-width:100%;border:1px solid #e5e7eb;margin:8px 0 18px}
 <p class="nota">Generado por <code>src/cadena_paralela/experimento_graficas.py</code>. Los tiempos dependen de la máquina.</p>
 <h2>Tiempo del exacto contra 2^n · (n + m)</h2>
 <table><tr><th>n</th><th>m</th><th>Trabajo teórico</th><th>Mediana (s)</th><th>Cociente</th></tr>
-<tr><td>8</td><td>9</td><td>4.352</td><td>0.000692</td><td>1.590e-07</td></tr>
-<tr><td>10</td><td>15</td><td>25.600</td><td>0.004479</td><td>1.750e-07</td></tr>
-<tr><td>12</td><td>14</td><td>106.496</td><td>0.015762</td><td>1.480e-07</td></tr>
-<tr><td>14</td><td>27</td><td>671.744</td><td>0.084907</td><td>1.264e-07</td></tr>
-<tr><td>16</td><td>25</td><td>2.686.976</td><td>0.357590</td><td>1.331e-07</td></tr>
-<tr><td>18</td><td>38</td><td>14.680.064</td><td>2.093013</td><td>1.426e-07</td></tr></table>
+<tr><td>8</td><td>9</td><td>4.352</td><td>0.000666</td><td>1.531e-07</td></tr>
+<tr><td>10</td><td>15</td><td>25.600</td><td>0.003575</td><td>1.397e-07</td></tr>
+<tr><td>12</td><td>14</td><td>106.496</td><td>0.015619</td><td>1.467e-07</td></tr>
+<tr><td>14</td><td>27</td><td>671.744</td><td>0.083796</td><td>1.247e-07</td></tr>
+<tr><td>16</td><td>25</td><td>2.686.976</td><td>1.331001</td><td>4.954e-07</td></tr>
+<tr><td>18</td><td>38</td><td>14.680.064</td><td>1.825953</td><td>1.244e-07</td></tr></table>
 <img src="figura_v3_exacto.svg" alt="Tiempo del exacto frente al trabajo teórico">
 <h2>Tiempo de la heurística contra n · (n + m)</h2>
 <table><tr><th>n</th><th>m</th><th>Pasos</th><th>Trabajo teórico</th><th>Mediana (s)</th><th>Cociente</th></tr>
-<tr><td>50</td><td>122</td><td>14</td><td>8.600</td><td>0.000533</td><td>6.200e-08</td></tr>
-<tr><td>100</td><td>492</td><td>23</td><td>59.200</td><td>0.002682</td><td>4.530e-08</td></tr>
-<tr><td>200</td><td>1998</td><td>95</td><td>439.600</td><td>0.038779</td><td>8.821e-08</td></tr>
-<tr><td>400</td><td>7957</td><td>162</td><td>3.342.800</td><td>0.285149</td><td>8.530e-08</td></tr>
-<tr><td>800</td><td>31735</td><td>286</td><td>26.028.000</td><td>2.014616</td><td>7.740e-08</td></tr></table>
+<tr><td>50</td><td>122</td><td>14</td><td>8.600</td><td>0.000545</td><td>6.338e-08</td></tr>
+<tr><td>100</td><td>492</td><td>23</td><td>59.200</td><td>0.002667</td><td>4.505e-08</td></tr>
+<tr><td>200</td><td>1998</td><td>95</td><td>439.600</td><td>0.037092</td><td>8.438e-08</td></tr>
+<tr><td>400</td><td>7957</td><td>162</td><td>3.342.800</td><td>0.268122</td><td>8.021e-08</td></tr>
+<tr><td>800</td><td>31735</td><td>286</td><td>26.028.000</td><td>1.754816</td><td>6.742e-08</td></tr></table>
 <img src="figura_v3_heuristica.svg" alt="Tiempo de la heurística frente al trabajo teórico">
 <h2>Exacto contra heurística en las mismas instancias</h2>
 <table><tr><th>n</th><th>% óptimas</th><th>Razón media</th><th>Razón máxima</th><th>Tiempo exacto (s)</th><th>Tiempo heurística (s)</th></tr>
-<tr><td>6</td><td>91.5%</td><td>1.0105</td><td>1.3529</td><td>0.000472</td><td>0.000073</td></tr>
-<tr><td>8</td><td>84.0%</td><td>1.0115</td><td>1.2121</td><td>0.002066</td><td>0.000101</td></tr>
-<tr><td>10</td><td>78.0%</td><td>1.0145</td><td>1.1935</td><td>0.011102</td><td>0.000163</td></tr>
-<tr><td>12</td><td>68.5%</td><td>1.0185</td><td>1.2333</td><td>0.018312</td><td>0.000085</td></tr>
-<tr><td>14</td><td>60.0%</td><td>1.0217</td><td>1.1915</td><td>0.182267</td><td>0.000196</td></tr></table>
+<tr><td>6</td><td>91.5%</td><td>1.0105</td><td>1.3529</td><td>0.000130</td><td>0.000019</td></tr>
+<tr><td>8</td><td>84.0%</td><td>1.0115</td><td>1.2121</td><td>0.000668</td><td>0.000031</td></tr>
+<tr><td>10</td><td>78.0%</td><td>1.0145</td><td>1.1935</td><td>0.003458</td><td>0.000049</td></tr>
+<tr><td>12</td><td>68.5%</td><td>1.0185</td><td>1.2333</td><td>0.018531</td><td>0.000080</td></tr>
+<tr><td>14</td><td>60.0%</td><td>1.0217</td><td>1.1915</td><td>0.101104</td><td>0.000123</td></tr></table>
 <img src="figura_v3_comparacion.svg" alt="Tiempo mediano del exacto y de la heurística">
 <img src="figura_v3_brecha.svg" alt="Brecha de la heurística frente al óptimo">
 </body></html>

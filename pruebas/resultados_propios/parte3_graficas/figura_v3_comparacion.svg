@@ -4,14 +4,16 @@
 <text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1f2937">Tiempo mediano: exacto contra heurística</text>
 <text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Mismas instancias para ambos (densidad 0,3); una medición por instancia y mediana entre instancias; eje y logarítmico</text>
 <rect x="95" y="82" width="775" height="396" fill="#fbfbfb" stroke="#cccccc"/>
-<line x1="95.00" y1="431.20" x2="870.00" y2="431.20" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="435.20" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0,1</text>
-<line x1="95.00" y1="334.29" x2="870.00" y2="334.29" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="338.29" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1</text>
-<line x1="95.00" y1="237.37" x2="870.00" y2="237.37" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="241.37" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10</text>
-<line x1="95.00" y1="140.45" x2="870.00" y2="140.45" stroke="#e5e7eb" stroke-width="1.00"/>
-<text x="85.00" y="144.45" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100</text>
+<line x1="95.00" y1="472.50" x2="870.00" y2="472.50" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="476.50" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0,01</text>
+<line x1="95.00" y1="382.67" x2="870.00" y2="382.67" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="386.67" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0,1</text>
+<line x1="95.00" y1="292.84" x2="870.00" y2="292.84" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="296.84" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1</text>
+<line x1="95.00" y1="203.02" x2="870.00" y2="203.02" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="207.02" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10</text>
+<line x1="95.00" y1="113.19" x2="870.00" y2="113.19" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="117.19" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100</text>
 <line x1="168.23" y1="478.00" x2="168.23" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
 <text x="168.23" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">6</text>
 <line x1="290.28" y1="478.00" x2="290.28" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
@@ -26,26 +28,26 @@
 <line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#888888" stroke-width="1.20"/>
 <text x="482.50" y="548.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333">Número de etapas n</text>
 <text x="24.00" y="280.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" transform="rotate(-90 24.00 280.00)">Tiempo mediano (ms)</text>
-<line x1="168.23" y1="365.92" x2="290.28" y2="303.75" stroke="#2F6DB2" stroke-width="2.00"/>
-<line x1="290.28" y1="303.75" x2="412.32" y2="232.97" stroke="#2F6DB2" stroke-width="2.00"/>
-<line x1="412.32" y1="232.97" x2="534.37" y2="211.91" stroke="#2F6DB2" stroke-width="2.00"/>
-<line x1="534.37" y1="211.91" x2="656.42" y2="115.19" stroke="#2F6DB2" stroke-width="2.00"/>
-<circle cx="168.23" cy="365.92" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="290.28" cy="303.75" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="412.32" cy="232.97" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="534.37" cy="211.91" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="656.42" cy="115.19" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="168.23" y1="372.38" x2="290.28" y2="308.57" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="290.28" y1="308.57" x2="412.32" y2="244.44" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="412.32" y1="244.44" x2="534.37" y2="178.95" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="534.37" y1="178.95" x2="656.42" y2="112.76" stroke="#2F6DB2" stroke-width="2.00"/>
+<circle cx="168.23" cy="372.38" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="290.28" cy="308.57" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="412.32" cy="244.44" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="534.37" cy="178.95" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="656.42" cy="112.76" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
 <line x1="684.00" y1="98.00" x2="712.00" y2="98.00" stroke="#2F6DB2" stroke-width="2.40"/>
 <text x="718.00" y="102.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Exacto — 2^n · (n + m)</text>
-<line x1="168.23" y1="444.39" x2="290.28" y2="430.62" stroke="#3A7D44" stroke-width="2.00"/>
-<line x1="290.28" y1="430.62" x2="412.32" y2="410.56" stroke="#3A7D44" stroke-width="2.00"/>
-<line x1="412.32" y1="410.56" x2="534.37" y2="437.87" stroke="#3A7D44" stroke-width="2.00"/>
-<line x1="534.37" y1="437.87" x2="656.42" y2="402.82" stroke="#3A7D44" stroke-width="2.00"/>
-<circle cx="168.23" cy="444.39" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="290.28" cy="430.62" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="412.32" cy="410.56" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="534.37" cy="437.87" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="656.42" cy="402.82" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="168.23" y1="446.85" x2="290.28" y2="428.30" stroke="#3A7D44" stroke-width="2.00"/>
+<line x1="290.28" y1="428.30" x2="412.32" y2="410.90" stroke="#3A7D44" stroke-width="2.00"/>
+<line x1="412.32" y1="410.90" x2="534.37" y2="391.30" stroke="#3A7D44" stroke-width="2.00"/>
+<line x1="534.37" y1="391.30" x2="656.42" y2="374.45" stroke="#3A7D44" stroke-width="2.00"/>
+<circle cx="168.23" cy="446.85" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="290.28" cy="428.30" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="412.32" cy="410.90" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="534.37" cy="391.30" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="656.42" cy="374.45" r="4.2" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
 <line x1="684.00" y1="120.00" x2="712.00" y2="120.00" stroke="#3A7D44" stroke-width="2.40"/>
 <text x="718.00" y="124.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Heurística — n · (n + m)</text>
 </svg>
