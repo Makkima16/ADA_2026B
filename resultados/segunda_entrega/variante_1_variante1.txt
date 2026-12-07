@@ -1,4 +1,4 @@
-Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: variante_1.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: variante_1.json
 ==============================================================================
 Caso: variante_1
 Voraz ponderado — traza de elecciones
@@ -18,7 +18,7 @@ Cobertura final (categoría -> interacción):
 Interacciones auditadas: [3, 1, 5, 9] (4): E03, E01, E05, E09
 Costo total: 14
 Cubre todas las categorías: sí
-Tiempo: 0.000027 s
+Tiempo: 0.000028 s
 Óptimo (fuerza bruta): costo 13 con [1, 5, 6]: E01, E05, E06
 Razón voraz / óptimo: 1.0769
 Cota H(d): 1.8333

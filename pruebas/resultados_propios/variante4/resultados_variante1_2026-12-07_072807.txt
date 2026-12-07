@@ -1,0 +1,17 @@
+RESULTADOS - Variante 1: auditoría ponderada por costo
+Versión del código: db0cc6c
+Fecha: 2026-12-07 07:28:07
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/variante4 --salida pruebas/resultados_propios/variante4
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante4/guia_cruces_valores_propios.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante4/simulado_cruces.json
+==============================================================================
+
+Caso: guia_cruces_valores_propios
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición
+
+Caso: simulado_cruces
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae datos de la Parte 2
+  Tiempo: sin medición

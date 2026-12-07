@@ -1,0 +1,66 @@
+LOG DE EJECUCIÓN - Variante 3: etapas en paralelo
+Versión del código: db0cc6c
+Fecha: 2026-12-07 07:28:04
+Python: 3.12.3
+Comando: python3 run_all.py --casos casos/ --salida resultados/
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/casos/entrada_G3_mochila_20_nodos.json
+==============================================================================
+
+[1/1] Caso: entrada_G3_mochila_20_nodos
+  - variante3: óptimo A=[2, 3, 4, 6, 8, 12] duración 501 -> 446 | heurística A=[2, 3, 4, 6, 8, 12] duración 446 (brecha 0) (1.932187 s)
+
+--- Detalle del paso a paso (entrada_G3_mochila_20_nodos_variante3.txt) ---
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:04 | Archivo: entrada_G3_mochila_20_nodos.json
+==============================================================================
+Caso: entrada_G3_mochila_20_nodos
+Variante 3: etapas en paralelo (n = 20, m = 19, B = 72)
+Duración sin acelerar: 501
+Ruta crítica sin acelerar: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+
+Exacto (enumeración de subconjuntos)
+  Etapas aceleradas: E02, E03, E04, E06, E08, E12
+  Costo: 72 de 72
+  Duración final: 446 (ahorro 55)
+  Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+  Comprobación de la solución: correcta
+  Tiempo: 1.932065 s
+
+Heurística (mejor d/c en la ruta crítica; sin garantía)
+  Etapas aceleradas: E02, E03, E04, E06, E08, E12
+  Costo: 72 de 72
+  Duración final: 446 (ahorro 55)
+  Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+  Comprobación de la solución: correcta
+  Tiempo: 0.000123 s
+
+Brecha de la heurística (duración menos la óptima): 0
+
+Traza de la heurística
+  Paso 1
+    Ruta crítica (duración 501): E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+    Candidatas: E01 (d=5, c=7), E02 (d=9, c=12), E03 (d=4, c=5), E04 (d=12, c=16), E05 (d=6, c=9), E06 (d=10, c=13), E07 (d=7, c=10), E08 (d=13, c=17), E09 (d=5, c=7), E10 (d=9, c=12), E11 (d=11, c=15), E12 (d=7, c=9), E13 (d=10, c=14), E14 (d=4, c=6), E15 (d=8, c=11), E16 (d=12, c=16), E17 (d=6, c=8), E18 (d=9, c=12), E19 (d=11, c=15), E20 (d=7, c=10)
+    Se acelera E03: duración 497, presupuesto restante 67
+  Paso 2
+    Ruta crítica (duración 497): E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+    Candidatas: E01 (d=5, c=7), E02 (d=9, c=12), E04 (d=12, c=16), E05 (d=6, c=9), E06 (d=10, c=13), E07 (d=7, c=10), E08 (d=13, c=17), E09 (d=5, c=7), E10 (d=9, c=12), E11 (d=11, c=15), E12 (d=7, c=9), E13 (d=10, c=14), E14 (d=4, c=6), E15 (d=8, c=11), E16 (d=12, c=16), E17 (d=6, c=8), E18 (d=9, c=12), E19 (d=11, c=15), E20 (d=7, c=10)
+    Se acelera E12: duración 490, presupuesto restante 58
+  Paso 3
+    Ruta crítica (duración 490): E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+    Candidatas: E01 (d=5, c=7), E02 (d=9, c=12), E04 (d=12, c=16), E05 (d=6, c=9), E06 (d=10, c=13), E07 (d=7, c=10), E08 (d=13, c=17), E09 (d=5, c=7), E10 (d=9, c=12), E11 (d=11, c=15), E13 (d=10, c=14), E14 (d=4, c=6), E15 (d=8, c=11), E16 (d=12, c=16), E17 (d=6, c=8), E18 (d=9, c=12), E19 (d=11, c=15), E20 (d=7, c=10)
+    Se acelera E06: duración 480, presupuesto restante 45
+  Paso 4
+    Ruta crítica (duración 480): E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+    Candidatas: E01 (d=5, c=7), E02 (d=9, c=12), E04 (d=12, c=16), E05 (d=6, c=9), E07 (d=7, c=10), E08 (d=13, c=17), E09 (d=5, c=7), E10 (d=9, c=12), E11 (d=11, c=15), E13 (d=10, c=14), E14 (d=4, c=6), E15 (d=8, c=11), E16 (d=12, c=16), E17 (d=6, c=8), E18 (d=9, c=12), E19 (d=11, c=15), E20 (d=7, c=10)
+    Se acelera E08: duración 467, presupuesto restante 28
+  Paso 5
+    Ruta crítica (duración 467): E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+    Candidatas: E01 (d=5, c=7), E02 (d=9, c=12), E04 (d=12, c=16), E05 (d=6, c=9), E07 (d=7, c=10), E09 (d=5, c=7), E10 (d=9, c=12), E11 (d=11, c=15), E13 (d=10, c=14), E14 (d=4, c=6), E15 (d=8, c=11), E16 (d=12, c=16), E17 (d=6, c=8), E18 (d=9, c=12), E19 (d=11, c=15), E20 (d=7, c=10)
+    Se acelera E04: duración 455, presupuesto restante 12
+  Paso 6
+    Ruta crítica (duración 455): E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
+    Candidatas: E01 (d=5, c=7), E02 (d=9, c=12), E05 (d=6, c=9), E07 (d=7, c=10), E09 (d=5, c=7), E10 (d=9, c=12), E14 (d=4, c=6), E15 (d=8, c=11), E17 (d=6, c=8), E18 (d=9, c=12), E20 (d=7, c=10)
+    Se acelera E02: duración 446, presupuesto restante 0
+  Fin: ninguna etapa de la ruta crítica actual reduce algo y cabe en el presupuesto restante (0).
+
+==============================================================================
+Fin de la ejecución: 1 caso(s), 0 error(es).

@@ -1,0 +1,17 @@
+RESULTADOS - Variante 3: etapas en paralelo
+Versión del código: db0cc6c
+Fecha: 2026-12-07 07:28:06
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/variante3 --salida pruebas/resultados_propios/variante3
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante3/guia_sin_cruce_valores_propios.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante3/simulado_sin_cruce.json
+==============================================================================
+
+Caso: guia_sin_cruce_valores_propios
+  Versión: solución
+  Resultado: óptimo A=[3] duración 38 -> 28 | heurística A=[2] duración 35 (brecha 7)
+  Tiempo: 0.000049 s
+
+Caso: simulado_sin_cruce
+  Versión: solución
+  Resultado: óptimo A=[3] duración 45 -> 37 | heurística A=[2] duración 42 (brecha 5)
+  Tiempo: 0.000046 s

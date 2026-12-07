@@ -1,4 +1,4 @@
-Versión del código: 57f6aef | Generado: 2026-12-06 23:22:29 | Archivo: simulado_cruces.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:07 | Archivo: simulado_cruces.json
 ==============================================================================
 Caso: simulado_cruces
 Variante 4: etapas en paralelo con cruces (n = 6, m = 8, B = 7)
@@ -11,7 +11,7 @@ Exacto (enumeración de subconjuntos)
   Duración final: 16 (ahorro 21)
   Ruta crítica final: A -> B -> D -> F
   Comprobación de la solución: correcta
-  Tiempo: 0.000230 s
+  Tiempo: 0.000255 s
 
 Heurística (mejor d/c en la ruta crítica; sin garantía)
   Etapas aceleradas: A, B, D, E
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 22 (ahorro 15)
   Ruta crítica final: A -> C -> D -> F
   Comprobación de la solución: correcta
-  Tiempo: 0.000050 s
+  Tiempo: 0.000044 s
 
 Brecha de la heurística (duración menos la óptima): 6
 
@@ -51,7 +51,7 @@ Sobre la ruta crítica sin acelerar
   Duración de esa ruta después: 12
   Duración del flujo completo: 30
   Ruta crítica del flujo: A -> C -> E -> F
-  Tiempo: 0.000026 s
+  Tiempo: 0.000021 s
   La ruta promete 12, pero el flujo dura 30 (18 más): otra ruta quedó siendo la crítica.
 
 Sobre la ruta crítica final de la heurística
@@ -61,7 +61,7 @@ Sobre la ruta crítica final de la heurística
   Duración de esa ruta después: 14
   Duración del flujo completo: 30
   Ruta crítica del flujo: A -> B -> E -> F
-  Tiempo: 0.000020 s
+  Tiempo: 0.000018 s
   La ruta promete 14, pero el flujo dura 30 (16 más): otra ruta quedó siendo la crítica.
 
 Rutas completas del flujo: 4

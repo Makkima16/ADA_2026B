@@ -1,0 +1,27 @@
+RESULTADOS - Variante 2: presupuesto conjunto
+Versión del código: db0cc6c
+Fecha: 2026-12-07 07:28:06
+Python: 3.12.3
+Comando: python3 run_all.py --casos data/data-segunda-entrega/g3 --salida resultados/segunda_entrega
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_1.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_2.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_3.json, /home/makkima16/Universidad/Algoritmos/Proyecto/data/data-segunda-entrega/g3/variante_4.json
+==============================================================================
+
+Caso: variante_1
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: variante_2
+  Versión: solo completas
+  Resultado: a*=7 aceleradas=[1, 2, 3, 4, 5, 6] ahorro=31 duración 120 -> 89 | voraz cuesta 10, pérdida: 4
+  Tiempo: 0.001777 s
+
+Caso: variante_3
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: variante_4
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición

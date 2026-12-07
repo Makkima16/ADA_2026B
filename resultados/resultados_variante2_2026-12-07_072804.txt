@@ -1,0 +1,15 @@
+RESULTADOS - Variante 2: presupuesto conjunto
+Versión del código: db0cc6c
+Fecha: 2026-12-07 07:28:04
+Python: 3.12.3
+Comando: python3 run_all.py --casos casos/ --salida resultados/
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/casos/entrada_G3_mochila_20_nodos.json
+==============================================================================
+
+Caso: entrada_G3_mochila_20_nodos
+  Versión: solo completas
+  Resultado: a*=26 aceleradas=[2, 3, 6, 8, 10, 11] ahorro=56 duración 501 -> 445 | voraz cuesta 27, pérdida: 1
+  Tiempo: 0.000587 s
+  Versión: con parciales
+  Resultado: a*=24 aceleradas=[3, 4, 6, 8, 12, 16] ahorro=58 duración 501 -> 443 | voraz cuesta 26, pérdida: 2
+  Tiempo: 0.000788 s

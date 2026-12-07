@@ -8,7 +8,10 @@ Genera, con semilla fija y sin dependencias externas (cero matplotlib):
 4. Variante 2 — Barrido en B conjunto: perdida real de ahorro (por usar voraz en vez de a*)
    contra la cota teorica maxima, en la instancia sintetica de brecha y en el caso de la
    profesora medido con sus dos versiones (solo completas y con parciales).
-5. Exporta figuras SVG de alta resolucion, CSV, JSON (y JSON en resultados/mediciones/)
+5. Variante 2 — Tiempo del algoritmo (a* + DP) contra T(n, r, q, B), en tres barridos de cinco
+   tamaños, uno por cada término del costo: n · (B - a*) (la DP), 2^q · q · r (a* por fuerza bruta,
+   q <= 12) y 2^r · q (a* por subconjuntos de categorias, q > 12).
+6. Exporta figuras SVG de alta resolucion, CSV, JSON (y JSON en resultados/mediciones/)
    y una vista_previa.html.
 
 Uso (desde la raiz del proyecto):
@@ -49,6 +52,14 @@ TAMANOS_B = (50, 100, 200, 400, 800, 1600)
 N_FIJO = 200
 
 REPETICIONES = 7
+
+# Barridos de tiempo de la Variante 2: en cada uno domina un término distinto del costo.
+V2_TAMANOS_N = (40, 80, 160, 320, 640)      # DP, con r = 6 y q = 20 fijos
+V2_TAMANOS_Q = (4, 6, 8, 10, 12)            # a* por fuerza bruta, con r = 8
+V2_TAMANOS_R = (8, 10, 12, 14, 16)          # a* por subconjuntos de categorias, con q = 60
+V2_B_DP = 500
+V2_N_CHICO = 5                              # etapas cuando se mide a*: la DP casi no pesa
+V2_B_CHICO = 50
 
 COLORES = {
     "barrido_n": "#2F6DB2",
@@ -239,6 +250,84 @@ def medir_variante2_barrido_B(semilla: int = 2026) -> List[dict]:
                         "H_d": res.cota_Hd,
                         "tiempo_s": res.tiempo_s,
                     })
+    return filas
+
+
+def _instancia_v2_tiempo(n: int, q: int, r: int, semilla: int) -> Tuple[InstanciaAceleracion, OpcionesAuditoria]:
+    """Instancia reproducible y factible de la Variante 2, con costos de auditoria positivos.
+
+    Cada opcion cubre cada categoria con probabilidad 0,3; las categorias se reparten primero entre
+    las opciones para que ninguna quede sin cubrir ni haya opciones vacias.
+    """
+    rng = random.Random(semilla)
+    t, c, d, _ = _instancia_p1_fija(n, 0, semilla)
+    inst_p1 = InstanciaAceleracion(nombre="v2_tiempo", t=t, c=c, d=d, B=0,
+                                   ids_etapa=tuple("E%02d" % i for i in range(1, n + 1)))
+    S = [{cat for cat in range(1, r + 1) if rng.random() < 0.3} for _ in range(q)]
+    for i in range(max(q, r)):
+        S[i % q].add(i % r + 1)
+    costos = [rng.randint(1, 9) for _ in range(q)]
+    inst_aud = InstanciaAuditoria(nombre="v2_tiempo", r=r, S=S,
+                                  ids_interaccion=tuple("I%02d" % i for i in range(1, q + 1)))
+    opciones = OpcionesAuditoria(instancia=inst_aud, costos=costos, interaccion=list(range(1, q + 1)),
+                                 tipo=[TIPO_UNICA] * q, n=q, original=inst_aud, version="única", n_parciales=0)
+    return inst_p1, opciones
+
+
+def _transiciones_subconjuntos(r: int, S: Sequence[set]) -> int:
+    """Cuenta las transiciones que realiza `minimo_por_subconjuntos`: desde cada estado alcanzable,
+    las opciones que cubren la primera categoría que falta. Solo para medir; no calcula costos.
+    """
+    mascaras = [sum(1 << (cat - 1) for cat in s) for s in S]
+    completo = (1 << r) - 1
+    alcanzables, transiciones = {0}, 0
+    for estado in range(completo):
+        if estado not in alcanzables:
+            continue
+        falta = ~estado & completo
+        bit = falta & -falta
+        for m in mascaras:
+            if m & bit:
+                transiciones += 1
+                alcanzables.add(estado | m)
+    return transiciones
+
+
+def medir_variante2_tiempo(semilla: int = 2026, repeticiones: int = REPETICIONES) -> List[dict]:
+    """Mediana del tiempo del algoritmo exacto de la Variante 2 (a* + DP) en tres barridos.
+
+    El tiempo es `ResultadoVariante2.tiempo_s`, que no incluye la comparacion con el voraz.
+    """
+    # (familia, tamaños, (n, q, r, B) según el tamaño, valor teórico del término que domina)
+    barridos = (
+        ("dp_vs_n", V2_TAMANOS_N, lambda x: (x, 20, 6, V2_B_DP),
+         lambda n, q, r, B, a: n * (B - a)),
+        ("a_estrella_fuerza_bruta_vs_q", V2_TAMANOS_Q, lambda x: (V2_N_CHICO, x, 8, V2_B_CHICO),
+         lambda n, q, r, B, a: 2 ** q * q * r),
+        ("a_estrella_subconjuntos_vs_r", V2_TAMANOS_R, lambda x: (V2_N_CHICO, 60, x, V2_B_CHICO),
+         lambda n, q, r, B, a: 2 ** r * q),
+    )
+    filas: List[dict] = []
+    for familia, tamanos, parametros, teorico in barridos:
+        for tamano in tamanos:
+            n, q, r, B = parametros(tamano)
+            inst_p1, opciones = _instancia_v2_tiempo(n, q, r, semilla + tamano)
+            gc.collect()
+            corridas = [resolver_variante2(inst_p1, opciones, B) for _ in range(repeticiones)]
+            res = corridas[0]
+            if not res.hay_solucion:
+                raise ValueError("instancia de medición sin solución: %s = %d" % (familia, tamano))
+            med = _mediana([x.tiempo_s for x in corridas])
+            valor = teorico(n, q, r, B, int(res.a_estrella))
+            transiciones = (_transiciones_subconjuntos(r, opciones.instancia.S)
+                            if familia == "a_estrella_subconjuntos_vs_r" else None)
+            filas.append({
+                "familia": familia, "tamano": tamano, "n": n, "q": q, "r": r, "B": B,
+                "a_estrella": res.a_estrella, "metodo_a_estrella": res.metodo_a_estrella,
+                "tiempo_s": med, "valor_teorico": valor, "cociente": med / valor,
+                "transiciones": transiciones,
+                "tiempo_por_transicion": med / transiciones if transiciones else None,
+            })
     return filas
 
 
@@ -575,6 +664,7 @@ def _exportar_json_mediciones(
     filas_n: Sequence[dict],
     filas_b: Sequence[dict],
     filas_v2: Sequence[dict],
+    filas_v2_tiempo: Sequence[dict],
     carpeta: Path,
     semilla: int,
 ) -> None:
@@ -603,6 +693,11 @@ def _exportar_json_mediciones(
             "semilla": semilla,
             "puntos": filas_v2,
         },
+        "variante2_tiempo.json": {
+            "algoritmo": "Variante2_a_estrella_y_DP",
+            "semilla": semilla,
+            "puntos": list(filas_v2_tiempo),
+        },
     }
     for nombre, contenido in archivos.items():
         guardar(carpeta, nombre, contenido)
@@ -611,8 +706,15 @@ def _escribir_html(
     filas_n: Sequence[dict],
     filas_b: Sequence[dict],
     filas_v2: Sequence[dict],
+    filas_v2_tiempo: Sequence[dict],
     destino: Path,
 ) -> None:
+    tr_v2_tiempo = "\n".join(
+        "<tr><td>%s</td><td>%d</td><td>%d</td><td>%d</td><td>%d</td><td>%g</td><td>%d</td><td>%.6f</td><td>%.3e</td><td>%s</td><td>%s</td></tr>"
+        % (f["familia"], f["n"], f["q"], f["r"], f["B"], f["a_estrella"], f["valor_teorico"], f["tiempo_s"], f["cociente"],
+           f["transiciones"] or "—", "%.3e" % f["tiempo_por_transicion"] if f["transiciones"] else "—")
+        for f in filas_v2_tiempo
+    )
     filas_v2_sint = [f for f in filas_v2 if f["caso"] == "sintetico_brecha"]
     filas_v2_prof = [f for f in filas_v2 if f["caso"].startswith("caso_profesora_")]
     tr_n = "\n".join(
@@ -672,6 +774,8 @@ img{max-width:100%;border:1px solid #e5e7eb;margin:8px 0 18px}
 <table><tr><th>B</th><th>a*</th><th>Costo voraz</th><th>¿Voraz cabe?</th><th>Ahorro óptimo</th><th>Ahorro voraz</th><th>Pérdida real</th><th>Cota teórica</th></tr>__TR_V2__</table>
 <img src="figura_v2_perdida_B.svg" alt="Variante 2 pérdida real vs cota teórica">
 __SECCION_PROF__
+<h2>6. Variante 2: tiempo medido frente a T(n, r, q, B)</h2>
+<table><tr><th>Barrido</th><th>n</th><th>q</th><th>r</th><th>B</th><th>a*</th><th>Valor teórico</th><th>Tiempo mediana (s)</th><th>Tiempo / teórico</th><th>Transiciones reales</th><th>Tiempo / transición</th></tr>__TR_V2_TIEMPO__</table>
 </body></html>"""
     html = (
         html.replace("__B_FIJO__", str(B_FIJO))
@@ -680,6 +784,7 @@ __SECCION_PROF__
         .replace("__TR_B__", tr_b)
         .replace("__TR_V2__", tr_v2)
         .replace("__SECCION_PROF__", seccion_prof)
+        .replace("__TR_V2_TIEMPO__", tr_v2_tiempo)
         .replace("__TR_V2_PROF__", tr_v2_prof)
     )
     destino.write_text(html, encoding="utf-8")
@@ -695,10 +800,12 @@ def main(argv=None) -> int:
     filas_n = medir_parte1_vs_n(args.semilla)
     filas_b = medir_parte1_vs_b(args.semilla)
     filas_v2 = medir_variante2_barrido_B(args.semilla)
+    filas_v2_tiempo = medir_variante2_tiempo(args.semilla)
 
     _escribir_csv(filas_n, args.salida / "parte1_tiempo_n.csv")
     _escribir_csv(filas_b, args.salida / "parte1_tiempo_B.csv")
     _escribir_csv(filas_v2, args.salida / "variante2_perdida_B.csv")
+    _escribir_csv(filas_v2_tiempo, args.salida / "variante2_tiempo.csv")
 
     figura_lineal_con_teorica(
         filas_n, "n",
@@ -722,8 +829,8 @@ def main(argv=None) -> int:
     figura_variante2_perdida(filas_v2, args.salida / "figura_v2_perdida_B.svg")
     figura_v2_perdida_profesora(filas_v2, args.salida / "figura_v2_perdida_profesora.svg")
 
-    _exportar_json_mediciones(filas_n, filas_b, filas_v2, args.mediciones, args.semilla)
-    _escribir_html(filas_n, filas_b, filas_v2, args.salida / "vista_previa.html")
+    _exportar_json_mediciones(filas_n, filas_b, filas_v2, filas_v2_tiempo, args.mediciones, args.semilla)
+    _escribir_html(filas_n, filas_b, filas_v2, filas_v2_tiempo, args.salida / "vista_previa.html")
     print("Listo: gráficas y datos generados en %s y %s" % (args.salida, args.mediciones))
     return 0
 

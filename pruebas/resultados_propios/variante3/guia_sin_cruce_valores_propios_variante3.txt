@@ -1,0 +1,31 @@
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: guia_sin_cruce_valores_propios.json
+==============================================================================
+Caso: guia_sin_cruce_valores_propios
+Variante 3: etapas en paralelo (n = 4, m = 4, B = 4)
+Duración sin acelerar: 38
+Ruta crítica sin acelerar: A -> B -> C -> D
+
+Exacto (enumeración de subconjuntos)
+  Etapas aceleradas: C
+  Costo: 4 de 4
+  Duración final: 28 (ahorro 10)
+  Ruta crítica final: A -> B -> C -> D
+  Comprobación de la solución: correcta
+  Tiempo: 0.000026 s
+
+Heurística (mejor d/c en la ruta crítica; sin garantía)
+  Etapas aceleradas: B
+  Costo: 1 de 4
+  Duración final: 35 (ahorro 3)
+  Ruta crítica final: A -> B -> C -> D
+  Comprobación de la solución: correcta
+  Tiempo: 0.000024 s
+
+Brecha de la heurística (duración menos la óptima): 7
+
+Traza de la heurística
+  Paso 1
+    Ruta crítica (duración 38): A -> B -> C -> D
+    Candidatas: B (d=3, c=1), C (d=10, c=4)
+    Se acelera B: duración 35, presupuesto restante 3
+  Fin: ninguna etapa de la ruta crítica actual reduce algo y cabe en el presupuesto restante (3).

@@ -1,0 +1,81 @@
+{
+  "caso": "guia_cruces_valores_propios",
+  "descripcion": "Aristas y B de la guía de la segunda entrega, con valores propios hallados por búsqueda para reproducir sus cifras. No son los datos oficiales del caso de control.",
+  "parametros": {
+    "variante": "paralelo_con_cruces",
+    "numero_etapas": 6,
+    "presupuesto_aceleracion_B": 7
+  },
+  "flujo": [
+    {
+      "origen": "A",
+      "destino": "B"
+    },
+    {
+      "origen": "A",
+      "destino": "C"
+    },
+    {
+      "origen": "B",
+      "destino": "D"
+    },
+    {
+      "origen": "C",
+      "destino": "E"
+    },
+    {
+      "origen": "B",
+      "destino": "E"
+    },
+    {
+      "origen": "C",
+      "destino": "D"
+    },
+    {
+      "origen": "E",
+      "destino": "F"
+    },
+    {
+      "origen": "D",
+      "destino": "F"
+    }
+  ],
+  "etapas": [
+    {
+      "id": "A",
+      "duracion_normal": 7,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 4
+    },
+    {
+      "id": "B",
+      "duracion_normal": 10,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 8
+    },
+    {
+      "id": "C",
+      "duracion_normal": 9,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 5
+    },
+    {
+      "id": "D",
+      "duracion_normal": 1,
+      "costo_aceleracion": 18,
+      "reduccion_tiempo_si_acelera": 1
+    },
+    {
+      "id": "E",
+      "duracion_normal": 6,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 4
+    },
+    {
+      "id": "F",
+      "duracion_normal": 1,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 1
+    }
+  ]
+}
