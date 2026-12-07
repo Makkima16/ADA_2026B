@@ -1,13 +1,13 @@
 /* Página de inicio — usa las variables de la paleta "Arena y oliva" de estilos.css. */
 
 .presentacion { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
-.presentacion h2 { font-size: 40px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
-.presentacion p { font-size: 20px; color: var(--texto-2); }
+.presentacion h2 { font-size: 32px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+.presentacion p { font-size: 18px; color: var(--texto-2); }
 
-.portales { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; align-items: stretch; }
+.portales { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: stretch; }
 
 .portal {
-  display: flex; flex-direction: column; gap: 16px; padding: 28px 30px 26px; border-radius: 28px;
+  display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 20px; border-radius: 24px;
   background: var(--panel); box-shadow: var(--sombra); color: var(--texto); text-decoration: none;
   border: 2px solid transparent; transition: transform .15s, border-color .15s, box-shadow .15s;
 }
@@ -17,16 +17,32 @@
 .etiqueta-parte { font: 800 14px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--primario); background: var(--primario-suave); padding: 4px 12px; border-radius: 999px; }
 .tecnica { font-size: 15px; font-weight: 650; color: var(--texto-2); }
 
-.ilustracion { display: flex; align-items: center; justify-content: center; min-height: 170px; border-radius: 22px; background: var(--panel-2); }
-.portal h3 { font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
-.portal-texto { font-size: 18px; color: var(--texto-2); }
-.portal-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: var(--texto-2); }
-.portal-lista li { display: flex; gap: 10px; align-items: flex-start; }
-.portal-lista li::before { content: ""; flex: none; width: 9px; height: 9px; margin-top: 8px; border-radius: 50%; background: var(--acento); }
+.ilustracion { display: flex; align-items: center; justify-content: center; min-height: 110px; border-radius: 18px; background: var(--panel-2); }
+.ilustracion svg { height: 84px; width: auto; }
+.portal h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+.portal-texto { font-size: 16px; color: var(--texto-2); }
+.portal-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--texto-2); }
+.portal-lista li { position: relative; padding-left: 19px; }
+.portal-lista li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--acento); }
+/* El comando de terminal se mueve entero a la línea siguiente. */
+.portal-lista li .mono { display: inline-block; white-space: nowrap; font-size: 13px; }
+/* Tres columnas y el botón antes de la lista: en un portátil se ve sin desplazarse. */
+.portales { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.portal { gap: 9px; padding: 16px 20px; }
+.ilustracion { min-height: 0; height: 84px; overflow: hidden; }
+.ilustracion svg { height: 68px; }
+.ilustracion > div { transform: scale(.52); }
+.portal h3 { font-size: 21px; }
+.portal-texto { font-size: 15px; }
+.portal-entrar { order: 1; }
+.portal-lista { order: 2; font-size: 14px; }
+.presentacion h2 { font-size: 27px; }
+.presentacion p { font-size: 16px; }
+.presentacion { max-width: 1100px; }
 .portal-entrar {
-  margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
-  height: 56px; padding: 0 24px; border-radius: 16px; background: var(--primario); color: #fff;
-  font: 750 19px var(--sans); box-shadow: 0 6px 16px rgba(var(--sp), .3); transition: background .15s;
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 10px;
+  height: 44px; flex: none; padding: 0 20px; border-radius: 14px; background: var(--primario); color: #fff;
+  font: 750 17px var(--sans); box-shadow: 0 6px 16px rgba(var(--sp), .3); transition: background .15s;
 }
 .portal:hover .portal-entrar { background: var(--primario-hover); }
 

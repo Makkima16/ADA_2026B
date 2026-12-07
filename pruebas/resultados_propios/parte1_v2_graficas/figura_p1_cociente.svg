@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 900 560">
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="bold" fill="#1f2937">Cociente T_medido / (n · B) en la DP de la Parte 1</text>
+<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Nanosegundos por celda de la tabla DP; Θ(n · B) exige que el cociente se mantenga acotado</text>
+<rect x="95" y="82" width="770" height="396" fill="#fbfbfb" stroke="#cccccc"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="95.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0 %</text>
+<line x1="95.00" y1="478.00" x2="865.00" y2="478.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="482.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0.0</text>
+<line x1="241.67" y1="478.00" x2="241.67" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="241.67" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">20 %</text>
+<line x1="95.00" y1="398.80" x2="865.00" y2="398.80" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="402.80" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">73.0</text>
+<line x1="388.33" y1="478.00" x2="388.33" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="388.33" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">40 %</text>
+<line x1="95.00" y1="319.60" x2="865.00" y2="319.60" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="323.60" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">146.1</text>
+<line x1="535.00" y1="478.00" x2="535.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="535.00" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">60 %</text>
+<line x1="95.00" y1="240.40" x2="865.00" y2="240.40" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="244.40" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">219.1</text>
+<line x1="681.67" y1="478.00" x2="681.67" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="681.67" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">80 %</text>
+<line x1="95.00" y1="161.20" x2="865.00" y2="161.20" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="165.20" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">292.2</text>
+<line x1="828.33" y1="478.00" x2="828.33" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="828.33" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100 %</text>
+<line x1="95.00" y1="82.00" x2="865.00" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="86.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">365.2</text>
+<line x1="95.00" y1="478.00" x2="865.00" y2="478.00" stroke="#888888" stroke-width="1.20"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#888888" stroke-width="1.20"/>
+<text x="480.00" y="548.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333">Fracción del tamaño máximo evaluado (n · B)</text>
+<text x="24.00" y="280.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" transform="rotate(-90 24.00 280.00)">T_medido / (n · B)  [ns / celda]</text>
+<line x1="95.00" y1="221.26" x2="865.00" y2="221.26" stroke="#777777" stroke-width="1.80" stroke-dasharray="6 4"/>
+<line x1="117.92" y1="232.17" x2="140.83" y2="235.50" stroke="#2F6DB2" stroke-width="2.20"/>
+<line x1="140.83" y1="235.50" x2="186.67" y2="227.93" stroke="#2F6DB2" stroke-width="2.20"/>
+<line x1="186.67" y1="227.93" x2="278.33" y2="219.90" stroke="#2F6DB2" stroke-width="2.20"/>
+<line x1="278.33" y1="219.90" x2="461.67" y2="206.29" stroke="#2F6DB2" stroke-width="2.20"/>
+<line x1="461.67" y1="206.29" x2="828.33" y2="184.67" stroke="#2F6DB2" stroke-width="2.20"/>
+<circle cx="117.92" cy="232.17" r="4.3" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="140.83" cy="235.50" r="4.3" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="186.67" cy="227.93" r="4.3" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="278.33" cy="219.90" r="4.3" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="461.67" cy="206.29" r="4.3" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="828.33" cy="184.67" r="4.3" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="111.00" y1="102.00" x2="139.00" y2="102.00" stroke="#2F6DB2" stroke-width="2.40"/>
+<text x="147.00" y="106.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Barrido en n (B = 500 fijo)</text>
+<line x1="117.92" y1="251.13" x2="140.83" y2="239.33" stroke="#3A7D44" stroke-width="2.20"/>
+<line x1="140.83" y1="239.33" x2="186.67" y2="231.60" stroke="#3A7D44" stroke-width="2.20"/>
+<line x1="186.67" y1="231.60" x2="278.33" y2="220.58" stroke="#3A7D44" stroke-width="2.20"/>
+<line x1="278.33" y1="220.58" x2="461.67" y2="208.91" stroke="#3A7D44" stroke-width="2.20"/>
+<line x1="461.67" y1="208.91" x2="828.33" y2="197.17" stroke="#3A7D44" stroke-width="2.20"/>
+<circle cx="117.92" cy="251.13" r="4.3" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="140.83" cy="239.33" r="4.3" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="186.67" cy="231.60" r="4.3" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="278.33" cy="220.58" r="4.3" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="461.67" cy="208.91" r="4.3" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="828.33" cy="197.17" r="4.3" fill="#3A7D44" stroke="#ffffff" stroke-width="1.2"/>
+<line x1="111.00" y1="124.00" x2="139.00" y2="124.00" stroke="#3A7D44" stroke-width="2.40"/>
+<text x="147.00" y="128.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Barrido en B (n = 200 fijo)</text>
+<line x1="111.00" y1="146.00" x2="139.00" y2="146.00" stroke="#777777" stroke-width="1.80" stroke-dasharray="6 4"/>
+<text x="147.00" y="150.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Constante media: 236.8 ns/celda</text>
+</svg>

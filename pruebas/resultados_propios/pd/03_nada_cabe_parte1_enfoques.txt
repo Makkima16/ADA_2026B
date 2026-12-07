@@ -1,0 +1,16 @@
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: 03_nada_cabe.json
+==============================================================================
+Caso: 03_nada_cabe   (n = 5 etapas, B = 20, D = suma de ahorros = 20)
+
+Límite de celdas por tabla: 10000000
+
+DP por presupuesto (base): 126 celdas, cabe
+    etapas aceleradas [] | costo 0 de B = 20 | ahorro 0 | duración 40 -> 40 | tiempo 0.020 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 0 (coincide)
+DP por valor: 126 celdas, cabe
+    etapas aceleradas [] | costo 0 de B = 20 | ahorro 0 | duración 40 -> 40 | tiempo 0.027 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 0 (coincide)
+
+Las dos tablas dieron el mismo ahorro (0).
+Más rápida en este caso: DP por presupuesto. Menos celdas: DP por presupuesto.
+Solución del caso (la que se reporta en la evidencia de la Parte 1): DP por presupuesto (base).

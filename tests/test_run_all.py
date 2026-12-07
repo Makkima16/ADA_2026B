@@ -4,8 +4,11 @@ import csv
 import json
 import os
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+
+import pytest
 
 import run_all  # noqa: E402
 
@@ -60,3 +63,87 @@ def test_run_all_regenera_y_no_borra_ajenos(tmp_path):
     run_all.main(["--casos", str(casos), "--salida", str(salida)])
     assert not (salida / "viejo_parte2.txt").exists()                    # lo generado antes se regenera
     assert (salida / "notas.md").exists()                                # lo ajeno no se borra
+
+
+# ------------------------------------------------------------------ Variantes 2, 3 y 4
+
+RAIZ = Path(__file__).resolve().parents[1]
+G3 = RAIZ / "data" / "data-segunda-entrega" / "g3"
+
+
+def _correr(tmp_path, casos, *opciones):
+    salida = tmp_path / "resultados"
+    assert run_all.main(["--casos", str(casos), "--salida", str(salida), "--sin-tabla", *opciones]) == 0
+    with open(salida / "resumen.csv", encoding="utf-8") as f:
+        return salida, {(x["caso"], x["parte"]): x for x in csv.DictReader(f)}
+
+
+def test_variantes_2_3_y_4_con_los_datos_de_la_segunda_entrega(tmp_path):
+    salida, filas = _correr(tmp_path, G3)
+    assert filas[("variante_2", "variante2")]["resultado"].startswith("a*=7")
+    assert "pérdida: 4" in filas[("variante_2", "variante2")]["resultado"]
+    assert "duración 69 -> 48" in filas[("variante_3", "variante3")]["resultado"]
+    assert "duración 75 -> 49" in filas[("variante_4", "variante4")]["resultado"]
+    assert ("variante_4", "variante3") not in filas and ("variante_3", "variante4") not in filas
+    for archivo in ("variante_2_variante2.txt", "variante_3_variante3.txt", "variante_4_variante4.txt"):
+        assert (salida / archivo).read_text(encoding="utf-8").startswith("Versión del código:")
+    # Parte 1 advierte los flujos que no son cadena, y solo esos.
+    assert "no es una cadena" in filas[("variante_3", "parte1")]["resultado"]
+    assert "AVISO" in (salida / "variante_4_parte1.txt").read_text(encoding="utf-8")
+    assert "no es una cadena" not in filas[("variante_1", "parte1")]["resultado"]
+    comparacion = (salida / "comparacion.md").read_text(encoding="utf-8")
+    for titulo in ("## Variante 2", "## Variante 3", "## Variante 4"):
+        assert titulo in comparacion
+
+
+def test_pedir_solo_la_variante_4_la_corre_aunque_el_caso_no_la_declare(tmp_path):
+    casos = tmp_path / "casos"
+    casos.mkdir()
+    (casos / "sin_etiqueta.json").write_text((G3 / "variante_3.json").read_text(encoding="utf-8")
+                                              .replace("paralelo_sin_cruce", "otra_cosa"), encoding="utf-8")
+    salida, filas = _correr(tmp_path, casos, "--partes", "variante4")
+    assert set(filas) == {("sin_etiqueta", "variante4")}
+    assert (salida / "sin_etiqueta_variante4.txt").exists()
+
+
+def test_caso_simulado_sin_cruce(tmp_path):
+    salida, filas = _correr(tmp_path, RAIZ / "pruebas" / "casos_propios" / "variante3")
+    resultado = filas[("simulado_sin_cruce", "variante3")]["resultado"]
+    assert "óptimo A=[3] duración 45 -> 37" in resultado
+    assert "heurística A=[2] duración 42 (brecha 5)" in resultado
+    # Con la arista B -> C una ruta pasa por todas las etapas: debe coincidir con la mochila de la Parte 1.
+    assert "duración 45 -> 37" in filas[("simulado_sin_cruce", "parte1")]["resultado"]
+    assert "no es una cadena" not in filas[("simulado_sin_cruce", "parte1")]["resultado"]
+
+
+def test_caso_simulado_con_cruces(tmp_path):
+    _, filas = _correr(tmp_path, RAIZ / "pruebas" / "casos_propios" / "variante4")
+    assert "promete 12, el flujo dura 30" in filas[("simulado_cruces", "variante4")]["resultado"]
+
+
+def test_mediciones_vacia_la_carpeta_y_corre_cada_experimento(tmp_path, monkeypatch):
+    falso = tmp_path / "experimento_falso.py"
+    falso.write_text("import sys, pathlib\n(pathlib.Path(sys.argv[2]) / 'nuevo.json').write_text('{}')\n",
+                     encoding="utf-8")
+    monkeypatch.setattr(run_all, "EXPERIMENTOS", (str(falso),))
+    salida = tmp_path / "resultados"
+    (salida / "mediciones").mkdir(parents=True)
+    (salida / "mediciones" / "viejo.json").write_text("{}", encoding="utf-8")
+    _correr(tmp_path, RAIZ / "pruebas" / "casos_propios" / "variante3", "--mediciones")
+    assert [p.name for p in (salida / "mediciones").iterdir()] == ["nuevo.json"]
+
+
+def test_varias_carpetas_de_casos(tmp_path):
+    una, otra = tmp_path / "a", tmp_path / "b"
+    una.mkdir()
+    otra.mkdir()
+    (una / "c1.txt").write_text("3\n1 2\n3\n", encoding="utf-8")
+    (otra / "c2.txt").write_text("3\n1 2\n3\n", encoding="utf-8")
+    salida = tmp_path / "r"
+    run_all.main(["--casos", str(una), str(otra), "--salida", str(salida), "--sin-tabla"])
+    resumen = (salida / "resumen.csv").read_text(encoding="utf-8")
+    assert "c1," in resumen and "c2," in resumen
+
+    (otra / "c1.txt").write_text("3\n1 2\n3\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="mismo nombre"):
+        run_all.main(["--casos", str(una), str(otra), "--salida", str(salida), "--sin-tabla"])

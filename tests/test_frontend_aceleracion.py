@@ -13,7 +13,7 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "frontend"))
 import servidor  # noqa: E402
 
-from aceleracion.verificacion import fuerza_bruta  # noqa: E402
+from aceleracion.base.verificacion import fuerza_bruta  # noqa: E402
 
 ETAPAS = [(10, 5, 6), (8, 4, 5), (7, 3, 4), (9, 6, 7), (6, 2, 3)]   # (t, c, d)
 

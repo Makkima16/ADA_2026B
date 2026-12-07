@@ -1,0 +1,55 @@
+{
+  "algoritmo": "v4_exacto",
+  "semilla": 2026,
+  "puntos": [
+    {
+      "n": 8,
+      "m": 12,
+      "tamano": 8,
+      "tiempo_s": 0.0008030579920159653,
+      "valor_teorico": 5120,
+      "cociente": 1.5684726406561822e-07
+    },
+    {
+      "n": 10,
+      "m": 16,
+      "tamano": 10,
+      "tiempo_s": 0.003722591995028779,
+      "valor_teorico": 26624,
+      "cociente": 1.398209132748189e-07
+    },
+    {
+      "n": 12,
+      "m": 20,
+      "tamano": 12,
+      "tiempo_s": 0.01805108400003519,
+      "valor_teorico": 131072,
+      "cociente": 1.3771884155300285e-07
+    },
+    {
+      "n": 14,
+      "m": 24,
+      "tamano": 14,
+      "tiempo_s": 0.08080618298845366,
+      "valor_teorico": 622592,
+      "cociente": 1.2978994749122002e-07
+    },
+    {
+      "n": 16,
+      "m": 28,
+      "tamano": 16,
+      "tiempo_s": 0.36253763000422623,
+      "valor_teorico": 2883584,
+      "cociente": 1.2572466416939e-07
+    },
+    {
+      "n": 18,
+      "m": 32,
+      "tamano": 18,
+      "tiempo_s": 1.6774209460127167,
+      "valor_teorico": 13107200,
+      "cociente": 1.2797706192113622e-07
+    }
+  ],
+  "version": "b65035c"
+}

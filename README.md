@@ -8,7 +8,7 @@ El proyecto estudia dos problemas de optimización NP-difíciles que aparecen en
 
 Un flujo de trabajo procesa cada solicitud a través de una cadena de $n$ etapas en serie. Cada etapa $i$ dura normalmente $t_i$ y puede acelerarse a un costo $c_i$, lo que reduce su duración en $d_i$. Se dispone de un presupuesto $B$ para acelerar. Por separado, cada solicitud puede requerir una revisión de cumplimiento normativo; auditarlas todas es demasiado costoso, así que solo se audita un subconjunto.
 
-## Los dos problemas
+## Los dos problemas base
 
 ### Parte 1 — Aceleración óptima de la cadena (Mochila 0/1)
 
@@ -16,7 +16,7 @@ Un flujo de trabajo procesa cada solicitud a través de una cadena de $n$ etapas
 - **Objetivo:** elegir el conjunto $A$ de etapas a acelerar con $\sum_{i \in A} c_i \le B$ que maximice $\sum_{i \in A} d_i$. La duración final de la cadena es $\sum t_i - \sum_{i \in A} d_i$.
 - **Algoritmo exacto:** programación dinámica con la recurrencia $DP[i][b] = \max(DP[i-1][b],\ DP[i-1][b-c_i] + d_i)$ si $c_i \le b$.
 - **Eficiencia:** $T(n, B) = O(n \cdot B)$. Es **pseudo-polinomial**: $B$ ocupa $\log_2 B$ bits, por lo que el costo es exponencial en el tamaño real de la entrada. Esto no contradice la NP-dureza (es NP-difícil en sentido débil).
-- **NP-dureza:** reducción **desde** Mochila 0/1 (peso $w_i = c_i$, valor $v_i = d_i = t_i$, capacidad $W = B$).
+- **NP-dureza:** reducción **desde** Mochila 0/1 ($c_i = w_i$, $d_i = t_i = v_i$, $B = W$, $L = \sum v_i - V$).
 
 ### Parte 2 — Cobertura mínima de auditoría (Set Cover)
 
@@ -29,21 +29,25 @@ Un flujo de trabajo procesa cada solicitud a través de una cadena de $n$ etapas
 - **Algoritmo exacto (solo para verificar):** fuerza bruta, con $n$ pequeño (≈ 12 o menos).
 - **NP-dureza:** reducción **desde** Cobertura de Vértices (aristas = categorías, vértices = interacciones, mismo $k$).
 
-## Alcance de la primera entrega
+## Variantes
 
-| Entregable | Contenido |
+| Variante | Qué cambia | Cómo se resuelve |
+| --- | --- | --- |
+| 1. Auditoría ponderada por costo | Cada interacción cuesta $a_j$; se minimiza el costo total | Voraz de menor costo por categoría nueva; conserva la cota $H(d)$ (Chvátal, 1979). $O(n \cdot r \cdot \min(n, r))$ |
+| 2. Presupuesto conjunto | Un solo $B$ paga la auditoría y la aceleración | Costo mínimo de auditoría $a^*$ (exacto) y después la DP con $B - a^*$; se reporta cuánto ahorro se pierde si audita el voraz |
+| 3. Etapas en paralelo | El flujo es un grafo acíclico dirigido; la duración es la ruta más larga | Ruta más larga $O(n + m)$, exacto $O(2^n (n + m))$ y heurística $O(n (n + m))$ **sin garantía** |
+| 4. Ramas que se cruzan | El mismo problema cuando las etapas pertenecen a varias rutas | Exacto y heurística de la Variante 3, y la mochila sobre una sola ruta para mostrar por qué no basta |
+
+Desempate de la heurística (Variantes 3 y 4): mayor $d_i / c_i$; si empatan, mayor $d_i$ y después menor índice. Si hay varias rutas críticas se toma la lexicográficamente menor.
+
+## Entregables
+
+| Entregable | Dónde está |
 | --- | --- |
-| Informe | Formalización de ambas partes (tamaño de entrada, entrada, salida, objetivo y restricciones) y prueba formal de NP-dureza por reducción polinomial, en ambas direcciones (⇒ y ⇐) más el tiempo polinomial de la construcción. |
-| Repositorio | Código del problema base, dependencias, este README e instrucciones de ejecución. |
-| Manual técnico | Algoritmos, estructura del código, formatos de entrada y salida, pasos de ejecución y limitaciones. |
-| Evidencias | Por cada caso proporcionado por la profesora: resultado, tiempo y traza. |
-
-**Traza Parte 1:** decisiones y estados de la DP, etapas aceleradas y costos.
-**Traza Parte 2:** elección del voraz en cada paso y cobertura final.
-
-Por ser un grupo de tres integrantes se implementa además la **variante de auditoría ponderada por costo**: cubrir todas las categorías con costo total mínimo, donde el voraz elige la interacción de menor costo $a_j$ por categoría nueva cubierta. La cota $H(d)$ se conserva (Chvátal, 1979).
-
-**Entregas posteriores (fuera de esta versión):** presupuesto conjunto de ambas partes, etapas en paralelo (grafo acíclico dirigido, ruta más larga en $O(n + m)$) y validación experimental con gráficas de crecimiento.
+| Informe | `docs/entregables/Entregable 2.5v.docx` |
+| Manual técnico | `docs/entregables/Manual técnico 2.5v.docx` |
+| Repositorio | Este repositorio |
+| Evidencias (resultado, tiempo y traza por caso) | `resultados/` (ver `resultados/README.md`) |
 
 ## Estructura del repositorio
 
@@ -53,54 +57,72 @@ COMANDOS.md             # comandos del proyecto y desde dónde se ejecutan
 requirements.txt        # dependencias (solo pytest; el código usa la librería estándar)
 context/                # guía de entrega, enunciado y reparto de tareas
 docs/                   # documentación del proyecto
-  entregables/          #   lo que se entrega: «informe.docx» (informe único) y «Manual técnico.docx» (manual único)
+  entregables/          #   lo que se entrega: «Entregable 2.5v.docx» (informe) y «Manual técnico 2.5v.docx»
   documentacion/        #   documentos de apoyo de cada integrante, estudio de enfoques y versiones anteriores (no se entregan)
-src/aceleracion/        # Parte 1: DP, resolver de un caso (tiempo y verificación), fuerza bruta, lectura (.json) y traza
-src/auditoria/          # Parte 2: voraz, fuerza bruta, lectura de casos, resolución y escritura de traza
-src/auditoria/enfoques/           # enfoques aparte del voraz base (esenciales, parejas, rareza, todo junto) y su experimento de comparación
+src/aceleracion/
+  base/                   # Parte 1: DP, resolver de un caso (tiempo y verificación), fuerza bruta, lectura (.json), traza, gráficas y enfoques/ (DP por valor)
+  variante2_presupuesto/  # Variante 2: presupuesto conjunto de auditoría y aceleración
+  variante3_paralelo/     # Variante 3: etapas en paralelo (ruta más larga, exacto, heurística y traza)
+  variante4_cruces/       # Variante 4: ramas que se cruzan (usa la Variante 3 y la DP de la Parte 1)
+src/auditoria/
+  base/                   # Parte 2: voraz, lectura, resolución, traza, verificación exacta, gráficas y enfoques/ (aparte del voraz base)
+  variante1_ponderada/    # Variante 1: auditoría ponderada por costo
 src/generacion_casos/   # generador de casos aleatorios, carpetas temporales y prueba vía run_all.py
 frontend/               # visor local para ver paso a paso cómo resuelve cada método un caso, y probar casos aleatorios o propios (herramienta de apoyo)
 casos/                  # casos de la profesora (solo lectura)
+data/                   # datos de prueba de la segunda entrega (solo lectura)
 resultados/             # evidencias de la entrega: resultado, tiempo y traza por caso (se regenera con run_all.py)
-pruebas/                # material del grupo: casos_propios/ (pd y voraz) y resultados_propios/ (se versionan); casos_temporales/ y resultados_temporales/ (en .gitignore)
+pruebas/                # material del grupo: casos_propios/ (pd, voraz, variante3 y variante4) y resultados_propios/ (se versionan); casos_temporales/ y resultados_temporales/ (en .gitignore)
 probar_aleatorios.py    # genera casos aleatorios y los prueba desde la terminal
 run_all.py              # corre todos los casos y mide todos los enfoques
 tests/                  # pruebas
 ```
 
-Los algoritmos, la lectura de la entrada y la escritura de la traza están separados para poder reutilizarlos en las variantes. Los enfoques de `src/auditoria/enfoques/` **no reemplazan** al voraz base de `src/auditoria/`.
-
-## Estado actual
-
-- Implementado (Parte 2): voraz base, verificación de factibilidad, fuerza bruta, cota $H(d)$, resolución de un caso y escritura de traza, con la lectura de casos aislada en `src/auditoria/lectura.py` (formatos `.json` del ejemplo de la profesora y `.txt` provisional); con sus pruebas.
-- Implementado (Parte 1): DP con validación de la entrada, resolución de un caso con tiempo y comprobación contra fuerza bruta (n ≤ 12), lectura del JSON de la profesora y traza de la DP, en `src/aceleracion/`. La guía de cada archivo está en la sección 2 del manual técnico.
-- Implementado (variante 1, auditoría ponderada por costo): voraz ponderado, lectura de los costos y traza, en `src/auditoria/`. Lee el formato de la profesora (`variaciones_auditoria`: cada etapa trae una opción `completa` y, en algunas, una `parcial` con su costo y los riesgos que cubre) y, como respaldo, `costo_auditoria` por etapa o `# costos:` en `.txt`. Como la profesora no ha confirmado si usar solo `completa` o también `parcial`, **se miden las dos versiones**: «solo completas» (un costo a_j por interacción; la versión principal) y «con parciales» (cada variación es una opción con su costo; el voraz corre sin cambios sobre la lista de opciones y, si elige la parcial y la completa de la misma interacción, el resultado se depura para no pagar dos veces). `src/auditoria/experimento_ponderada.py` verifica la cota H(d) y los tiempos de la variante (con semilla 2026 y 1000 instancias por familia: óptimo en 2030 de 3000, peor razón 1,909, ninguna por encima de H(d)).
-- Implementado (mínimo real): `src/auditoria/verificacion_exacta.py` calcula el mínimo real por subconjuntos de categorías cuando n > 12 y r ≤ 16 (la fuerza bruta solo llega a n ≤ 12), así que el ejemplo de la profesora (n = 20, r = 12) ya tiene mínimo real: 4 interacciones en la Parte 2 y costo 26 en la variante solo completas, 27 contra el mínimo 26. Solo sirve para verificar y coincide con la fuerza bruta donde las dos valen.
-- Implementado (casos y evidencias): `run_all.py` corre las tres partes sobre cualquier carpeta de casos y **mide todos los enfoques**: en la Parte 1, la DP por presupuesto y la DP por valor (si la base no cabe en memoria, el caso se resuelve solo por valor; si ninguna cabe, se informa que la tabla es demasiado grande); en la Parte 2, las ocho combinaciones del voraz. Escribe resultado, tiempo y traza por caso, `resumen.csv` y `comparacion.md` con las tablas comparativas. `run_all.py --partes` permite revisar solo la Parte 1, la Parte 2 o la variante (y `--sin-enfoques` deja solo las soluciones base); el visor de auditoría tiene una vista de la variante ponderada paso a paso. `probar_aleatorios.py` genera casos aleatorios y los prueba desde la terminal; el visor hace lo mismo en `/aleatorios`, permite subir casos propios (un archivo con las dos partes, como el ejemplo de la profesora; si trae una sola, se analiza esa y la otra figura como «no aplica») y tiene los modos «solo Parte 1» y «solo Parte 2», en memoria, para correr muchos más casos (hasta 9.000 y más en el voraz).
-- Implementado (estudio adicional de la Parte 2): cuatro enfoques sobre el voraz (esenciales, parejas, rareza y todo junto), su comparación contra el óptimo y el visor `frontend/`.
-- Implementado (entrega): `requirements.txt`; evidencias del caso de la profesora (`casos/entrada_G3_mochila_20_nodos.json`) en `resultados/`, generadas con `python3 run_all.py --casos casos/ --salida resultados/` (ver `resultados/README.md`).
-- Documentación: en `docs/entregables/` están `informe.docx` (informe único: formalización y reducción de la Parte 1, la Parte 2 y la variante 1, resultados del caso de la profesora y, como anexo, el estudio de enfoques sobre el voraz) y `Manual técnico.docx` (manual único); son los que se entregan y deben corresponder a la misma versión del código. En `docs/documentacion/` quedan los aportes de cada integrante, el estudio completo de los enfoques del voraz y las versiones anteriores del manual.
-- Pendiente: confirmar con la profesora si la variante 1 debe usar solo la variación `completa` o también la `parcial` (hoy se miden las dos), y si llegan más casos, copiarlos en `casos/` y regenerar `resultados/`.
+Los algoritmos, la lectura de la entrada y la escritura de la traza están separados para poder reutilizarlos en las variantes. Los enfoques de `src/auditoria/base/enfoques/` **no reemplazan** al voraz base de `src/auditoria/base/auditoria.py`.
 
 ## Ejecución
 
-Requiere Python 3.8 o superior. El código usa solo la librería estándar; las pruebas requieren `pytest`.
+Requiere Python 3.8 o superior. El código usa solo la librería estándar; las pruebas requieren `pytest`. Todos los comandos se ejecutan desde la raíz del proyecto.
 
 ```
-pip install -r requirements.txt                                           # dependencias (solo pytest)
-python3 run_all.py --casos casos/ --salida resultados/                    # evidencias de la entrega (casos de la profesora)
-python3 -m pytest tests/                                                  # pruebas
-python3 run_all.py --casos RUTA_DE_CASOS --salida RUTA_DE_SALIDA          # todas las evidencias (cualquier carpeta de casos)
-python3 probar_aleatorios.py                                              # casos aleatorios + prueba inmediata (pruebas/casos_temporales/ y pruebas/resultados_temporales/)
-python3 frontend/servidor.py                                              # visor local (abre el navegador)
-python3 src/auditoria/enfoques/comparacion/experimento.py --instancias 3000         # experimento de comparación de enfoques (unos 20 s)
+pip install -r requirements.txt                                            # dependencias (solo pytest)
+python3 -m pytest tests/                                                   # pruebas
+python3 run_all.py --casos casos/ --salida resultados/ --mediciones        # evidencias de casos/ y todas las mediciones
+python3 run_all.py --casos data/data-segunda-entrega/g3 --salida resultados/segunda_entrega
+python3 run_all.py --casos RUTA_DE_CASOS --salida RUTA_DE_SALIDA           # cualquier carpeta de casos
+python3 probar_aleatorios.py                                               # casos aleatorios en carpetas temporales
+python3 frontend/servidor.py                                               # visor local (abre el navegador)
 ```
 
-Todos los comandos y desde dónde se ejecutan están en `COMANDOS.md`. Los tiempos se miden con `time.perf_counter()` y todo generador aleatorio usa semilla fija, de modo que el mismo código con los mismos casos produce los mismos resultados.
+`run_all.py` admite `--partes parte1 parte2 variante variante2 variante3 variante4` (por defecto, todas) y `--sin-enfoques`. `--casos` acepta varias carpetas a la vez (los nombres de los casos no se pueden repetir).
+
+**Resultados y logs.** Al terminar escribe en la carpeta de salida, por cada parte ejecutada, `resultados_<parte>_<fecha>.txt` (respuesta final y tiempo) y `log_<parte>_<fecha>.txt` (versión, comando, archivos leídos y el paso a paso de cada caso); si se ejecutó más de una parte, además `resultados_y_logs_<fecha>.zip` con las carpetas `resultados/` y `logs/`. La terminal imprime la carpeta y los nombres. En el visor, cada ejecución en la página de una parte o variante guarda esos dos archivos en `ejecuciones/<parte>_<fecha>/` (con una copia del caso en `entrada/`) y muestra la ruta en pantalla. En la página de pruebas aleatorias, el zip queda en `pruebas/resultados_temporales/` y se copia a `ejecuciones/aleatorios_<fecha>/`. Para correr datos nuevos sin pisar las evidencias, usar otra salida:
+
+```
+python3 run_all.py --casos CARPETA_CON_LOS_DATOS --salida salida_prueba/
+```
+
+## Casos de control
+
+| Pieza | Comando | Evidencia |
+| --- | --- | --- |
+| Variante 1, auditoría ponderada | `python3 run_all.py --casos data/data-segunda-entrega/g3 --salida resultados/segunda_entrega` | `variante_1_variante1.txt`: costo 14 (mínimo 13) |
+| Variante 2, presupuesto conjunto | el mismo comando | `variante_2_variante2.txt`: $a^* = 7$, ahorro 31, pérdida 4 con el voraz |
+| Variante 3, sin cruces (dato de prueba) | el mismo comando | `variante_3_variante3.txt`: óptimo 48, heurística 57 |
+| Variante 4, con cruces (dato de prueba) | el mismo comando | `variante_4_variante4.txt`: óptimo 49, heurística 52 |
+| Variante 3, aristas de la guía ($B = 4$) | `python3 run_all.py --casos pruebas/casos_propios/variante3 --salida pruebas/resultados_propios/variante3` | `simulado_sin_cruce_variante3.txt`: óptimo 37, heurística 42 |
+| Variante 4, aristas de la guía ($B = 7$) | `python3 run_all.py --casos pruebas/casos_propios/variante4 --salida pruebas/resultados_propios/variante4` | `simulado_cruces_variante4.txt`: óptimo 16, heurística 22, la mochila sobre una ruta promete 12 y el flujo dura 30 |
+
+Los dos casos con las aristas de la guía usan valores de $t_i$, $c_i$ y $d_i$ propios, porque el resumen de la guía no los incluye; por eso sus resultados no son los del caso de control oficial.
+
+## Pendiente por confirmar
+
+- Si la Variante 1 debe usar solo la variación `completa` o también la `parcial` (se miden las dos).
+- Los valores de los casos de control de las Variantes 3 y 4. Cuando lleguen más casos, se copian en `casos/` y se regenera `resultados/`.
 
 ## Notación
 
-$n$ (etapas o interacciones), $B$ (presupuesto), $r$ (categorías de riesgo), $t_i$ (duración), $c_i$ (costo de acelerar), $d_i$ (reducción), $S_j$ (categorías cubiertas por $j$), $a_j$ (costo de auditar $j$), $A$ (etapas aceleradas), $J$ (interacciones auditadas).
+$n$ (etapas o interacciones), $B$ (presupuesto), $r$ (categorías de riesgo), $t_i$ (duración), $c_i$ (costo de acelerar), $d_i$ (reducción), $S_j$ (categorías cubiertas por $j$), $a_j$ (costo de auditar $j$), $A$ (etapas aceleradas), $J$ (interacciones auditadas), $m$ (aristas del grafo), $q$ (opciones de auditoría, contando las parciales).
 
 ## Criterios de evaluación del curso
 
@@ -118,3 +140,5 @@ $n$ (etapas o interacciones), $B$ (presupuesto), $r$ (categorías de riesgo), $t
 - Karp, R. M. (1972). Reducibility among combinatorial problems. En R. E. Miller y J. W. Thatcher (Eds.), *Complexity of Computer Computations* (pp. 85–103). Plenum Press.
 - Johnson, D. S. (1974). Approximation algorithms for combinatorial problems. *Journal of Computer and System Sciences*, 9(3), 256–278.
 - Chvátal, V. (1979). A greedy heuristic for the set-covering problem. *Mathematics of Operations Research*, 4(3), 233–235.
+- De, P., Dunne, E. J., Ghosh, J. B., & Wells, C. E. (1997). Complexity of the discrete time-cost tradeoff problem for project networks. *Operations Research*, 45(2), 302–306.
+- Kahn, A. B. (1962). Topological sorting of large networks. *Communications of the ACM*, 5(11), 558–562.

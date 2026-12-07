@@ -1,0 +1,115 @@
+{
+  "algoritmo": "voraz",
+  "semilla": 2026,
+  "puntos": [
+    {
+      "familia": "aleatoria",
+      "n": 20,
+      "r": 20,
+      "pasos": 10,
+      "trabajo": 8000,
+      "tiempo_s": 4.339100269135088e-05,
+      "tiempo_por_trabajo": 5.423875336418859e-09
+    },
+    {
+      "familia": "peor",
+      "n": 20,
+      "r": 39,
+      "pasos": 20,
+      "trabajo": 15600,
+      "tiempo_s": 0.00010522799857426435,
+      "tiempo_por_trabajo": 6.7453845239913044e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 40,
+      "r": 40,
+      "pasos": 14,
+      "trabajo": 64000,
+      "tiempo_s": 0.00011078799434471875,
+      "tiempo_por_trabajo": 1.7310624116362305e-09
+    },
+    {
+      "familia": "peor",
+      "n": 40,
+      "r": 79,
+      "pasos": 40,
+      "trabajo": 126400,
+      "tiempo_s": 0.0007872389978729188,
+      "tiempo_por_trabajo": 6.2281566287414466e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 80,
+      "r": 80,
+      "pasos": 18,
+      "trabajo": 512000,
+      "tiempo_s": 0.0004432030109455809,
+      "tiempo_por_trabajo": 8.656308807530877e-10
+    },
+    {
+      "familia": "peor",
+      "n": 80,
+      "r": 159,
+      "pasos": 80,
+      "trabajo": 1017600,
+      "tiempo_s": 0.002812873004586436,
+      "tiempo_por_trabajo": 2.7642226853247206e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 120,
+      "r": 120,
+      "pasos": 21,
+      "trabajo": 1728000,
+      "tiempo_s": 0.0009853900119196624,
+      "tiempo_por_trabajo": 5.702488494905454e-10
+    },
+    {
+      "familia": "peor",
+      "n": 120,
+      "r": 239,
+      "pasos": 120,
+      "trabajo": 3441600,
+      "tiempo_s": 0.009457384003326297,
+      "tiempo_por_trabajo": 2.7479614142626387e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 160,
+      "r": 160,
+      "pasos": 27,
+      "trabajo": 4096000,
+      "tiempo_s": 0.001469299997552298,
+      "tiempo_por_trabajo": 3.587158197149165e-10
+    },
+    {
+      "familia": "peor",
+      "n": 160,
+      "r": 319,
+      "pasos": 160,
+      "trabajo": 8166400,
+      "tiempo_s": 0.04126461500709411,
+      "tiempo_por_trabajo": 5.052974995970576e-09
+    },
+    {
+      "familia": "aleatoria",
+      "n": 320,
+      "r": 320,
+      "pasos": 33,
+      "trabajo": 32768000,
+      "tiempo_s": 0.01189241700922139,
+      "tiempo_por_trabajo": 3.629277651739926e-10
+    },
+    {
+      "familia": "peor",
+      "n": 320,
+      "r": 639,
+      "pasos": 320,
+      "trabajo": 65433600,
+      "tiempo_s": 0.1738279790006345,
+      "tiempo_por_trabajo": 2.6565553324382963e-09
+    }
+  ],
+  "version": "b65035c"
+}

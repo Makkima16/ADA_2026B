@@ -8,8 +8,8 @@ Con semillas fijas: mismo código = mismos resultados.
 import bisect
 import random
 
-from aceleracion.aceleracion import resolver
-from aceleracion.verificacion import fuerza_bruta
+from aceleracion.base.aceleracion import resolver
+from aceleracion.base.verificacion import fuerza_bruta
 
 
 def mochila_1d(c, d, B):
@@ -89,7 +89,7 @@ def test_fuerza_bruta_del_repo_coincide_con_la_mochila_1d():
 
 def test_invariante_de_llenar_tabla_cada_fila_es_correcta():
     """Invariante del ciclo externo: tras la iteración i, la fila i es el óptimo de las primeras i etapas."""
-    from aceleracion.aceleracion import llenar_tabla
+    from aceleracion.base.aceleracion import llenar_tabla
     for semilla in range(80):
         rng = random.Random(2000 + semilla)
         n = rng.randint(0, 12)
@@ -104,7 +104,7 @@ def test_invariante_de_llenar_tabla_cada_fila_es_correcta():
 
 def test_invariante_de_reconstruir_en_cada_paso():
     """Invariante: ahorro de lo elegido + DP[i][b] = DP[n][B], y el presupuesto restante nunca es negativo."""
-    from aceleracion.aceleracion import llenar_tabla, reconstruir
+    from aceleracion.base.aceleracion import llenar_tabla, reconstruir
     for semilla in range(80):
         rng = random.Random(3000 + semilla)
         n = rng.randint(0, 12)

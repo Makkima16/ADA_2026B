@@ -39,28 +39,31 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "src"))
 
-from auditoria.lectura import ErrorDeLectura, leer_instancia  # noqa: E402
-from auditoria.resolver import resolver_caso                   # noqa: E402
-from auditoria.traza import formatear_resultado                # noqa: E402
-from auditoria.lectura_ponderada import ErrorDeCostos, leer_opciones  # noqa: E402  (variante ponderada)
-from auditoria.opciones import depurar, formatear_opciones      # noqa: E402
-from auditoria.resolver_ponderada import resolver_caso_ponderado  # noqa: E402
-from auditoria.traza_ponderada import formatear_resultado_ponderado  # noqa: E402
+from auditoria.base.lectura import ErrorDeLectura, leer_instancia  # noqa: E402
+from auditoria.base.resolver import resolver_caso                   # noqa: E402
+from auditoria.base.traza import formatear_resultado                # noqa: E402
+from auditoria.variante1_ponderada.lectura_ponderada import ErrorDeCostos, leer_opciones  # noqa: E402  (variante ponderada)
+from auditoria.variante1_ponderada.opciones import depurar, formatear_opciones      # noqa: E402
+from auditoria.variante1_ponderada.resolver_ponderada import resolver_caso_ponderado  # noqa: E402
+from auditoria.variante1_ponderada.traza_ponderada import formatear_resultado_ponderado  # noqa: E402
 from fuerza_bruta_demo import analizar as analizar_fuerza_bruta  # noqa: E402  (mismo directorio)
-from auditoria.enfoques.comparacion.experimento import comparar_caso  # noqa: E402  (enfoques aparte del voraz base)
-from aceleracion.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA  # noqa: E402  (Parte 1)
-from aceleracion.lectura import ErrorDeLectura as ErrorDeLecturaAceleracion  # noqa: E402
-from aceleracion.lectura import leer_instancia as leer_instancia_aceleracion  # noqa: E402
-from aceleracion.resolver import resolver_caso as resolver_caso_aceleracion  # noqa: E402
-from aceleracion.traza import formatear_caso as formatear_caso_aceleracion  # noqa: E402
-from aceleracion.enfoques.dp_por_valor.resolver import resolver_caso_valor  # noqa: E402  (enfoque aparte de la DP base)
-from aceleracion.enfoques.dp_por_valor.traza import formatear_caso_valor  # noqa: E402
-from aceleracion.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, tamanos_de_tablas  # noqa: E402
-from aceleracion.enfoques.dp_por_valor import pruebas_aleatorias as pruebas_pd  # noqa: E402  (pruebas aleatorias de la Parte 1)
-from auditoria.enfoques.comparacion.ablacion import COMBINACIONES, ablacion_detalle  # noqa: E402  (pruebas aleatorias de la Parte 2)
-from auditoria.enfoques.comparacion.experimento import FAMILIAS  # noqa: E402
-from aceleracion.verificacion import N_MAX_FUERZA_BRUTA as N_MAX_FB_ACELERACION  # noqa: E402
-from aceleracion.verificacion import fuerza_bruta as fuerza_bruta_aceleracion  # noqa: E402
+from auditoria.base.enfoques.comparacion.experimento import comparar_caso  # noqa: E402  (enfoques aparte del voraz base)
+from aceleracion.base.aceleracion import ErrorDeEntrada, MAX_CELDAS_TABLA  # noqa: E402  (Parte 1)
+from aceleracion.base.lectura import ErrorDeLectura as ErrorDeLecturaAceleracion  # noqa: E402
+from aceleracion.base.lectura import leer_instancia as leer_instancia_aceleracion  # noqa: E402
+from aceleracion.base.resolver import resolver_caso as resolver_caso_aceleracion  # noqa: E402
+from aceleracion.base.traza import formatear_caso as formatear_caso_aceleracion  # noqa: E402
+from aceleracion.base.enfoques.dp_por_valor.resolver import resolver_caso_valor  # noqa: E402  (enfoque aparte de la DP base)
+from aceleracion.base.enfoques.dp_por_valor.traza import formatear_caso_valor  # noqa: E402
+from aceleracion.base.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, tamanos_de_tablas  # noqa: E402
+from aceleracion.base.enfoques.dp_por_valor import pruebas_aleatorias as pruebas_pd  # noqa: E402  (pruebas aleatorias de la Parte 1)
+from auditoria.base.enfoques.comparacion.ablacion import COMBINACIONES, ablacion_detalle  # noqa: E402  (pruebas aleatorias de la Parte 2)
+from auditoria.base.enfoques.comparacion.experimento import FAMILIAS  # noqa: E402
+from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA as N_MAX_FB_ACELERACION  # noqa: E402
+from aceleracion.base.verificacion import fuerza_bruta as fuerza_bruta_aceleracion  # noqa: E402
+import visor_paralelo  # noqa: E402  (Variante 3: etapas en paralelo; mismo directorio)
+import visor_conjunto  # noqa: E402  (Variante 2: presupuesto conjunto; mismo directorio)
+import visor_graficas  # noqa: E402  (página /graficas: lee resultados/mediciones/ y pruebas/; mismo directorio)
 from generacion_casos import carpetas as carpetas_temporales  # noqa: E402  (casos aleatorios y su prueba)
 from generacion_casos import generador as generador_casos  # noqa: E402
 from generacion_casos import probar as probar_casos  # noqa: E402
@@ -88,6 +91,19 @@ TIPOS_ESTATICOS = {
     "variante.js": "application/javascript; charset=utf-8",
     "aleatorios.html": "text/html; charset=utf-8",
     "aleatorios.js": "application/javascript; charset=utf-8",
+    "paralelo.html": "text/html; charset=utf-8",
+    "paralelo.js": "application/javascript; charset=utf-8",
+    "paralelo.css": "text/css; charset=utf-8",
+    "conjunto.html": "text/html; charset=utf-8",
+    "conjunto.js": "application/javascript; charset=utf-8",
+    "conjunto.css": "text/css; charset=utf-8",
+    "tipo_caso.js": "application/javascript; charset=utf-8",
+    "graficas.html": "text/html; charset=utf-8",
+    "graficas.js": "application/javascript; charset=utf-8",
+    "graficas.css": "text/css; charset=utf-8",
+    "guardar.js": "application/javascript; charset=utf-8",
+    "cruces.html": "text/html; charset=utf-8",
+    "ponderada.html": "text/html; charset=utf-8",
 }
 
 # Generar y probar casos aleatorios usa las mismas dos carpetas de la raíz: de a un pedido por vez.
@@ -99,6 +115,11 @@ PAGINAS = {
     "/aceleracion": "aceleracion.html",
     "/auditoria": "index.html",
     "/aleatorios": "aleatorios.html",
+    "/paralelo": "paralelo.html",
+    "/cruces": "cruces.html",
+    "/ponderada": "ponderada.html",
+    "/conjunto": "conjunto.html",
+    "/graficas": "graficas.html",
 }
 
 
@@ -372,8 +393,19 @@ class Visor(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802 (nombre que impone http.server)
         ruta = self.path.split("?", 1)[0].rstrip("/") or "/"
-        if ruta in PAGINAS:
+        if ruta == "/favicon.ico":
+            self.send_response(204)  # sin contenido: evita el error 404 del navegador
+            self.end_headers()
+        elif ruta in PAGINAS:
             self._servir_estatico(PAGINAS[ruta])
+        elif ruta == "/api/paralelo/ejemplos":
+            self._json(200, {"ejemplos": visor_paralelo.ejemplos()})
+        elif ruta == "/api/cruces/ejemplos":
+            self._json(200, {"ejemplos": visor_paralelo.ejemplos_cruces()})
+        elif ruta == "/api/conjunto/ejemplos":
+            self._json(200, {"ejemplos": visor_conjunto.ejemplos()})
+        elif ruta == "/api/graficas":
+            self._json(200, visor_graficas.datos())
         elif ruta.startswith("/api/aleatorios/"):
             self._api_aleatorios_get(ruta)
         elif ruta.startswith("/index"):
@@ -398,6 +430,14 @@ class Visor(BaseHTTPRequestHandler):
             self._api_aceleracion(resolver=True)
         elif self.path == "/api/aceleracion/previsualizar":
             self._api_aceleracion(resolver=False)
+        elif self.path == "/api/paralelo/resolver":
+            self._api_paralelo()
+        elif self.path == "/api/cruces/resolver":
+            self._api_paralelo(visor_paralelo.analizar_cruces)
+        elif self.path == "/api/conjunto/resolver":
+            self._api_conjunto()
+        elif self.path.startswith("/api/guardar/"):
+            self._api_guardar(self.path[len("/api/guardar/"):])
         elif self.path == "/api/aleatorios/solo-voraz":
             self._api_experimento_auditoria()
         elif self.path == "/api/aleatorios/solo-pd":
@@ -416,6 +456,7 @@ class Visor(BaseHTTPRequestHandler):
     def _estado_aleatorios(self) -> dict:
         casos, salida = carpetas_temporales.CASOS_TEMPORALES, carpetas_temporales.RESULTADOS_TEMPORALES
         return {"casos": carpetas_temporales.listar_casos(casos), "resumen": probar_casos.leer_resumen(salida),
+                "registros": probar_casos.listar_registros(salida), "carpeta_resultados": str(salida),
                 "comparacion": probar_casos.leer_comparacion(salida), "enfoques": probar_casos.leer_resumen_enfoques(salida),
                 "limites": {"casos": generador_casos.MAX_CASOS, "voraz_por_densidad": MAX_INSTANCIAS_VORAZ,
                             "pd": pruebas_pd.MAX_INSTANCIAS}}
@@ -444,7 +485,8 @@ class Visor(BaseHTTPRequestHandler):
                 int(datos.get("cantidad", 20)), int(datos.get("semilla", 2026)),
                 int(datos.get("n_min", 8)), int(datos.get("n_max", 16)),
                 int(datos.get("r_min", 6)), int(datos.get("r_max", 15)),
-                [str(d) for d in datos.get("densidades", list(generador_casos.DENSIDADES))])
+                [str(d) for d in datos.get("densidades", list(generador_casos.DENSIDADES))],
+                str(datos.get("flujo", "mezclados")))
         except generador_casos.ErrorDeParametros as e:
             self._json(400, {"error": str(e)})
             return
@@ -491,7 +533,29 @@ class Visor(BaseHTTPRequestHandler):
         if proceso.returncode not in (0, 1):      # 1 = algún caso dio ERROR; queda en su evidencia
             self._json(500, {"error": "run_all.py falló: %s" % (proceso.stderr.strip() or proceso.stdout.strip())})
             return
-        self._json(200, self._estado_aleatorios())
+        try:
+            copia = probar_casos.conservar_zip(carpetas_temporales.RESULTADOS_TEMPORALES)
+        except OSError as e:
+            self._json(500, {"error": "no se pudo copiar el zip a ejecuciones/: %s" % e})
+            return
+        self._json(200, dict(self._estado_aleatorios(), copia_zip=copia))
+
+    def _api_guardar(self, parte: str) -> None:
+        """Guarda los resultados y el log de lo que se acaba de ejecutar en una página."""
+        pedido = self._leer_pedido()
+        if pedido is None:
+            return
+        texto, nombre, _ = pedido
+        try:
+            carpeta, archivos = probar_casos.guardar_ejecucion(parte, texto, nombre)
+        except ValueError as e:
+            self._json(400, {"error": str(e)})
+        except subprocess.TimeoutExpired:
+            self._json(504, {"error": "la ejecución tardó más de %d s y se cortó" % probar_casos.TIEMPO_MAXIMO_S})
+        except OSError as e:
+            self._json(500, {"error": "no se pudieron escribir los archivos: %s" % e})
+        else:
+            self._json(200, {"carpeta": str(carpeta), "archivos": archivos})
 
     def _servir_estatico(self, nombre: str) -> None:
         try:
@@ -666,6 +730,32 @@ class Visor(BaseHTTPRequestHandler):
             return
         self._json(200, _resultado_aceleracion_a_json(rc, enfoque))
 
+    def _api_paralelo(self, analizar=None) -> None:
+        """Variantes 3 y 4: lee el caso del DAG con la lectura del proyecto y lo resuelve."""
+        pedido = self._leer_pedido()
+        if pedido is None:
+            return
+        texto, nombre, _ = pedido
+        try:
+            self._json(200, (analizar or visor_paralelo.analizar)(texto, _nombre_seguro(nombre)))
+        except ValueError as e:  # errores de lectura, de ciclo o de tamaño
+            self._json(400, {"error": str(e)})
+        except OSError as e:
+            self._json(500, {"error": "no se pudo guardar el caso: %s" % e})
+
+    def _api_conjunto(self) -> None:
+        """Variante 2: lee el caso del presupuesto conjunto y lo resuelve (a* + DP, y el voraz para comparar)."""
+        pedido = self._leer_pedido()
+        if pedido is None:
+            return
+        texto, nombre, _ = pedido
+        try:
+            self._json(200, visor_conjunto.analizar(texto, _nombre_seguro(nombre)))
+        except ValueError as e:  # errores de lectura, de costos o de tamaño (los del módulo)
+            self._json(400, {"error": str(e)})
+        except OSError as e:
+            self._json(500, {"error": "no se pudo guardar el caso: %s" % e})
+
     def _cargar_instancia(self):
         """Parte 2: recibe {texto, nombre}, lo lee con `leer_instancia` y devuelve la Instancia.
 
@@ -706,13 +796,13 @@ def main(argv=None) -> int:
     )
     parser.add_argument("--puerto", type=int, default=8765, help="puerto local (por defecto 8765)")
     parser.add_argument("--no-abrir", action="store_true", help="no abrir el navegador")
+    parser.add_argument("--pagina", default="/", help="página que se abre en el navegador (por defecto, el inicio)")
     args = parser.parse_args(argv)
-
     servidor = ThreadingHTTPServer(("127.0.0.1", args.puerto), Visor)
     url = "http://127.0.0.1:%d" % args.puerto
-    print("Visor del proyecto (inicio, Parte 1 y Parte 2) en %s  (Ctrl+C para detener)" % url)
+    print("Visor del proyecto (dos partes y cuatro variantes) en %s  (Ctrl+C para detener)" % url)
     if not args.no_abrir:
-        abrir_navegador(url)
+        abrir_navegador(url + args.pagina.rstrip("/"))
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,30 @@
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: variante_2.json
+==============================================================================
+Caso: variante_2
+Voraz ponderado — traza de elecciones
+  Paso 1: interacción 3 (E03) | costo 3 | categorías nuevas {R1, R2, R4, R5} (4) | costo por categoría 0.7500 | acumulado 3 | faltan {R3, R6}
+  Paso 2: interacción 1 (E01) | costo 3 | categorías nuevas {R3} (1) | costo por categoría 3.0000 | acumulado 6 | faltan {R6}
+  Paso 3: interacción 2 (E02) | costo 4 | categorías nuevas {R6} (1) | costo por categoría 4.0000 | acumulado 10 | faltan {}
+Cobertura final (categoría -> interacción):
+  categoría R1 (r1) -> interacción E03
+  categoría R2 (r2) -> interacción E03
+  categoría R3 (r3) -> interacción E01
+  categoría R4 (r4) -> interacción E03
+  categoría R5 (r5) -> interacción E03
+  categoría R6 (r6) -> interacción E02
+Interacciones auditadas: [3, 1, 2] (3): E03, E01, E02
+Costo total: 10
+Cubre todas las categorías: sí
+Tiempo: 0.000016 s
+Óptimo (fuerza bruta): costo 7 con [1, 2]: E01, E02
+Razón voraz / óptimo: 1.4286
+Cota H(d): 2.0833
+
+------------------------------------------------------------------------------
+Opciones de auditoría
+Interacciones: 10 | opciones: 10 (10 completas, 0 parciales)
+Este caso trae una sola opción de auditoría por interacción (sin parciales).
+Opciones elegidas por el voraz: E03, E01, E02
+Interacciones a auditar: E03, E01, E02
+Costo del voraz: 10 | Costo real tras depurar: 10 | Ahorro por depurar: 0
+Óptimo sobre las 10 opciones (fuerza bruta): 7 | razón costo real / óptimo: 1.4286

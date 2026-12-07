@@ -1,0 +1,107 @@
+RESULTADOS - Parte 2: cobertura mínima de auditoría
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:28
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/voraz --salida pruebas/resultados_propios/voraz
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/01_no_factible.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/02_todos_optimos.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/03_clasico_no_optimo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/04_solo_esenciales.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/05_solo_parejas.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/06_solo_todo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/07_ninguno_acierta.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/08_esenciales_empeora.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/09_parejas_empeora.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/10_esenciales_y_parejas_empeoran.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/11_cebos_k4.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/12_limite_n12.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/13_n15_r10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/14_n20_r20_ralo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/15_n20_r40.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/16_n25_r15.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/17_n30_r10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/18_n30_r30_parejas_peor.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/19_n24_plantado.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/20_rareza_acierta.json
+==============================================================================
+
+Caso: 01_no_factible
+  Versión: solución
+  Resultado: no factible: sin cubrir [5]
+  Tiempo: sin medición
+
+Caso: 02_todos_optimos
+  Versión: solución
+  Resultado: J=[1, 2] (2 interacciones) | óptimo 2 | razón 1.0000 | H(d) 1.5000
+  Tiempo: 0.000022 s
+
+Caso: 03_clasico_no_optimo
+  Versión: solución
+  Resultado: J=[1, 2, 3] (3 interacciones) | óptimo 2 | razón 1.5000 | H(d) 2.0833
+  Tiempo: 0.000010 s
+
+Caso: 04_solo_esenciales
+  Versión: solución
+  Resultado: J=[1, 2, 3, 4] (4 interacciones) | óptimo 3 | razón 1.3333 | H(d) 1.8333
+  Tiempo: 0.000010 s
+
+Caso: 05_solo_parejas
+  Versión: solución
+  Resultado: J=[3, 4, 5] (3 interacciones) | óptimo 2 | razón 1.5000 | H(d) 2.7179
+  Tiempo: 0.000011 s
+
+Caso: 06_solo_todo
+  Versión: solución
+  Resultado: J=[1, 2, 3, 5] (4 interacciones) | óptimo 3 | razón 1.3333 | H(d) 1.8333
+  Tiempo: 0.000019 s
+
+Caso: 07_ninguno_acierta
+  Versión: solución
+  Resultado: J=[1, 3, 2, 5] (4 interacciones) | óptimo 3 | razón 1.3333 | H(d) 1.8333
+  Tiempo: 0.000019 s
+
+Caso: 08_esenciales_empeora
+  Versión: solución
+  Resultado: J=[1, 5, 3] (3 interacciones) | óptimo 3 | razón 1.0000 | H(d) 1.8333
+  Tiempo: 0.000012 s
+
+Caso: 09_parejas_empeora
+  Versión: solución
+  Resultado: J=[2, 3, 4] (3 interacciones) | óptimo 3 | razón 1.0000 | H(d) 2.0833
+  Tiempo: 0.000009 s
+
+Caso: 10_esenciales_y_parejas_empeoran
+  Versión: solución
+  Resultado: J=[9, 2, 5, 1] (4 interacciones) | óptimo 4 | razón 1.0000 | H(d) 2.0833
+  Tiempo: 0.000014 s
+
+Caso: 11_cebos_k4
+  Versión: solución
+  Resultado: J=[3, 4, 5, 6] (4 interacciones) | óptimo 2 | razón 2.0000 | H(d) 3.3807
+  Tiempo: 0.000017 s
+
+Caso: 12_limite_n12
+  Versión: solución
+  Resultado: J=[10, 1, 2, 3, 4, 5, 9] (7 interacciones) | óptimo 6 | razón 1.1667 | H(d) 1.8333
+  Tiempo: 0.000024 s
+
+Caso: 13_n15_r10
+  Versión: solución
+  Resultado: J=[12, 4, 2] (3 interacciones) | óptimo 2 | razón 1.5000 | H(d) 2.4500
+  Tiempo: 0.000020 s
+
+Caso: 14_n20_r20_ralo
+  Versión: solución
+  Resultado: J=[2, 17, 8, 16, 3, 4, 5, 6, 9, 10, 11] (11 interacciones)
+  Tiempo: 0.000056 s
+
+Caso: 15_n20_r40
+  Versión: solución
+  Resultado: J=[8, 15, 1, 18, 10, 3, 5, 6, 4, 9, 14, 20] (12 interacciones)
+  Tiempo: 0.000076 s
+
+Caso: 16_n25_r15
+  Versión: solución
+  Resultado: J=[13, 6, 1, 19, 2] (5 interacciones) | óptimo 4 | razón 1.2500 | H(d) 2.4500
+  Tiempo: 0.000034 s
+
+Caso: 17_n30_r10
+  Versión: solución
+  Resultado: J=[4, 6, 1, 16] (4 interacciones) | óptimo 4 | razón 1.0000 | H(d) 2.2833
+  Tiempo: 0.000030 s
+
+Caso: 18_n30_r30_parejas_peor
+  Versión: solución
+  Resultado: J=[30, 6, 19, 7, 23, 4] (6 interacciones)
+  Tiempo: 0.000078 s
+
+Caso: 19_n24_plantado
+  Versión: solución
+  Resultado: J=[1, 2, 6, 10, 8, 19, 22, 20, 23] (9 interacciones)
+  Tiempo: 0.000062 s
+
+Caso: 20_rareza_acierta
+  Versión: solución
+  Resultado: J=[2, 4, 1, 5] (4 interacciones) | óptimo 3 | razón 1.3333 | H(d) 1.8333
+  Tiempo: 0.000016 s

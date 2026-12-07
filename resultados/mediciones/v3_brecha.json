@@ -1,0 +1,52 @@
+{
+  "algoritmo": "exacto_vs_heuristica",
+  "semilla": 2026,
+  "puntos": [
+    {
+      "n": 6,
+      "instancias": 200,
+      "porcentaje_optimo": 91.5,
+      "razon_media": 1.010541868536318,
+      "razon_maxima": 1.3529411764705883,
+      "tiempo_exacto_s": 0.00015662400255678222,
+      "tiempo_heuristica_s": 2.7121001039631665e-05
+    },
+    {
+      "n": 8,
+      "instancias": 200,
+      "porcentaje_optimo": 83.0,
+      "razon_media": 1.0127454937076035,
+      "razon_maxima": 1.21875,
+      "tiempo_exacto_s": 0.0007613349953317083,
+      "tiempo_heuristica_s": 4.039049963466823e-05
+    },
+    {
+      "n": 10,
+      "instancias": 200,
+      "porcentaje_optimo": 79.5,
+      "razon_media": 1.012991621169966,
+      "razon_maxima": 1.1935483870967742,
+      "tiempo_exacto_s": 0.003777349993470125,
+      "tiempo_heuristica_s": 5.81840067752637e-05
+    },
+    {
+      "n": 12,
+      "instancias": 200,
+      "porcentaje_optimo": 69.5,
+      "razon_media": 1.0171463663566624,
+      "razon_maxima": 1.2333333333333334,
+      "tiempo_exacto_s": 0.018641623501025606,
+      "tiempo_heuristica_s": 8.799050556262955e-05
+    },
+    {
+      "n": 14,
+      "instancias": 200,
+      "porcentaje_optimo": 61.5,
+      "razon_media": 1.020653197902917,
+      "razon_maxima": 1.1914893617021276,
+      "tiempo_exacto_s": 0.08779994350334164,
+      "tiempo_heuristica_s": 0.00011391399311833084
+    }
+  ],
+  "version": "b65035c"
+}

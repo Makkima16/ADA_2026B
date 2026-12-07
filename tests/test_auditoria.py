@@ -4,7 +4,7 @@ import random
 
 import pytest
 
-from auditoria.auditoria import (
+from auditoria.base.auditoria import (
     armonico,
     cobertura_final,
     cota_aproximacion,
@@ -13,7 +13,7 @@ from auditoria.auditoria import (
     verificar_factibilidad,
     voraz,
 )
-from auditoria.traza import formatear_traza
+from auditoria.base.traza import formatear_traza
 
 # Instancia donde el voraz falla: toma G (4 nuevas) y luego necesita P y Q.
 R_MALA = 6

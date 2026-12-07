@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Y si hay caminos en paralelo? — Visor de la Variante 3</title>
+  <link rel="stylesheet" href="/estatico/estilos.css">
+  <link rel="stylesheet" href="/estatico/paralelo.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <div class="marca-titulo">
+      <div class="logo" aria-hidden="true"><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span></div>
+      <div>
+        <h1>¿Y si hay caminos en paralelo?</h1>
+        <p class="subtitulo">Visor de la Variante 3 (grafo acíclico dirigido) · Análisis y Diseño de Algoritmos · Universidad de Caldas</p>
+      </div>
+    </div>
+    <div class="acciones-cab">
+      <nav class="selector-parte" aria-label="Cambiar de parte">
+        <a href="/">Inicio</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo" aria-current="page">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas">Gráficas</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
+      </nav>
+      <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
+    </div>
+  </header>
+
+  <!-- ============ 1. Cargar el caso ============ -->
+  <section class="panel" aria-labelledby="titulo-carga">
+    <div class="encabezado-seccion">
+      <span class="num-paso" aria-hidden="true">1</span>
+      <div>
+        <h2 id="titulo-carga">Cargar el caso</h2>
+        <p class="ayuda-corta">Qué etapas hay, cuál va antes de cuál y cuánto presupuesto hay</p>
+      </div>
+    </div>
+
+    <p class="nota-estado oculto" id="calculando" role="status">Calculando… probar todas las combinaciones puede tardar unos segundos.</p>
+
+    <h3>Ejemplos listos</h3>
+    <p class="nota">Elige un ejemplo: se calcula al instante.</p>
+    <div class="ejemplos" id="ejemplos"><span class="nota">Preparando ejemplos…</span></div>
+
+    <label class="zona-archivo" id="zona-archivo" for="entrada-archivo">
+      <span class="zona-titulo">O elige / arrastra tu archivo .json aquí</span>
+      <span class="zona-ayuda">Formato de la profesora, con la lista <span class="mono">flujo</span></span>
+      <input type="file" id="entrada-archivo" class="solo-lectores" accept=".json,application/json">
+    </label>
+
+    <details class="plegable">
+      <summary>Ver o escribir el caso como texto</summary>
+      <textarea id="entrada-texto" spellcheck="false" aria-label="Caso en JSON"
+        placeholder='{&#10;  "parametros": { "presupuesto_aceleracion_B": 2 },&#10;  "flujo": [ { "origen": "E01", "destino": "E03" } ],&#10;  "etapas": [ { "id": "E01", "duracion_normal": 1, "costo_aceleracion": 1, "reduccion_tiempo_si_acelera": 1 }, ... ]&#10;}'></textarea>
+      <button class="btn primario" id="btn-texto" type="button">Analizar texto</button>
+    </details>
+
+
+    <div class="banner-error oculto" id="banner-error" role="alert">
+      <span class="icono-error" aria-hidden="true">!</span>
+      <div class="cuerpo-error">
+        <div class="titulo-error">No pudimos analizar el caso</div>
+        <div id="mensaje-error"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. Cómo funciona ============ -->
+  <section class="panel" aria-labelledby="titulo-como">
+    <div class="encabezado-seccion">
+      <span class="num-paso" aria-hidden="true">2</span>
+      <div>
+        <h2 id="titulo-como">Cómo funciona</h2>
+        <p class="ayuda-corta">El proceso dura lo que dura su camino más largo, llamado <strong>ruta crítica</strong></p>
+      </div>
+    </div>
+    <div class="ideas">
+      <article class="idea">
+        <h3>El problema</h3>
+        <p>Hay etapas que se hacen a la vez. Acelerar una cuesta dinero y la acorta. Con un presupuesto B queremos que el proceso termine lo antes posible.</p>
+        <p>No es la mochila: acelerar una etapa fuera de la ruta crítica no sirve, y al acelerar la ruta crítica puede cambiar.</p>
+      </article>
+      <article class="idea">
+        <h3>Medir: la ruta más larga</h3>
+        <p>Se recorren las etapas en un orden donde cada una va después de las que la preceden. Cada etapa termina en: su duración más el mayor final de sus predecesoras.</p>
+        <details class="detalle-tecnico"><summary>Detalle técnico</summary><p class="formula">T(n, m) = O(n + m)</p></details>
+      </article>
+      <article class="idea">
+        <h3>Mejor posible (exacto)</h3>
+        <p>Prueba todas las combinaciones de etapas, descarta las que no se pueden pagar y mide las demás. Gana la de menor duración y, en empate, la más barata.</p>
+        <details class="detalle-tecnico"><summary>Detalle técnico</summary><p class="formula">T(n, m) = O(2ⁿ · (n + m))</p></details>
+      </article>
+      <article class="idea">
+        <h3>Método rápido (heurística)</h3>
+        <p>Mira la ruta crítica, acelera la etapa que más ahorra por cada unidad de costo (d / c) y que se pueda pagar, y vuelve a medir. Es rápida pero <strong>no garantiza</strong> el mejor resultado.</p>
+        <details class="detalle-tecnico"><summary>Detalle técnico</summary><p class="formula">T(n, m) = O(n · (n + m))</p></details>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 3. Resultado ============ -->
+  <section id="panel-resultado" aria-labelledby="titulo-resultado">
+    <div class="encabezado-seccion">
+      <span class="num-paso verde" aria-hidden="true">3</span>
+      <div>
+        <h2 id="titulo-resultado">Resultado y decisión, paso a paso</h2>
+        <p class="ayuda-corta" id="subtitulo-caso">Carga un caso o abre un ejemplo</p>
+      </div>
+    </div>
+
+    <div class="avisos" id="avisos-tipo"></div>
+
+    <div class="vacio" id="vacio">
+      <div class="vacio-titulo">Todavía no hay nada que mostrar</div>
+      <div class="vacio-texto">Abre un ejemplo o carga un caso arriba. Aquí verás el grafo y qué etapas se aceleran.</div>
+    </div>
+
+    <div class="oculto salida-paralelo" id="salida">
+      <div class="resumen" id="resumen"></div>
+
+      <div class="tarjeta">
+        <div class="vistas" role="group" aria-label="Qué mostrar en el grafo">
+          <button class="btn-ing" type="button" data-vista="original" aria-pressed="false">Sin acelerar</button>
+          <button class="btn-ing" type="button" data-vista="heuristica" aria-pressed="true">Método rápido, paso a paso</button>
+          <button class="btn-ing" type="button" data-vista="exacto" aria-pressed="false">Mejor posible</button>
+        </div>
+
+        <div id="reproductor">
+          <div class="paso-cab">
+            <span class="paso-titulo" id="titulo-paso" aria-live="polite"></span>
+            <div class="botones-paso" role="group" aria-label="Reproducción">
+              <button class="btn" type="button" id="btn-inicio">Inicio</button>
+              <button class="btn" type="button" id="btn-anterior">Anterior</button>
+              <button class="btn primario" type="button" id="btn-auto">Reproducir</button>
+              <button class="btn" type="button" id="btn-siguiente">Siguiente</button>
+              <button class="btn" type="button" id="btn-final">Final</button>
+            </div>
+          </div>
+          <div class="deslizador">
+            <input type="range" id="slider-paso" min="0" max="0" value="0" aria-label="Paso">
+            <span class="nota">también con ← →</span>
+          </div>
+        </div>
+
+        <p class="frase" id="frase"></p>
+        <div class="explicacion oculto" id="detalle"></div>
+
+        <div class="medidas">
+          <span>Duración: <b id="medida-duracion"></b></span>
+          <span>Presupuesto usado: <b id="medida-costo"></b></span>
+        </div>
+
+        <ul class="leyenda-grafo">
+          <li><i class="muestra critica"></i>Ruta crítica (la que marca la duración)</li>
+          <li><i class="muestra acelerada"></i>Etapa acelerada</li>
+          <li><i class="muestra candidata"></i>Candidata en este paso</li>
+          <li><i class="muestra elegida"></i>Elegida en este paso</li>
+        </ul>
+        <div class="zona-grafo desplazable" id="grafo"></div>
+        <p class="nota oculto" id="aviso-deslizar">Desliza para ver las demás etapas.</p>
+        <p class="nota">Cada caja muestra la duración actual y, debajo, cuánto cuesta acelerarla y cuánto tiempo ahorra. Las etapas aceleradas se marcan con color y con la palabra «acelerada». Si hay varias rutas críticas se resalta solo una, la que mira el método rápido.</p>
+      </div>
+
+      <details class="evidencia tarjeta">
+        <summary>Vista técnica: la evidencia en texto</summary>
+        <pre class="desplazable" id="evidencia"></pre>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    Herramienta de apoyo local para la sustentación. Los cálculos los hace el mismo código del proyecto; esta página solo los muestra.
+  </footer>
+</div>
+<script src="/estatico/guardar.js"></script>
+<script src="/estatico/tipo_caso.js"></script>
+<script src="/estatico/paralelo.js"></script>
+</body>
+</html>

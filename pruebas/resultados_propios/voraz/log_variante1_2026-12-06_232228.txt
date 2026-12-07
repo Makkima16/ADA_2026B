@@ -1,0 +1,190 @@
+LOG DE EJECUCIÓN - Variante 1: auditoría ponderada por costo
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:28
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/voraz --salida pruebas/resultados_propios/voraz
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/01_no_factible.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/02_todos_optimos.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/03_clasico_no_optimo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/04_solo_esenciales.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/05_solo_parejas.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/06_solo_todo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/07_ninguno_acierta.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/08_esenciales_empeora.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/09_parejas_empeora.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/10_esenciales_y_parejas_empeoran.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/11_cebos_k4.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/12_limite_n12.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/13_n15_r10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/14_n20_r20_ralo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/15_n20_r40.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/16_n25_r15.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/17_n30_r10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/18_n30_r30_parejas_peor.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/19_n24_plantado.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/20_rareza_acierta.json
+==============================================================================
+
+[1/20] Caso: 01_no_factible
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (01_no_factible_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 01_no_factible.json
+==============================================================================
+Caso: 01_no_factible
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[2/20] Caso: 02_todos_optimos
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (02_todos_optimos_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 02_todos_optimos.json
+==============================================================================
+Caso: 02_todos_optimos
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[3/20] Caso: 03_clasico_no_optimo
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (03_clasico_no_optimo_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 03_clasico_no_optimo.json
+==============================================================================
+Caso: 03_clasico_no_optimo
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[4/20] Caso: 04_solo_esenciales
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (04_solo_esenciales_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 04_solo_esenciales.json
+==============================================================================
+Caso: 04_solo_esenciales
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[5/20] Caso: 05_solo_parejas
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (05_solo_parejas_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 05_solo_parejas.json
+==============================================================================
+Caso: 05_solo_parejas
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[6/20] Caso: 06_solo_todo
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (06_solo_todo_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 06_solo_todo.json
+==============================================================================
+Caso: 06_solo_todo
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[7/20] Caso: 07_ninguno_acierta
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (07_ninguno_acierta_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 07_ninguno_acierta.json
+==============================================================================
+Caso: 07_ninguno_acierta
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[8/20] Caso: 08_esenciales_empeora
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (08_esenciales_empeora_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 08_esenciales_empeora.json
+==============================================================================
+Caso: 08_esenciales_empeora
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[9/20] Caso: 09_parejas_empeora
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (09_parejas_empeora_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 09_parejas_empeora.json
+==============================================================================
+Caso: 09_parejas_empeora
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[10/20] Caso: 10_esenciales_y_parejas_empeoran
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (10_esenciales_y_parejas_empeoran_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 10_esenciales_y_parejas_empeoran.json
+==============================================================================
+Caso: 10_esenciales_y_parejas_empeoran
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[11/20] Caso: 11_cebos_k4
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (11_cebos_k4_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 11_cebos_k4.json
+==============================================================================
+Caso: 11_cebos_k4
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[12/20] Caso: 12_limite_n12
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (12_limite_n12_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 12_limite_n12.json
+==============================================================================
+Caso: 12_limite_n12
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[13/20] Caso: 13_n15_r10
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (13_n15_r10_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 13_n15_r10.json
+==============================================================================
+Caso: 13_n15_r10
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[14/20] Caso: 14_n20_r20_ralo
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (14_n20_r20_ralo_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 14_n20_r20_ralo.json
+==============================================================================
+Caso: 14_n20_r20_ralo
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[15/20] Caso: 15_n20_r40
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (15_n20_r40_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 15_n20_r40.json
+==============================================================================
+Caso: 15_n20_r40
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[16/20] Caso: 16_n25_r15
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (16_n25_r15_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 16_n25_r15.json
+==============================================================================
+Caso: 16_n25_r15
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[17/20] Caso: 17_n30_r10
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (17_n30_r10_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 17_n30_r10.json
+==============================================================================
+Caso: 17_n30_r10
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[18/20] Caso: 18_n30_r30_parejas_peor
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (18_n30_r30_parejas_peor_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 18_n30_r30_parejas_peor.json
+==============================================================================
+Caso: 18_n30_r30_parejas_peor
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[19/20] Caso: 19_n24_plantado
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (19_n24_plantado_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 19_n24_plantado.json
+==============================================================================
+Caso: 19_n24_plantado
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+[20/20] Caso: 20_rareza_acierta
+  - variante1: sin costos de auditoría: no se ejecuta (sin medición)
+
+--- Detalle del paso a paso (20_rareza_acierta_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 20_rareza_acierta.json
+==============================================================================
+Caso: 20_rareza_acierta
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.
+
+==============================================================================
+Fin de la ejecución: 20 caso(s), 0 error(es).

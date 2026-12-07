@@ -1,0 +1,107 @@
+RESULTADOS - Variante 2: presupuesto conjunto
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:28
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/voraz --salida pruebas/resultados_propios/voraz
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/01_no_factible.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/02_todos_optimos.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/03_clasico_no_optimo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/04_solo_esenciales.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/05_solo_parejas.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/06_solo_todo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/07_ninguno_acierta.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/08_esenciales_empeora.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/09_parejas_empeora.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/10_esenciales_y_parejas_empeoran.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/11_cebos_k4.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/12_limite_n12.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/13_n15_r10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/14_n20_r20_ralo.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/15_n20_r40.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/16_n25_r15.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/17_n30_r10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/18_n30_r30_parejas_peor.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/19_n24_plantado.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/voraz/20_rareza_acierta.json
+==============================================================================
+
+Caso: 01_no_factible
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 02_todos_optimos
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 03_clasico_no_optimo
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 04_solo_esenciales
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 05_solo_parejas
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 06_solo_todo
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 07_ninguno_acierta
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 08_esenciales_empeora
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 09_parejas_empeora
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 10_esenciales_y_parejas_empeoran
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 11_cebos_k4
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 12_limite_n12
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 13_n15_r10
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 14_n20_r20_ralo
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 15_n20_r40
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 16_n25_r15
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 17_n30_r10
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 18_n30_r30_parejas_peor
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 19_n24_plantado
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición
+
+Caso: 20_rareza_acierta
+  Versión: solo completas
+  Resultado: no aplica: el caso no trae presupuesto conjunto
+  Tiempo: sin medición

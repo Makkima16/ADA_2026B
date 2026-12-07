@@ -1,0 +1,272 @@
+{
+ "version": "57f6aef",
+ "fecha": "2026-12-06 23:22:26",
+ "casos": 4,
+ "parte1": {
+  "parametros": {
+   "instancias": 3
+  },
+  "hechas": 3,
+  "detenido_por_tiempo": false,
+  "recomendado": {
+   "presupuesto": 3,
+   "valor": 0,
+   "empate": 0,
+   "ninguna": 0
+  },
+  "ambas": {
+   "corridas": 3,
+   "coinciden": 3
+  },
+  "fuerza_bruta": {
+   "comparadas": 3,
+   "presupuesto_ok": 3,
+   "valor_ok": 3
+  },
+  "no_corridas": {
+   "presupuesto": 0,
+   "valor": 0
+  },
+  "regiones": {
+   "B menor que D": {
+    "casos": 3,
+    "corridas": 3,
+    "celdas_presupuesto": 517,
+    "celdas_valor": 1584,
+    "tiempo_presupuesto": 0.00017249300435651094,
+    "tiempo_valor": 0.00027290200523566455,
+    "regla_mas_rapida": 3,
+    "regla_valida": 3
+   },
+   "B igual a D": {
+    "casos": 0,
+    "corridas": 0,
+    "celdas_presupuesto": 0,
+    "celdas_valor": 0,
+    "tiempo_presupuesto": 0.0,
+    "tiempo_valor": 0.0,
+    "regla_mas_rapida": 0,
+    "regla_valida": 0
+   },
+   "B mayor que D": {
+    "casos": 0,
+    "corridas": 0,
+    "celdas_presupuesto": 0,
+    "celdas_valor": 0,
+    "tiempo_presupuesto": 0.0,
+    "tiempo_valor": 0.0,
+    "regla_mas_rapida": 0,
+    "regla_valida": 0
+   }
+  },
+  "limite_celdas": 10000000,
+  "solo_valor": 0,
+  "ninguna_cabe": 0
+ },
+ "parte2": {
+  "Voraz base": {
+   "clave": "",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 0,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 1.2631498975679278e-05
+  },
+  "Esenciales": {
+   "clave": "e",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 1.1584495950955898e-05
+  },
+  "Rareza": {
+   "clave": "r",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 3.745274807442911e-05
+  },
+  "Parejas": {
+   "clave": "p",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 2.93652483378537e-05
+  },
+  "Esenciales + rareza": {
+   "clave": "er",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 2.9119750251993537e-05
+  },
+  "Esenciales + parejas": {
+   "clave": "ep",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 2.556524850660935e-05
+  },
+  "Rareza + parejas": {
+   "clave": "rp",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 0.00010212150300503708
+  },
+  "Los tres (enfoque D)": {
+   "clave": "erp",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 0.0001145802489190828
+  },
+  "instancias": 4,
+  "con_optimo": 4,
+  "por_familia": {
+   "ralo": {
+    "Voraz base": 0,
+    "Esenciales": 0,
+    "Rareza": 0,
+    "Parejas": 0,
+    "Esenciales + rareza": 0,
+    "Esenciales + parejas": 0,
+    "Rareza + parejas": 0,
+    "Los tres (enfoque D)": 0
+   },
+   "medio": {
+    "Voraz base": 0,
+    "Esenciales": 0,
+    "Rareza": 0,
+    "Parejas": 0,
+    "Esenciales + rareza": 0,
+    "Esenciales + parejas": 0,
+    "Rareza + parejas": 0,
+    "Los tres (enfoque D)": 0
+   },
+   "denso": {
+    "Voraz base": 0,
+    "Esenciales": 0,
+    "Rareza": 0,
+    "Parejas": 0,
+    "Esenciales + rareza": 0,
+    "Esenciales + parejas": 0,
+    "Rareza + parejas": 0,
+    "Los tres (enfoque D)": 0
+   }
+  },
+  "casos_por_familia": {
+   "ralo": 0,
+   "medio": 2,
+   "denso": 2
+  },
+  "fallan_cobertura": 0,
+  "ejemplos": {}
+ },
+ "variante": {
+  "casos": 4,
+  "con_parcial": 0,
+  "con_depuracion": 0,
+  "con_optimo": 4,
+  "optimo_ok": 2,
+  "razon_max": 1.4285714285714286,
+  "viola_cota": 0,
+  "mas_barata": 1,
+  "igual": 2,
+  "mas_cara": 1,
+  "ahorro_medio_pct": 2.243589743589743
+ },
+ "variante_parcial": null,
+ "variante2": {
+  "casos": 1,
+  "con_solucion": 1,
+  "comparables": 1,
+  "con_perdida": 1,
+  "perdida_max": 4,
+  "filas": [
+   {
+    "caso": "variante_2",
+    "B": 30,
+    "a_estrella": 7,
+    "voraz": 10,
+    "ahorro": 31,
+    "perdida": 4
+   }
+  ]
+ },
+ "variante3": {
+  "casos": 2,
+  "con_optimo": 2,
+  "optimas": 1,
+  "brecha_max": 9,
+  "una_ruta_engana": 0,
+  "filas": [
+   {
+    "caso": "variante_1",
+    "n": 10,
+    "B": 0,
+    "original": 90,
+    "optimo": 90,
+    "heuristica": 90,
+    "promete": null,
+    "una_ruta": null
+   },
+   {
+    "caso": "variante_3",
+    "n": 10,
+    "B": 20,
+    "original": 69,
+    "optimo": 48,
+    "heuristica": 57,
+    "promete": null,
+    "una_ruta": null
+   }
+  ]
+ },
+ "variante4": {
+  "casos": 1,
+  "con_optimo": 1,
+  "optimas": 0,
+  "brecha_max": 3,
+  "una_ruta_engana": 1,
+  "filas": [
+   {
+    "caso": "variante_4",
+    "n": 10,
+    "B": 24,
+    "original": 75,
+    "optimo": 49,
+    "heuristica": 52,
+    "promete": 42,
+    "una_ruta": 49
+   }
+  ]
+ },
+ "sin_parte1": [
+  "variante_2"
+ ],
+ "sin_parte2": []
+}

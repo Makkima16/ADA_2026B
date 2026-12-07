@@ -21,13 +21,31 @@
     <div class="acciones-cab">
       <nav class="selector-parte" aria-label="Cambiar de parte">
         <a href="/">Inicio</a>
-        <a href="/aceleracion">Parte 1 · Aceleración</a>
-        <a href="/auditoria">Parte 2 · Auditoría</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas">Gráficas</a>
         <a href="/aleatorios" aria-current="page">Pruebas aleatorias</a>
       </nav>
       <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
     </div>
   </header>
+
+  <!-- ============ Introducción ============ -->
+  <section class="panel" aria-labelledby="titulo-intro-aleatorios">
+    <div class="intro-explicacion">
+      <h2 id="titulo-intro-aleatorios">Qué es esta página</h2>
+      <p><strong>Aquí se prueban muchos casos inventados para comprobar que los métodos funcionan.</strong> No hay que entender ningún código, solo tres pasos:</p>
+      <ol>
+        <li>Elige <b>qué</b> quieres probar: todo el proyecto o solo una parte.</li>
+        <li>Ajusta cuántos casos y de qué tamaño.</li>
+        <li>Mira los resultados: cuántas veces cada método dio la mejor respuesta posible.</li>
+      </ol>
+    </div>
+  </section>
 
   <!-- ============ 1. Qué probar ============ -->
   <section class="panel panel-pruebas" aria-labelledby="titulo-modo">
@@ -40,11 +58,11 @@
     </div>
     <div class="modos" role="radiogroup" aria-labelledby="titulo-modo">
       <label class="modo"><input type="radio" name="modo" value="completo" checked>
-        <b>Las dos partes y la variante</b>
-        <span>Hasta <b id="lim-completo">500</b> casos. Cada caso se guarda como archivo y se prueba con <span class="mono">run_all.py</span>: queda su resultado, tiempo y traza.</span></label>
+        <b>Las dos partes y las cuatro variantes</b>
+        <span>Hasta <b id="lim-completo">500</b> casos. Cada caso se guarda como archivo y se revisa con todos los métodos del proyecto (con el script <span class="mono">run_all.py</span>): queda su resultado, tiempo y traza.</span></label>
       <label class="modo"><input type="radio" name="modo" value="pd">
-        <b>Solo Parte 1 (DP)</b>
-        <span>Hasta <b id="lim-pd">500</b> casos, en memoria. Compara la DP por presupuesto con la DP por valor.</span></label>
+        <b>Solo Parte 1 (programación dinámica)</b>
+        <span>Hasta <b id="lim-pd">500</b> casos, en memoria. Compara las dos formas de calcular la Parte 1: llenando la tabla por presupuesto o por ahorro buscado.</span></label>
       <label class="modo"><input type="radio" name="modo" value="voraz">
         <b>Solo Parte 2 (voraz)</b>
         <span>Hasta <b id="lim-voraz">5.000</b> casos por densidad, en memoria. Compara los ocho enfoques del voraz con el mínimo real.</span></label>
@@ -58,7 +76,7 @@
       <span class="num-paso" aria-hidden="true">2</span>
       <div>
         <h2 id="titulo-parametros">Parámetros</h2>
-        <p class="ayuda-corta">Con la misma semilla y los mismos valores salen siempre los mismos casos</p>
+        <p class="ayuda-corta">La semilla es un número cualquiera: con la misma semilla y los mismos valores salen siempre los mismos casos inventados</p>
       </div>
     </div>
 
@@ -72,15 +90,21 @@
         <label>Categorías r (mín.)<input type="number" id="al-rmin" min="1" max="60" value="6"></label>
         <label>Categorías r (máx.)<input type="number" id="al-rmax" min="1" max="60" value="15"></label>
         <fieldset class="densidades">
-          <legend>Densidad (cuánto cubre cada interacción)</legend>
+          <legend>Densidad: cuántos riesgos cubre cada interacción (ralo = pocos, denso = muchos)</legend>
           <label><input type="checkbox" name="densidad" value="ralo" checked> ralo</label>
           <label><input type="checkbox" name="densidad" value="medio" checked> medio</label>
           <label><input type="checkbox" name="densidad" value="denso" checked> denso</label>
         </fieldset>
+        <label>Cómo se conectan las etapas (Variantes 3 y 4)
+          <select id="al-flujo">
+            <option value="mezclados" selected>Mezclados: mitad sin cruces y mitad con cruces</option>
+            <option value="sin_cruces">Sin cruces (Variante 3)</option>
+            <option value="con_cruces">Con cruces (Variante 4)</option>
+          </select></label>
         <button class="btn grande" id="al-generar" type="button">Generar casos</button>
         <button class="btn primario grande" id="al-probar" type="button" disabled>Probar los casos</button>
       </div>
-      <p class="nota">Se compara además contra el mínimo real: por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16. Los casos se escriben en <span class="mono">pruebas/casos_temporales/</span> y las evidencias en <span class="mono">pruebas/resultados_temporales/</span>; las dos carpetas se vacían en cada corrida y no se suben a git.</p>
+      <details class="plegable"><summary>Detalle técnico: cómo se comprueba y dónde quedan los archivos</summary><p class="nota">Con menos de 4 etapas el flujo queda en fila, y las ramas solo se cruzan desde 6 etapas. El mejor resultado de las Variantes 3 y 4 se calcula hasta n = 20 y cada caso de ese tamaño tarda unos 2 segundos; la corrida se corta a los 5 minutos. Se compara además contra el mínimo real: por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16. Los casos se escriben en <span class="mono">pruebas/casos_temporales/</span> y las evidencias en <span class="mono">pruebas/resultados_temporales/</span>; las dos carpetas se vacían en cada corrida y no se suben a git.</p></details>
 
       <div class="subida" id="zona-subida">
         <h3 class="subtitulo-pruebas">¿Tienes tus propios casos? (por ejemplo, los de la profesora)</h3>
@@ -124,7 +148,7 @@
         <label>Casos por densidad<input type="number" id="pv-instancias" min="1" max="5000" value="3000"></label>
         <label>Semilla<input type="number" id="pv-semilla" value="2026"></label>
         <fieldset class="densidades">
-          <legend>Densidad</legend>
+          <legend>Densidad: cuántos riesgos cubre cada interacción (ralo = pocos, denso = muchos)</legend>
           <label><input type="checkbox" class="pv-familia" value="ralo" checked> ralo</label>
           <label><input type="checkbox" class="pv-familia" value="medio" checked> medio</label>
           <label><input type="checkbox" class="pv-familia" value="denso" checked> denso</label>
@@ -150,23 +174,33 @@
       </div>
     </div>
     <p class="resumen-pruebas" id="res-resumen"></p>
+    <p class="nota oculto" id="res-archivos" style="overflow-wrap:anywhere"></p>
 
     <div id="res-p1" class="bloque-parte oculto">
-      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Parte 1</span> Aceleración de la cadena: DP por presupuesto y DP por valor</h3>
+      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Parte 1</span> Aceleración de la cadena: las dos formas de llenar la tabla (por presupuesto y por valor)</h3>
+      <p class="respuesta" id="p1-claro"></p>
       <div class="resumen" id="p1-stats"></div>
-      <h4 class="subtitulo-pruebas">Según la relación entre B y D (la suma de los ahorros)</h4>
+      <h4 class="subtitulo-pruebas">Según cuánto presupuesto hay (B) frente a todo lo que se podría ahorrar (D)</h4>
+      <details class="plegable"><summary>Ver la tabla completa (celdas y tiempos por región)</summary>
       <div style="overflow-x:auto"><table class="tabla-cmp tabla-pruebas" id="p1-tabla"></table></div>
+      </details>
       <p class="nota-cmp">Los promedios son solo de los casos en que se corrieron las dos tablas. <b>La de menos celdas fue más rápida</b> cuenta en cuántos casos la tabla más chica también tardó menos (se ignoran los empates de tamaño). Cerca del cruce las constantes pesan y puede fallar: el criterio es contar celdas, no medir tiempo.</p>
       <ul class="lista-explicacion" id="p1-lecturas"></ul>
     </div>
 
     <div id="res-p2" class="bloque-parte oculto">
       <h3 class="subtitulo-parte"><span class="etiqueta-parte">Parte 2</span> Cobertura de auditoría: los ocho enfoques del voraz</h3>
+      <p class="respuesta" id="p2-claro"></p>
       <div class="resumen" id="p2-stats"></div>
       <h4 class="subtitulo-pruebas">Cada enfoque contra el mínimo real y contra el voraz normal</h4>
+      <details class="plegable"><summary>Ver la tabla completa de los ocho enfoques</summary>
       <div style="overflow-x:auto"><table class="tabla-cmp tabla-pruebas" id="p2-tabla"></table></div>
+      <p class="nota-cmp">«Pasa la cota H(d)»: H(d) = 1 + ½ + … + 1/d, con d categorías de riesgo, es el máximo que la teoría permite gastar de más al método rápido frente a la auditoría más barata. «Razón máxima» es lo que gastó de más en el peor caso de esta corrida.</p>
+      </details>
       <h4 class="subtitulo-pruebas">Cuántas veces no llegó al mínimo, según la densidad</h4>
+      <details class="plegable"><summary>Ver la tabla por densidad</summary>
       <div style="overflow-x:auto"><table class="tabla-cmp tabla-pruebas" id="p2-familias"></table></div>
+      </details>
       <h4 class="subtitulo-pruebas">Casos donde un enfoque empeoró al voraz normal</h4>
       <p class="nota-cmp" id="p2-ejemplos-nota"></p>
       <div id="p2-ejemplos"></div>
@@ -174,8 +208,11 @@
 
     <div id="res-var" class="bloque-parte oculto">
       <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 1</span> Auditoría ponderada por costo · solo completas (versión principal)</h3>
-      <p class="nota-cmp">Un costo a_j por interacción: la definición de la variante. Con n ≤ 12 el mínimo real sale por fuerza bruta; con n mayor y r ≤ 16, por subconjuntos de categorías.</p>
+      <p class="nota-cmp">Cada interacción tiene su propio costo de auditoría (a_j en la definición de la variante). Con n ≤ 12 el mínimo real sale por fuerza bruta; con n mayor y r ≤ 16, por subconjuntos de categorías.</p>
       <div class="resumen" id="var-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="var-tabla"></table></div>
+      </details>
     </div>
 
     <div id="res-varp" class="bloque-parte oculto">
@@ -184,9 +221,36 @@
       <div class="resumen" id="varp-stats"></div>
     </div>
 
+    <div id="res-v2" class="bloque-parte oculto">
+      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 2</span> Un solo presupuesto para auditar y acelerar</h3>
+      <p class="nota-cmp">Primero se paga la auditoría más barata (a*) y lo que sobra se usa para acelerar. «Pérdida» es el ahorro que se deja de obtener si la auditoría la elige el método rápido.</p>
+      <div class="resumen" id="v2-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="v2-tabla"></table></div>
+      </details>
+    </div>
+
+    <div id="res-v3" class="bloque-parte oculto">
+      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 3</span> Etapas en paralelo, sin cruces</h3>
+      <p class="nota-cmp">El proceso dura lo que su camino más largo. Se compara el método rápido con el mejor resultado posible.</p>
+      <div class="resumen" id="v3-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="v3-tabla"></table></div>
+      </details>
+    </div>
+
+    <div id="res-v4" class="bloque-parte oculto">
+      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 4</span> Ramas que se cruzan</h3>
+      <p class="nota-cmp">Además se prueba mirar una sola ruta, como si fuera la Parte 1: «promete» es lo que parece durar y «dura» es lo que de verdad dura el proceso.</p>
+      <div class="resumen" id="v4-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="v4-tabla"></table></div>
+      </details>
+    </div>
+
     <div id="res-selector" class="bloque-parte oculto">
       <h3 class="subtitulo-parte"><span class="etiqueta-parte">Un caso</span> Ver un caso en detalle</h3>
-      <p class="nota-cmp">Elige un caso: aquí ves su resultado en cada parte y puedes abrirlo <b>paso a paso</b> en el visor de la Parte 1 o de la Parte 2.</p>
+      <p class="nota-cmp">Elige un caso: aquí ves su resultado en cada parte y puedes abrirlo <b>paso a paso</b> en el visor de cada parte o variante.</p>
       <div class="selector-caso">
         <button class="btn mini" id="caso-ant" type="button" aria-label="Caso anterior">‹</button>
         <label class="selector-lista"><span>Caso</span><select id="sel-caso"></select></label>
@@ -211,12 +275,16 @@
   </section>
 
   <footer>
-    Herramienta de apoyo local para la sustentación. Las pruebas de «las dos partes» las hace el mismo <span class="mono">run_all.py</span> que produce las evidencias;
+    Herramienta de apoyo local para la sustentación. No es parte de la entrega.
+    <details class="plegable"><summary>Detalles técnicos: qué programa hace cada prueba</summary>
+      <p class="nota">Las pruebas de «las dos partes» las hace el mismo <span class="mono">run_all.py</span> que produce las evidencias;
     las de «solo una parte» son los experimentos <span class="mono">pruebas_aleatorias.py</span> y <span class="mono">ablacion.py</span>.
-    Desde la terminal: <span class="mono">python3 probar_aleatorios.py</span>. No es parte de la entrega.
+    Desde la terminal: <span class="mono">python3 probar_aleatorios.py</span>.</p>
+    </details>
   </footer>
 </div>
 
+<script src="/estatico/guardar.js"></script>
 <script src="/estatico/aleatorios.js"></script>
 </body>
 </html>

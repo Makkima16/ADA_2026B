@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 900 560">
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1f2937">Brecha de la heurística frente al óptimo</text>
+<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">200 instancias por tamaño; razón = duración de la heurística / duración óptima</text>
+<text x="250.00" y="90.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" font-weight="bold">% de instancias con duración óptima</text>
+<line x1="70.00" y1="480.00" x2="430.00" y2="480.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="62.00" y="484.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">0 %</text>
+<line x1="70.00" y1="387.50" x2="430.00" y2="387.50" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="62.00" y="391.50" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">25 %</text>
+<line x1="70.00" y1="295.00" x2="430.00" y2="295.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="62.00" y="299.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">50 %</text>
+<line x1="70.00" y1="202.50" x2="430.00" y2="202.50" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="62.00" y="206.50" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">75 %</text>
+<line x1="70.00" y1="110.00" x2="430.00" y2="110.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="62.00" y="114.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100 %</text>
+<rect x="84.40" y="141.45" width="43.20" height="338.55" fill="#2F6DB2"/>
+<text x="106.00" y="135.45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#2F6DB2" font-weight="bold">91,5 %</text>
+<text x="106.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">6</text>
+<rect x="156.40" y="172.90" width="43.20" height="307.10" fill="#2F6DB2"/>
+<text x="178.00" y="166.90" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#2F6DB2" font-weight="bold">83,0 %</text>
+<text x="178.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">8</text>
+<rect x="228.40" y="185.85" width="43.20" height="294.15" fill="#2F6DB2"/>
+<text x="250.00" y="179.85" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#2F6DB2" font-weight="bold">79,5 %</text>
+<text x="250.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">10</text>
+<rect x="300.40" y="222.85" width="43.20" height="257.15" fill="#2F6DB2"/>
+<text x="322.00" y="216.85" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#2F6DB2" font-weight="bold">69,5 %</text>
+<text x="322.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">12</text>
+<rect x="372.40" y="252.45" width="43.20" height="227.55" fill="#2F6DB2"/>
+<text x="394.00" y="246.45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#2F6DB2" font-weight="bold">61,5 %</text>
+<text x="394.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">14</text>
+<line x1="70.00" y1="480.00" x2="430.00" y2="480.00" stroke="#888888" stroke-width="1.20"/>
+<text x="250.00" y="522.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Número de etapas n</text>
+<text x="700.00" y="90.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" font-weight="bold">Razón máxima (1 = óptimo)</text>
+<line x1="520.00" y1="480.00" x2="880.00" y2="480.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="512.00" y="484.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1,00</text>
+<line x1="520.00" y1="387.50" x2="880.00" y2="387.50" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="512.00" y="391.50" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1,12</text>
+<line x1="520.00" y1="295.00" x2="880.00" y2="295.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="512.00" y="299.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1,23</text>
+<line x1="520.00" y1="202.50" x2="880.00" y2="202.50" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="512.00" y="206.50" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1,35</text>
+<line x1="520.00" y1="110.00" x2="880.00" y2="110.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="512.00" y="114.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1,46</text>
+<rect x="534.40" y="196.84" width="43.20" height="283.16" fill="#C0392B"/>
+<text x="556.00" y="190.84" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#C0392B" font-weight="bold">1,353</text>
+<text x="556.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">6</text>
+<rect x="606.40" y="304.50" width="43.20" height="175.50" fill="#C0392B"/>
+<text x="628.00" y="298.50" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#C0392B" font-weight="bold">1,219</text>
+<text x="628.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">8</text>
+<rect x="678.40" y="324.72" width="43.20" height="155.28" fill="#C0392B"/>
+<text x="700.00" y="318.72" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#C0392B" font-weight="bold">1,194</text>
+<text x="700.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">10</text>
+<rect x="750.40" y="292.80" width="43.20" height="187.20" fill="#C0392B"/>
+<text x="772.00" y="286.80" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#C0392B" font-weight="bold">1,233</text>
+<text x="772.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">12</text>
+<rect x="822.40" y="326.37" width="43.20" height="153.63" fill="#C0392B"/>
+<text x="844.00" y="320.37" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#C0392B" font-weight="bold">1,191</text>
+<text x="844.00" y="498.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#555555">14</text>
+<line x1="520.00" y1="480.00" x2="880.00" y2="480.00" stroke="#888888" stroke-width="1.20"/>
+<text x="700.00" y="522.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.0" fill="#333333">Número de etapas n</text>
+</svg>

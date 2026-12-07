@@ -274,7 +274,13 @@ textarea {
 
 /* ---------------- resultado: resumen ---------------- */
 #salida { display: flex; flex-direction: column; gap: 20px; }
-.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.respuesta { grid-column: 1 / -1; font-size: 22px; line-height: 1.4; padding: 18px 22px; border-radius: 18px; background: var(--primario); color: #fff; }
+.respuesta:empty { display: none; }
+#resumen > .stat:last-child { grid-column: span 2; }
+#var-salida:not(.oculto) { display: flex; flex-direction: column; gap: 20px; }
+.cuentas > summary { cursor: pointer; font-size: 17px; font-weight: 700; color: var(--texto-2); }
+.cuentas[open] > summary { margin-bottom: 14px; }
+.resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .stat {
   background: var(--panel); box-shadow: var(--sombra); border-radius: 20px; padding: 16px 18px;
   display: flex; flex-direction: column; gap: 2px;
@@ -306,6 +312,7 @@ textarea {
   display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px;
   width: 100%; border-radius: 999px; background: var(--panel-2);
 }
+.plegable > .hitos { margin-top: 12px; max-height: 260px; overflow: auto; }
 .hitos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
 .hito {
   display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px 14px; border-radius: 16px;
@@ -406,6 +413,8 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
   .cifras { grid-template-columns: 1fr; }
   .vp-listas { grid-template-columns: 1fr; }
   .stat.ancha { grid-column: span 1; }
+  .resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #resumen > .stat:last-child { grid-column: span 1; }
   .tarjeta-paso { position: static; max-width: none; }
   .paso-titulo { font-size: 30px; }
 }
@@ -465,7 +474,7 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
 
 /* Selector de parte (inicio · Parte 1 · Parte 2), común a las tres páginas */
 .acciones-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 14px; }
-.selector-parte { display: flex; gap: 4px; padding: 5px; background: var(--panel-2); border-radius: 999px; }
+.selector-parte { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; background: var(--panel-2); border-radius: 22px; }
 .selector-parte a {
   padding: 8px 16px; border-radius: 999px; font: 700 15px var(--sans); color: var(--texto-2);
   text-decoration: none; white-space: nowrap; transition: background .15s, color .15s;
@@ -487,6 +496,8 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
 
 /* Sección "Cómo funciona cada enfoque" (Parte 1 y Parte 2) */
 .panel-explicacion { gap: 22px; }
+.panel-explicacion > details.plegable { display: flex; flex-direction: column; gap: 18px; }
+.panel-explicacion > details.plegable > summary { font-size: 16px; }
 .intro-explicacion { display: flex; flex-direction: column; gap: 10px; max-width: 980px; font-size: 17px; color: var(--texto-2); }
 .intro-explicacion strong { color: var(--texto); }
 .cards-enfoque { display: grid; grid-template-columns: minmax(0, 980px); gap: 16px; }
@@ -594,8 +605,7 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
 .ficha-enlaces { font-size: 14px; color: var(--texto-3); display: flex; flex-wrap: wrap; gap: 6px 16px; }
 
 /* Variante ponderada en /auditoria */
-.vista-selector { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 4px 2px; }
-.vista-selector .rotulo, .barra-version .rotulo { font-size: 13px; font-weight: 700; color: var(--texto-2); margin-right: 4px; }
+.barra-version .rotulo { font-size: 13px; font-weight: 700; color: var(--texto-2); margin-right: 4px; }
 .barra-version { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .btn-ing:disabled { opacity: .45; cursor: not-allowed; }
 .controles-var { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
@@ -608,3 +618,15 @@ footer { font-size: 13px; color: var(--texto-3); text-align: center; }
 .lista-pasos-var { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--texto-2); }
 .lista-pasos-var li { padding: 8px 12px; border-radius: 10px; background: var(--panel-2); }
 .lista-pasos-var li.actual { background: var(--acento-suave); font-weight: 650; color: var(--texto); }
+
+/* Avisos de tipo de caso (tipo_caso.js): visibles encima del resultado de cada página */
+.aviso { flex-wrap: wrap; }
+.aviso a { font-weight: 750; color: inherit; }
+.aviso details { flex-basis: 100%; }
+.aviso details summary { cursor: pointer; font-size: 14px; color: var(--texto-2); }
+.aviso details pre {
+  margin: 8px 0 0; font: 500 13px/1.5 var(--mono); color: var(--texto-2);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+#panel-variante .encabezado-seccion { margin-bottom: 16px; }

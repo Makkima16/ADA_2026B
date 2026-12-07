@@ -20,9 +20,14 @@
     <div class="acciones-cab">
       <nav class="selector-parte" aria-label="Cambiar de parte">
         <a href="/">Inicio</a>
-        <a href="/aceleracion">Parte 1 · Aceleración</a>
-        <a href="/auditoria" aria-current="page">Parte 2 · Auditoría</a>
-        <a href="/aleatorios">Casos aleatorios</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria" aria-current="page">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas">Gráficas</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
       </nav>
       <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
     </div>
@@ -70,7 +75,7 @@
           </div>
           <div class="vp-listas">
             <div class="lista-caja">
-              <h3>Cada interacción revisa…</h3>
+              <h3>Cada interacción (etapa) revisa…</h3>
               <ul class="desplazable" id="vp-interacciones"></ul>
             </div>
             <div class="lista-caja">
@@ -89,7 +94,7 @@
           <p class="ayuda">
             Indica cuántos <strong>tipos de riesgo</strong> hay y cuántas <strong>interacciones</strong>
             se pueden auditar. Los riesgos se numeran del 1 hasta esa cantidad. Después, en cada
-            interacción, marca qué riesgos revisa.
+            interacción (cada etapa del proceso), marca qué riesgos revisa.
           </p>
           <div class="campos-manuales">
             <label>¿Cuántos riesgos?
@@ -145,11 +150,13 @@
     <div class="encabezado-seccion">
       <span class="num-paso" aria-hidden="true">2</span>
       <div>
-        <h2 id="titulo-enfoques">Cómo funciona cada enfoque</h2>
-        <p class="ayuda-corta">El método voraz y las variantes que se le pueden sumar: qué hace cada una y cuándo ayuda</p>
+        <h2 id="titulo-enfoques">Cómo funciona (opcional)</h2>
+        <p class="ayuda-corta">El método voraz y los enfoques que se le pueden sumar: qué hace cada uno y cuándo ayuda</p>
       </div>
     </div>
 
+    <details class="plegable">
+      <summary>Abrir la explicación de los enfoques</summary>
     <div class="intro-explicacion">
       <p><strong>El problema.</strong> Imagina que debes revisar un conjunto de <em>riesgos</em> y tienes varias <em>interacciones</em> que puedes
         auditar. Cada interacción revisa solo algunos riesgos. Quieres que <strong>todos los riesgos queden revisados</strong> auditando la
@@ -181,8 +188,9 @@
           y elige la que más. Repite hasta que todos los riesgos estén revisados. Si dos empatan, gana la de número menor.</p>
         <p><b>Su límite:</b> no mira más allá del paso actual. Puede elegir primero una interacción muy &laquo;grande&raquo; y luego necesitar
           dos más para completar lo que falta, cuando otra combinación de solo dos habría bastado.</p>
-        <p class="cuando"><b>Garantía:</b> es la única con una garantía matemática demostrada: nunca usa más de H(d) veces el mínimo
-          (d es la mayor cantidad de riesgos que revisa una sola interacción; H(d) crece muy despacio, aproximadamente ln r + 1).</p>
+        <p class="cuando"><b>Garantía:</b> es la única con una garantía matemática demostrada.</p>
+        <details class="plegable"><summary>Ver la fórmula (opcional)</summary>
+          Nunca usa más de H(d) veces el mínimo (d es la mayor cantidad de riesgos que revisa una sola interacción; H(d) crece muy despacio, aproximadamente ln r + 1).</details>
       </article>
 
       <article class="enfoque-card" data-vista-panel="esenciales">
@@ -316,14 +324,8 @@
         calculado probando todas las combinaciones (solo posible con 12 interacciones o menos). Los ingredientes son un estudio aparte: no reemplazan
         al voraz normal, que es la solución de la entrega.</p>
     </div>
+    </details>
   </section>
-
-  <!-- Qué ver: el voraz normal con sus enfoques o la variante ponderada (con costos) -->
-  <nav class="vista-selector" id="vista-selector" aria-label="Qué quieres ver">
-    <span class="rotulo">Qué quieres ver</span>
-    <button class="btn-voraz activo" type="button" data-vista="voraz">Voraz normal y enfoques</button>
-    <button class="btn-voraz" type="button" data-vista="variante">Variante ponderada (con costos)</button>
-  </nav>
 
   <!-- ============ 3. Resultado ============ -->
   <section id="panel-resultado" aria-labelledby="titulo-resultado">
@@ -334,6 +336,8 @@
         <p class="ayuda-corta">Cómo el algoritmo elige qué auditar hasta revisar todos los riesgos</p>
       </div>
     </div>
+
+    <div class="avisos" id="avisos-tipo"></div>
 
     <div class="vacio" id="vacio">
       <div class="mini-matriz" aria-hidden="true"><i class="m-nuevo"></i><i class="m-cubierto"></i><i class="m-pend"></i><i class="m-pend"></i><i class="m-nuevo"></i><i class="m-cubierto"></i></div>
@@ -352,7 +356,7 @@
     <div class="oculto" id="salida">
       <div class="barra-metodo" id="barra-metodo-res">
         <div class="grupo-voraz">
-          <span class="rotulo">Ver el resultado de</span>
+          <span class="rotulo">Cambiar las cifras de la respuesta</span>
           <button class="btn-voraz activo" id="btn-voraz-res" type="button" aria-pressed="true">Voraz normal</button>
         </div>
         <span class="sep-metodo" aria-hidden="true"></span>
@@ -385,7 +389,7 @@
         </div>
         <span class="sep-metodo" aria-hidden="true"></span>
         <div class="grupo-ing">
-          <span class="rotulo">Sumarle ingredientes (se combinan)</span>
+          <span class="rotulo">Cambiar la animación de abajo (se combinan)</span>
           <div id="ingredientes" role="group" aria-label="Ingredientes">
             <button class="btn-ing" type="button" data-ing="e" aria-pressed="false">Esenciales</button>
             <button class="btn-ing" type="button" data-ing="r" aria-pressed="false">Rareza</button>
@@ -419,7 +423,6 @@
             </div>
           </div>
 
-          <div class="hitos" id="hitos"></div>
           <div class="deslizador">
             <input type="range" id="slider-paso" min="0" max="0" value="0" aria-label="Paso">
             <span class="nota">también con ← →</span>
@@ -436,6 +439,11 @@
             <div class="barra" id="barra-riesgos" aria-hidden="true"></div>
             <span class="por-que" id="por-que"></span>
           </div>
+
+          <details class="plegable">
+            <summary>Ver todos los pasos</summary>
+            <div class="hitos" id="hitos"></div>
+          </details>
         </div>
 
         <div class="columna-matriz">
@@ -443,7 +451,7 @@
             <div class="matriz-cab">
               <div>
                 <h3>Quién revisa qué</h3>
-                <p class="nota">Filas: interacciones · Columnas: riesgos</p>
+                <p class="nota">Filas: interacciones (etapas) · Columnas: riesgos</p>
               </div>
               <ul class="leyenda" aria-label="Leyenda">
                 <li><span class="celda c-nuevo">+</span>se revisa en este paso</li>
@@ -470,80 +478,16 @@
   </section>
 
 
-  <!-- ============ 3 (variante). Variante ponderada ============ -->
-  <section class="oculto" id="panel-variante" aria-labelledby="titulo-variante">
-    <div class="encabezado-seccion">
-      <span class="num-paso verde" aria-hidden="true">3</span>
-      <div>
-        <h2 id="titulo-variante">Variante ponderada: gastar lo menos posible</h2>
-        <p class="ayuda-corta">Cada interacción cuesta distinto. En cada paso se elige la que sale más barata por riesgo nuevo</p>
-      </div>
-    </div>
-
-    <div class="vacio" id="var-vacio">
-      <div class="vacio-titulo">Todavía no hay nada que mostrar</div>
-      <div class="vacio-texto">Carga un caso arriba y pulsa <strong>Analizar</strong>. Aquí verás la variante con costos, paso a paso.</div>
-    </div>
-    <div class="tarjeta-grande oculto" id="var-sin-costos">
-      <div class="nf-titulo">Este caso no trae costos de auditoría</div>
-      <div>La variante ponderada necesita un costo por interacción. Los trae el JSON de la profesora (<span class="mono">variaciones_auditoria</span>), el campo <span class="mono">costo_auditoria</span> o una línea <span class="mono"># costos:</span> en el <span class="mono">.txt</span>. Sin costos no hay variante que mostrar.</div>
-    </div>
-    <div class="tarjeta-grande oculto" id="var-no-factible" role="alert">
-      <div class="nf-titulo">Este caso no tiene solución</div>
-      <div id="var-texto-no-factible"></div>
-    </div>
-
-    <div class="oculto" id="var-salida">
-      <div class="tarjeta" id="var-versiones">
-        <div class="barra-version">
-          <span class="rotulo">Versión</span>
-          <button class="btn-ing activo" type="button" data-version="completas">Solo completas</button>
-          <button class="btn-ing" type="button" data-version="parciales" id="btn-parciales">Con parciales</button>
-        </div>
-        <p class="nota" id="var-nota-version"></p>
-      </div>
-
-      <div class="resumen" id="var-tarjetas"></div>
-
-      <div class="tarjeta">
-        <div class="controles-var">
-          <button class="btn redondo" type="button" id="var-ant" aria-label="Paso anterior">‹</button>
-          <button class="btn reproducir" type="button" id="var-play">Reproducir</button>
-          <button class="btn redondo" type="button" id="var-sig" aria-label="Paso siguiente">›</button>
-          <input type="range" id="var-slider" min="0" max="0" value="0" aria-label="Paso">
-          <span class="contador-caso" id="var-contador"></span>
-        </div>
-        <div class="chips-categorias" id="var-categorias" aria-label="Riesgos: cubiertos, nuevos en este paso y pendientes"></div>
-        <ul class="leyenda" aria-label="Leyenda">
-          <li><span class="celda c-nuevo">+</span>se cubre en este paso</li>
-          <li><span class="celda c-cubierto"></span>ya cubierto</li>
-          <li><span class="celda c-pendiente">·</span>pendiente</li>
-        </ul>
-        <div id="var-paso"></div>
-        <div id="var-lista"></div>
-      </div>
-
-      <div class="tarjeta oculto" id="var-cobertura-final">
-        <h3>Así queda: cada riesgo y quién lo cubre</h3>
-        <div class="cobertura" id="var-tabla-cobertura"></div>
-      </div>
-
-      <details class="tarjeta evidencia">
-        <summary>Vista técnica · evidencia</summary>
-        <pre class="desplazable" id="var-evidencia"></pre>
-      </details>
-    </div>
-  </section>
-
   <footer>
     Herramienta de apoyo local para la sustentación. Los cálculos los hace el mismo código del proyecto
     que produce las evidencias; esta página solo los muestra. No es parte de la entrega.
   </footer>
 </div>
 
+<script src="/estatico/guardar.js"></script>
 <script src="/estatico/explicacion.js"></script>
 <script src="/estatico/combinador.js"></script>
+<script src="/estatico/tipo_caso.js"></script>
 <script src="/estatico/app.js"></script>
-<script src="/estatico/variante.js"></script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+RESULTADOS - Variante 4: ramas que se cruzan
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:29
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/variante4 --salida pruebas/resultados_propios/variante4
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/variante4/simulado_cruces.json
+==============================================================================
+
+Caso: simulado_cruces
+  Versión: solución
+  Resultado: óptimo A=[1, 4, 5, 6] duración 37 -> 16 | heurística A=[1, 2, 4, 5] duración 22 (brecha 6) | mochila en una ruta: promete 12, el flujo dura 30
+  Tiempo: 0.000280 s

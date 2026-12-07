@@ -2,7 +2,7 @@
 
 /* Sección 2 del visor del voraz, pestaña "Armar una combinación": se encienden los ingredientes (esenciales, rareza,
    parejas) y se muestra el detalle de esa combinación: cómo decide, qué arregla, qué aporta cada ingrediente, qué se midió
-   y qué cuesta. Las cifras salen de `ablacion_detalle(3000, 2026)` (src/auditoria/enfoques/comparacion/ablacion.py):
+   y qué cuesta. Las cifras salen de `ablacion_detalle(3000, 2026)` (src/auditoria/base/enfoques/comparacion/ablacion.py):
    9.000 instancias pequeñas (n <= 12), comparadas con el mínimo real. Si cambia el experimento, hay que actualizarlas. */
 
 (function () {

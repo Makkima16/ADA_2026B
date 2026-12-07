@@ -4,9 +4,9 @@ import json
 
 import pytest
 
-from aceleracion.aceleracion import resolver
-from aceleracion.lectura import ErrorDeLectura, leer_casos, leer_instancia
-from aceleracion.verificacion import fuerza_bruta
+from aceleracion.base.aceleracion import resolver
+from aceleracion.base.lectura import ErrorDeLectura, leer_casos, leer_instancia
+from aceleracion.base.verificacion import fuerza_bruta
 
 
 def _caso(**cambios):

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Cuánto cuesta auditar? — Visor de la Variante 1</title>
+  <link rel="stylesheet" href="/estatico/estilos.css">
+  <link rel="stylesheet" href="/estatico/paralelo.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <div class="marca-titulo">
+      <div class="logo" aria-hidden="true"><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span></div>
+      <div>
+        <h1>¿Cuánto cuesta auditar?</h1>
+        <p class="subtitulo">Visor de la Variante 1 (auditoría ponderada por costo) · Análisis y Diseño de Algoritmos · Universidad de Caldas</p>
+      </div>
+    </div>
+    <div class="acciones-cab">
+      <nav class="selector-parte" aria-label="Cambiar de parte">
+        <a href="/">Inicio</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada" aria-current="page">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas">Gráficas</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
+      </nav>
+      <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
+    </div>
+  </header>
+
+  <!-- ============ 1. Cargar el caso ============ -->
+  <section class="panel" aria-labelledby="titulo-carga">
+    <div class="encabezado-seccion">
+      <span class="num-paso" aria-hidden="true">1</span>
+      <div>
+        <h2 id="titulo-carga">Cargar el caso</h2>
+        <p class="ayuda-corta">Qué riesgos revisa cada interacción y cuánto cuesta auditarla</p>
+      </div>
+    </div>
+    <label class="zona-archivo" id="zona-archivo" for="entrada-archivo">
+      <span class="zona-titulo">Elige o arrastra tu archivo aquí</span>
+      <span class="zona-ayuda">.json de la profesora o .txt con la línea <span class="mono"># costos:</span></span>
+      <input type="file" id="entrada-archivo" class="solo-lectores" accept=".json,.txt,application/json,text/plain">
+    </label>
+    <details class="plegable">
+      <summary>Ver o escribir el caso como texto</summary>
+      <textarea id="entrada-texto" spellcheck="false" aria-label="Caso como texto" placeholder="# costos: 6 6 4&#10;6 3&#10;1 2 3&#10;4 5 6&#10;1 2 4 5"></textarea>
+      <button class="btn primario" id="btn-texto" type="button">Analizar texto</button>
+    </details>
+    <p><button class="btn" type="button" id="btn-ejemplo">Abrir un ejemplo de tres interacciones</button></p>
+  </section>
+
+  <!-- ============ 2. Resultado ============ -->
+  <section id="panel-variante" aria-labelledby="titulo-variante">
+    <div class="encabezado-seccion">
+      <span class="num-paso verde" aria-hidden="true">2</span>
+      <div>
+        <h2 id="titulo-variante">Variante 1 · con costos: gastar lo menos posible</h2>
+        <p class="ayuda-corta">Cada interacción cuesta distinto. En cada paso se elige la que sale más barata por riesgo nuevo</p>
+      </div>
+    </div>
+
+    <div class="vacio" id="var-vacio">
+      <div class="vacio-titulo">Todavía no hay nada que mostrar</div>
+      <div class="vacio-texto">Carga un caso arriba. Aquí verás la variante con costos, paso a paso.</div>
+    </div>
+    <div class="tarjeta-grande oculto" id="var-sin-costos">
+      <div class="nf-titulo">Este caso no trae costos de auditoría</div>
+      <div>La variante ponderada necesita un costo por interacción. Los trae el JSON de la profesora (<span class="mono">variaciones_auditoria</span>), el campo <span class="mono">costo_auditoria</span> o una línea <span class="mono"># costos:</span> en el <span class="mono">.txt</span>. Sin costos no hay variante que mostrar.</div>
+    </div>
+    <div class="tarjeta-grande oculto" id="var-no-factible" role="alert">
+      <div class="nf-titulo">Este caso no tiene solución</div>
+      <div id="var-texto-no-factible"></div>
+    </div>
+
+    <div class="oculto" id="var-salida">
+      <div class="tarjeta" id="var-versiones">
+        <div class="barra-version">
+          <span class="rotulo">Versión</span>
+          <button class="btn-ing activo" type="button" data-version="completas">Solo completas</button>
+          <button class="btn-ing" type="button" data-version="parciales" id="btn-parciales">Con parciales</button>
+        </div>
+        <p class="nota" id="var-nota-version"></p>
+      </div>
+
+      <div class="resumen" id="var-tarjetas"></div>
+
+      <div class="tarjeta">
+        <div class="controles-var">
+          <button class="btn redondo" type="button" id="var-ant" aria-label="Paso anterior">‹</button>
+          <button class="btn reproducir" type="button" id="var-play">Reproducir</button>
+          <button class="btn redondo" type="button" id="var-sig" aria-label="Paso siguiente">›</button>
+          <input type="range" id="var-slider" min="0" max="0" value="0" aria-label="Paso">
+          <span class="contador-caso" id="var-contador"></span>
+        </div>
+        <div class="chips-categorias" id="var-categorias" aria-label="Riesgos: cubiertos, nuevos en este paso y pendientes"></div>
+        <ul class="leyenda" aria-label="Leyenda">
+          <li><span class="celda c-nuevo">+</span>se cubre en este paso</li>
+          <li><span class="celda c-cubierto"></span>ya cubierto</li>
+          <li><span class="celda c-pendiente">·</span>pendiente</li>
+        </ul>
+        <div id="var-paso"></div>
+        <div id="var-lista"></div>
+      </div>
+
+      <div class="tarjeta oculto" id="var-cobertura-final">
+        <h3>Así queda: cada riesgo y quién lo cubre</h3>
+        <div class="cobertura" id="var-tabla-cobertura"></div>
+      </div>
+
+      <details class="tarjeta evidencia">
+        <summary>Vista técnica · evidencia</summary>
+        <pre class="desplazable" id="var-evidencia"></pre>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    Herramienta de apoyo local para la sustentación. Los cálculos los hace el mismo código del proyecto; esta página solo los muestra.
+  </footer>
+</div>
+<script src="/estatico/guardar.js"></script>
+<script src="/estatico/tipo_caso.js"></script>
+<script src="/estatico/variante.js"></script>
+</body>
+</html>

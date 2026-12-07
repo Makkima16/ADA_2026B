@@ -15,11 +15,11 @@ NOMBRE_CASOS = "casos_temporales"
 NOMBRE_RESULTADOS = "resultados_temporales"
 CASOS_TEMPORALES = RAIZ / "pruebas" / NOMBRE_CASOS
 RESULTADOS_TEMPORALES = RAIZ / "pruebas" / NOMBRE_RESULTADOS
-EXTENSIONES_BORRABLES = (".json", ".txt", ".csv", ".md")
+EXTENSIONES_BORRABLES = (".json", ".txt", ".csv", ".md", ".zip")
 
 
 def vaciar(carpeta: Path) -> int:
-    """Borra los archivos sueltos (.json, .txt, .csv, .md) de una carpeta temporal. Devuelve cuántos borró.
+    """Borra los archivos sueltos (.json, .txt, .csv, .md, .zip) de una carpeta temporal. Devuelve cuántos borró.
 
     Se niega a tocar cualquier carpeta que no se llame `casos_temporales` o `resultados_temporales`.
     """

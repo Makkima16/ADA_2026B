@@ -1,9 +1,8 @@
 "use strict";
 
-/* Variante ponderada en /auditoria: cada interacción tiene un costo y el voraz elige, en cada paso, la opción que sale más
-   barata por riesgo nuevo. La página no calcula nada: pide al servidor (POST /api/auditoria/variante) lo que dan las funciones
-   del proyecto (`leer_opciones`, `resolver_caso_ponderado`, `depurar`) y lo muestra paso a paso.
-   Funciona con app.js: este usa `estado.caso` (el último caso analizado) y llama a `window.alAnalizar()` al terminar. */
+/* Variante 1 (/ponderada): cada interacción tiene un costo y el voraz elige, en cada paso, la opción que sale más barata
+   por riesgo nuevo. La página no calcula nada: pide al servidor (POST /api/auditoria/variante) lo que dan las funciones del
+   proyecto (`leer_opciones`, `resolver_caso_ponderado`, `depurar`) y lo muestra paso a paso. */
 
 (function () {
   const $ = (sel) => document.querySelector(sel);
@@ -12,55 +11,42 @@
   const dec = (x, d) => Number(x).toFixed(d).replace(".", ",");
   const plural = (n, uno, varios) => num(n) + " " + (n === 1 ? uno : varios);
 
-  const S = { vista: "voraz", datos: null, version: "completas", pos: 0, temporizador: null, pedido: 0 };
-  const params = new URLSearchParams(location.search);
-  let vistaInicial = params.get("modo") === "variante" ? "variante" : null;       // desde /aleatorios: «ver la variante paso a paso»
+  const S = { datos: null, version: "completas", pos: 0, temporizador: null, pedido: 0 };
+  const EJEMPLO = "# costos: 6 6 4\n6 3\n1 2 3\n4 5 6\n1 2 4 5\n";
 
   const cat = (c) => esc(S.datos && S.datos.ids_categoria ? S.datos.ids_categoria[c - 1] : c);
   const v = () => (S.datos ? (S.version === "parciales" && S.datos.parciales ? S.datos.parciales : S.datos.completas) : null);
 
-  // ------------------------------------------------------------------ vista: voraz normal o variante
-  function activarVista(nombre) {
-    S.vista = nombre;
-    document.querySelectorAll("#vista-selector .btn-voraz").forEach((b) => b.classList.toggle("activo", b.dataset.vista === nombre));
-    $("#panel-resultado").classList.toggle("oculto", nombre !== "voraz");
-    $("#panel-variante").classList.toggle("oculto", nombre !== "variante");
-    if (nombre !== "variante") detener();
-    if (nombre === "variante") { cargar(); $("#panel-variante").scrollIntoView({ behavior: "smooth", block: "start" }); }
-  }
-  window.vistaVariante = () => S.vista === "variante";
-  document.querySelectorAll("#vista-selector .btn-voraz").forEach((b) => b.addEventListener("click", () => activarVista(b.dataset.vista)));
-
-  // ------------------------------------------------------------------ carga desde el servidor
-  window.alAnalizar = function () {
-    S.datos = null;
+  // ------------------------------------------------------------------ carga del caso
+  async function cargar(texto, nombre) {
     detener();
-    if (vistaInicial) { const quiere = vistaInicial; vistaInicial = null; activarVista(quiere); return; }
-    if (S.vista === "variante") cargar();
-  };
-
-  async function cargar() {
-    if (typeof estado === "undefined" || !estado.caso) { mostrarVacio(); return; }
-    if (S.datos && S.datos.nombre !== undefined && S.datos.__texto === estado.caso.texto) { dibujar(); return; }
+    $("#entrada-texto").value = texto;
     const mio = ++S.pedido;
     let ok, datos;
     try {
-      const r = await fetch("/api/auditoria/variante", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texto: estado.caso.texto, nombre: estado.caso.nombre }) });
+      const r = await fetch("/api/auditoria/variante", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texto: texto, nombre: nombre }) });
       ok = r.ok; datos = await r.json();
     } catch (e) { ok = false; datos = { error: "No se pudo contactar el servidor local. ¿Sigue corriendo?" }; }
     if (mio !== S.pedido) return;                                                   // llegó tarde: ya se pidió otro caso
-    if (!ok) { mostrarVacio(datos.error || "Error desconocido del servidor."); return; }
-    datos.__texto = estado.caso.texto;
+    if (!ok) { S.datos = null; mostrarVacio(datos.error || "Error desconocido del servidor."); return; }
     S.datos = datos;
     S.version = "completas";
     S.pos = 0;
     dibujar();
+    $("#panel-variante").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function leerArchivo(archivo) {
+    if (!archivo) return;
+    const lector = new FileReader();
+    lector.onload = () => cargar(lector.result, archivo.name.replace(/\.(json|txt)$/i, ""));
+    lector.readAsText(archivo);
   }
 
   function mostrarVacio(mensaje) {
     ["#var-sin-costos", "#var-no-factible", "#var-salida"].forEach((id) => $(id).classList.add("oculto"));
     $("#var-vacio").classList.remove("oculto");
-    $("#var-vacio").querySelector(".vacio-texto").innerHTML = mensaje ? esc(mensaje) : "Carga un caso arriba y pulsa <strong>Analizar</strong>. Aquí verás la variante con costos, paso a paso.";
+    $("#var-vacio").querySelector(".vacio-texto").innerHTML = mensaje ? esc(mensaje) : "Carga un caso arriba. Aquí verás la variante con costos, paso a paso.";
   }
 
   // ------------------------------------------------------------------ dibujo
@@ -89,6 +75,15 @@
     fijar(Math.min(S.pos, x.pasos.length));
   }
 
+  /* Si otra opción cuesta lo mismo por riesgo nuevo, se dice: gana la primera de la lista (menor número). */
+  function empate(p) {
+    const otras = p.candidatas.filter((c) => c.opcion !== p.opcion && Math.abs(c.razon - p.razon) < 1e-9).map((c) => esc(c.opcion));
+    const total = " de las " + p.n_candidatas + " opciones que todavía aportan";
+    return otras.length
+      ? "empatada con " + otras.join(", ") + " como la más barata" + total + "; se elige " + esc(p.opcion) + " porque va primero en la lista"
+      : "la más barata" + total;
+  }
+
   function tarjetas(x) {
     const d = S.datos;
     const stat = (clave, grande, pie, destacada) => '<div class="stat' + (destacada ? " destacada" : "") + '"><span class="clave">' + clave + '</span><span class="grande">' + grande + '</span><span class="pie">' + pie + "</span></div>";
@@ -96,18 +91,26 @@
     const razon = x.optimo_costo ? x.costo_real / x.optimo_costo : null;
     let t = stat("Costo total a pagar", num(x.costo_real), "auditando " + x.conservadas.map(esc).join(", "), true);
     t += x.optimo_costo !== null && x.optimo_costo !== undefined
-      ? statTexto("Mínimo real", num(x.optimo_costo), "por " + esc(x.optimo_metodo) + " · el voraz pagó " + dec(razon, 2) + " veces el mínimo")
+      ? statTexto("Mínimo real", num(x.optimo_costo), "comprobado por " + esc(String(x.optimo_metodo || "fuerza bruta").replace("categorías", "riesgos")) + " · el voraz pagó " + dec(razon, 2) + " veces el mínimo")
       : statTexto("Mínimo real", "no calculado", "hay más de 12 opciones y más de 16 riesgos");
-    t += statTexto("Garantía teórica", "H(d) ≈ " + dec(x.cota, 2), "nunca paga más de " + dec(x.cota, 2) + " veces el mínimo (Chvátal, 1979)");
+    t += statTexto("Peor caso asegurado", "Nunca más de " + dec(x.cota, 2) + " veces el mínimo", "garantía teórica H(d) (Chvátal, 1979)");
     if (d.parte2) {
-      t += statTexto("Contra el voraz normal (Parte 2)", num(d.parte2.costo) + " <small>" + (d.parte2.costo > x.costo_real ? "→ " + num(x.costo_real) : "") + "</small>",
-        "el conjunto del voraz normal (" + d.parte2.tamano + " interacciones) costaría " + num(d.parte2.costo) + " con estos costos");
+      const interTxt = d.parte2.tamano === 1 ? " interacción" : " interacciones";
+      const comparo = d.parte2.costo > x.costo_real
+        ? "Con la regla de la Parte 2: " + num(d.parte2.costo) + ". Con esta: " + num(x.costo_real)
+        : d.parte2.costo < x.costo_real
+          ? "En este caso la otra regla salió más barata: " + num(d.parte2.costo) + " frente a " + num(x.costo_real)
+          : "Las dos reglas cuestan lo mismo: " + num(x.costo_real);
+      t += statTexto("Contra el voraz normal (Parte 2)", comparo,
+        "el conjunto del voraz normal (" + d.parte2.tamano + interTxt + ") cuesta " + num(d.parte2.costo) + " con estos costos");
     }
     if (S.version === "parciales" && d.completas.factible) {
       const dif = d.completas.costo_real - x.costo_real;
-      t += stat("Contra solo completas", dif > 0 ? "−" + num(dif) : (dif < 0 ? "+" + num(-dif) : "igual"), "solo completas paga " + num(d.completas.costo_real) + (x.descartadas.length ? " · se depuró " + x.descartadas.map(esc).join(", ") + " (parcial y completa de la misma interacción)" : ""));
+      t += stat("Contra solo completas", dif > 0 ? "Ahorra " + num(dif) : (dif < 0 ? "Paga " + num(-dif) + " más" : "Igual"), "solo completas paga " + num(d.completas.costo_real) + (x.descartadas.length ? " · no se cobra " + x.descartadas.map(esc).join(", ") + ": ya se paga la auditoría completa de esa misma interacción" : ""));
     }
-    $("#var-tarjetas").innerHTML = t;
+    const respuesta = "<b>Respuesta:</b> para revisar todos los riesgos se paga <b>" + num(x.costo_real) + "</b>." +
+      (!razon ? "" : razon <= 1 ? " No se puede pagar menos." : " Lo mínimo posible era " + num(x.optimo_costo) + ".");
+    $("#var-tarjetas").innerHTML = '<p class="respuesta">' + respuesta + "</p>" + t;
   }
 
   function fijar(pos) {
@@ -130,12 +133,12 @@
     // explicación del paso actual
     if (S.pos === 0) {
       $("#var-paso").innerHTML = '<div class="paso-var"><h4>Antes de empezar</h4><p>Hay ' + plural(r, "riesgo", "riesgos") + " por cubrir y " + plural(x.n_opciones, "opción", "opciones") +
-        " para auditar, cada una con su costo. Pulsa <b>›</b> o <b>Reproducir</b> para ver qué elige el voraz en cada paso.</p></div>";
+        " para auditar, cada una con su costo. Pulsa <b>›</b> o <b>Reproducir</b> para ver, paso a paso, qué elige el voraz y así gastar lo menos posible.</p></div>";
     } else {
       const p = x.pasos[S.pos - 1];
       const mejores = p.candidatas.map((c, i) => "<tr" + (i === 0 ? ' class="fila-elegida"' : "") + "><td>" + esc(c.opcion) + '</td><td class="num">' + num(c.costo) + '</td><td class="num">' + c.nuevas + '</td><td class="num"><b>' + dec(c.razon, 2) + "</b></td></tr>").join("");
       $("#var-paso").innerHTML = '<div class="paso-var"><h4>Paso ' + S.pos + ": elige " + esc(p.opcion) + "</h4>" +
-        "<p>Cuesta <b>" + num(p.costo) + "</b> y cubre <b>" + plural(p.nuevas.length, "riesgo nuevo", "riesgos nuevos") + " (" + p.nuevas.map(cat).join(", ") + ")</b>: <b>" + dec(p.razon, 2) + "</b> por riesgo nuevo, la más barata de las " + p.n_candidatas + " opciones que todavía aportan." +
+        "<p>Cuesta <b>" + num(p.costo) + "</b> y cubre <b>" + plural(p.nuevas.length, "riesgo nuevo", "riesgos nuevos") + " (" + p.nuevas.map(cat).join(", ") + ")</b>: <b>" + dec(p.razon, 2) + "</b> por riesgo nuevo, " + empate(p) + "." +
         " Llevas gastado <b>" + num(p.acumulado) + "</b>" + (p.faltan.length ? " y faltan " + plural(p.faltan.length, "riesgo", "riesgos") + "." : " y ya no falta ningún riesgo.") + "</p>" +
         '<div style="overflow-x:auto"><table class="tabla-cmp tabla-pruebas"><thead><tr><th>Mejores opciones en este paso</th><th class="num">Costo</th><th class="num">Riesgos nuevos</th><th class="num">Costo por riesgo nuevo</th></tr></thead><tbody>' + mejores + "</tbody></table></div></div>";
     }
@@ -168,8 +171,18 @@
     detener(); S.version = b.dataset.version; S.pos = 0; dibujar();
   }));
   document.addEventListener("keydown", (e) => {
-    if (S.vista !== "variante" || !v() || !v().factible || ["TEXTAREA", "INPUT", "SELECT"].includes(e.target.tagName)) return;
+    if (!v() || !v().factible || ["TEXTAREA", "INPUT", "SELECT"].includes(e.target.tagName)) return;
     if (e.key === "ArrowLeft") { detener(); fijar(S.pos - 1); }
     if (e.key === "ArrowRight") { detener(); fijar(S.pos + 1); }
   });
+  $("#entrada-archivo").addEventListener("change", (e) => { leerArchivo(e.target.files[0]); e.target.value = ""; });
+  const zona = $("#zona-archivo");
+  zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("arrastrando"); });
+  zona.addEventListener("dragleave", () => zona.classList.remove("arrastrando"));
+  zona.addEventListener("drop", (e) => { e.preventDefault(); zona.classList.remove("arrastrando"); leerArchivo(e.dataTransfer.files[0]); });
+  $("#btn-texto").addEventListener("click", () => cargar($("#entrada-texto").value, "caso_texto"));
+  $("#btn-ejemplo").addEventListener("click", () => cargar(EJEMPLO, "ejemplo"));
+  const direccion = $("#direccion");
+  if (direccion) direccion.textContent = location.host || "127.0.0.1";
+  TipoCaso.casoDeLaDireccion(cargar, mostrarVacio);
 })();

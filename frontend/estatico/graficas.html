@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Los tiempos cumplen la teoría? — Gráficas del proyecto</title>
+  <link rel="stylesheet" href="/estatico/estilos.css">
+  <link rel="stylesheet" href="/estatico/graficas.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <div class="marca-titulo">
+      <div class="logo" aria-hidden="true"><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span></div>
+      <div>
+        <h1>¿Los tiempos cumplen la teoría?</h1>
+        <p class="subtitulo">Lo medido contra lo que dice la complejidad · Análisis y Diseño de Algoritmos · Universidad de Caldas</p>
+      </div>
+    </div>
+    <div class="acciones-cab">
+      <nav class="selector-parte" aria-label="Cambiar de parte">
+        <a href="/">Inicio</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas" aria-current="page">Gráficas</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
+      </nav>
+      <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="titulo-graficas">
+    <div class="encabezado-seccion">
+      <span class="num-paso" aria-hidden="true">1</span>
+      <div>
+        <h2 id="titulo-graficas">Las gráficas del proyecto, en un solo lugar</h2>
+        <p class="ayuda-corta">Cada gráfica compara el tiempo medido con la curva teórica; nada se recalcula aquí, solo se lee lo ya medido</p>
+      </div>
+    </div>
+    <div class="intro-explicacion">
+      <p><strong>¿Cómo leer las gráficas de tiempo?</strong> En el panel de arriba, la línea con puntos es el <b>tiempo medido</b>
+        y la línea discontinua es lo que <b>predice la teoría</b>. En el panel de abajo se divide el tiempo medido entre lo que
+        predice la teoría: si la teoría se cumple, esa línea de abajo se ve plana.</p>
+      <details class="plegable"><summary>Detalles técnicos: cómo se ajusta la curva y de dónde salen los datos</summary>
+        <p>La curva discontinua es el valor teórico multiplicado por la <b>mediana de los cocientes tiempo ÷ valor teórico</b>:
+        así la constante se ajusta a los datos.</p>
+        <p class="nota">Los datos vienen de <span class="mono">resultados/mediciones/</span> y <span class="mono">pruebas/resultados_propios/</span>,
+        generados por los scripts <span class="mono">experimento_graficas.py</span> de cada parte. Si falta un archivo, la gráfica
+        dice cómo generarlo.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="titulo-selector">
+    <div class="encabezado-seccion">
+      <span class="num-paso verde" aria-hidden="true">2</span>
+      <div>
+        <h2 id="titulo-selector">Elegir qué mirar</h2>
+        <p class="ayuda-corta">Parte 1, Parte 2 y las cuatro variantes, cada una con sus gráficas</p>
+      </div>
+    </div>
+    <div class="sel-parte" role="group" aria-label="Elegir la parte a mostrar" id="sel-parte"></div>
+  </section>
+
+  <section id="seccion" aria-live="polite" class="columna-graficas"></section>
+
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <footer>
+    Herramienta de apoyo local para la sustentación. Esta página solo lee los archivos ya generados: no mide ni recalcula ningún algoritmo.
+  </footer>
+</div>
+<script src="/estatico/graficas.js"></script>
+</body>
+</html>

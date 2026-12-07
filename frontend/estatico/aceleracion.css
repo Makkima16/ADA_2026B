@@ -47,6 +47,9 @@
 }
 .tcelda.c-pendiente { cursor: default; }
 .c-igual { background: var(--primario-suave); color: var(--texto-2); }
+/* Borde distinto al de «calculada antes»: no solo el color las diferencia. */
+.tcelda.c-nuevo, .leyenda .celda.c-nuevo { box-shadow: 0 3px 8px rgba(var(--sa), .35), inset 0 0 0 2px var(--acento-tinta); }
+.c-mejoro, .leyenda .celda.c-mejoro { background: var(--acento-suave); color: var(--texto); box-shadow: inset 0 0 0 2px var(--acento); }
 .c-camino { background: var(--primario); color: #fff; }
 .tcelda.c-ahora { background: var(--primario); color: #fff; box-shadow: 0 0 0 3px var(--acento-tinta); }
 .tcelda.c-destino { box-shadow: inset 0 0 0 2.5px var(--primario); }
@@ -55,7 +58,7 @@
 .leyenda .celda.c-igual, .leyenda .celda.c-camino { box-shadow: none; }
 
 /* ---------------- la cadena de etapas ---------------- */
-.cadena { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; max-height: 360px; overflow: auto; padding: 4px; }
+.cadena { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; max-height: 560px; overflow: auto; padding: 4px; }
 .eta {
   display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 14px; min-width: 0;
   border: 2px solid transparent; font-size: 13px; color: var(--texto-2);
@@ -65,7 +68,7 @@
 .eta.pend { background: #fff; border: 2px dashed var(--punteado); }
 .eta.acel { background: var(--acento); color: var(--acento-tinta); box-shadow: 0 3px 8px rgba(var(--sa), .35); }
 .eta.acel b { color: var(--acento-tinta); }
-.eta.noacel { background: repeating-linear-gradient(135deg, var(--raya-1) 0 5px, var(--raya-2) 5px 10px); }
+.eta.noacel, .leyenda .celda.c-noacel { background: var(--panel-2); border: 2px solid var(--borde); }
 .eta.ahora { border-color: var(--tinta-int); box-shadow: 0 0 0 3px var(--acento); }
 
 .nota-final { font-size: 16px; color: var(--exito-texto); }

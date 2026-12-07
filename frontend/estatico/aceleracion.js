@@ -18,6 +18,7 @@ const estado = {
   temporizador: null,
   archivo: null,      // { nombre, completo, texto } del archivo elegido en "Subir archivo"
   ultimo: null,       // { texto, nombre } del último caso analizado (para cambiar de enfoque sin volver a cargarlo)
+  flujoNoCadena: false, // el caso tiene etapas en paralelo: esta página lo calcula como si fueran una detrás de otra
 };
 
 /* ------------------------- utilidades ---------------------------------- */
@@ -173,9 +174,60 @@ function normalizar(datos) {
   return datos;
 }
 
+function soloConjunto(tipo) {
+  return Boolean(tipo && tipo.conjunto && !tipo.aceleracion);
+}
+
+function avisarSoloConjunto(texto, nombre) {
+  /* Solo trae el presupuesto conjunto (Variante 2): la Parte 1 no aplica, así que no se manda el pedido
+     y se retira el resultado del caso anterior. */
+  detenerReproduccion();
+  $("#salida").classList.add("oculto");
+  $("#vacio").classList.remove("oculto");
+  TipoCaso.guardarCasoEnSesion(texto, nombre);
+  TipoCaso.aviso("#avisos-tipo", {
+    texto: "Este caso usa un solo presupuesto para auditar y acelerar (Variante 2).",
+    href: "/conjunto?caso=sesion",
+    enlace: "Ábrelo en «Un presupuesto para todo»",
+    detalle: "El archivo trae parametros.presupuesto_conjunto_aceleracion_y_auditoria y no trae " +
+      "parametros.presupuesto_aceleracion_B; esta página resuelve la Parte 1, que necesita este último.",
+  });
+  $("#panel-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 async function analizar(texto, nombre) {
   /* Caso nuevo: se resuelve con el enfoque recomendado y se muestra igual arriba y en la simulación. */
   ocultarError();
+  TipoCaso.limpiarAvisos("#avisos-tipo");
+  const tipo = TipoCaso.detectar(texto);
+  estado.flujoNoCadena = Boolean(tipo && tipo.flujoNoCadena);
+  if (soloConjunto(tipo)) {
+    avisarSoloConjunto(texto, nombre);
+    return;
+  }
+  if (tipo && tipo.flujoNoCadena) {
+    /* Hay etapas en paralelo: la Parte 1 las trata como una cadena, así que las cifras no describen el flujo. */
+    TipoCaso.guardarCasoEnSesion(texto, nombre);
+    TipoCaso.aviso("#avisos-tipo", {
+      texto: "Este archivo tiene etapas en paralelo. Aquí se calculan como si fueran una detrás de otra, así que estas cifras no describen su flujo.",
+      href: "/paralelo?caso=sesion",
+      enlace: "Verlo en la página de etapas en paralelo",
+    });
+  }
+  if (tipo && tipo.ponderada) {
+    /* Caso de auditoría con costos (Variante 1): además de los avisos, se puede abrir en la Parte 2. */
+    TipoCaso.guardarCasoEnSesion(texto, nombre);
+    TipoCaso.aviso("#avisos-tipo", {
+      texto: "Este caso es de auditoría con costos.",
+      href: "/auditoria?caso=sesion",
+      enlace: "Ábrelo en «¿Qué conviene auditar?»",
+    });
+  }
+  if (tipo && tipo.aceleracion && Number(tipo.B) === 0) {
+    TipoCaso.aviso("#avisos-tipo", {
+      texto: "El presupuesto es 0: no se puede acelerar ninguna etapa.",
+    });
+  }
   const { ok, datos } = await pedir("/api/aceleracion/resolver", texto, nombre, "auto");
   if (!ok) {
     mostrarError(datos.error || "Error desconocido del servidor.");
@@ -192,7 +244,6 @@ async function analizar(texto, nombre) {
   estado.celda = null;
   dibujarSalida();
   $("#panel-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
-  reproducir();
 }
 
 async function obtener(enfoque) {
@@ -226,7 +277,6 @@ async function cambiarEnfoqueSim(enfoque) {
   estado.pos = 0;
   estado.celda = null;
   dibujarSim();
-  reproducir();
 }
 
 function mostrarError(mensaje) {
@@ -244,6 +294,10 @@ async function previsualizar(texto, nombre) {
   /* Pide al servidor que lea el caso con el lector del proyecto (sin resolverlo). */
   $("#vista-previa").classList.add("oculto");
   $("#btn-analizar-archivo").disabled = true;
+  if (soloConjunto(TipoCaso.detectar(texto))) {
+    avisarSoloConjunto(texto, nombre);
+    return;
+  }
   const { ok, datos } = await pedir("/api/aceleracion/previsualizar", texto, nombre);
   if (!ok) {
     mostrarError(datos.error || "Error desconocido del servidor.");
@@ -283,6 +337,9 @@ function dibujarVistaPrevia(info) {
   if (sumaC <= B) {
     avisos += '<div class="aviso ambar" role="status">' + ICONO_ALERTA + "<span><strong>El presupuesto alcanza para acelerarlo todo</strong> (costo total " +
       num(sumaC) + " ≤ B = " + num(B) + "). No hay nada que elegir.</span></div>";
+  } else if (Number(B) === 0) {
+    avisos += '<div class="aviso ambar" role="status">' + ICONO_ALERTA +
+      "<span><strong>El presupuesto es 0: no se puede acelerar ninguna etapa.</strong></span></div>";
   } else {
     avisos += '<div class="aviso ok">' + ICONO_OK + "<span>Acelerarlo todo costaría <strong>" + num(sumaC) +
       "</strong> y solo hay B = <strong>" + num(B) + "</strong>: hay que elegir qué etapas acelerar.</span></div>";
@@ -296,6 +353,8 @@ function dibujarVistaPrevia(info) {
       (sinAhorro.length === 1 ? " no ahorra" : " no ahorran") + " nada</strong> al acelerarse: no conviene.</span></div>";
   }
   avisos += avisoTablas(info);
+  if (n > 12) avisos += '<div class="aviso ambar" role="status">' + ICONO_ALERTA +
+    "<span>Hay " + n + " etapas: desliza dentro de las listas de la derecha para ver más.</span></div>";
   $("#vp-avisos").innerHTML = avisos;
 
   $("#vp-etapas").innerHTML = todas.map((i) =>
@@ -364,9 +423,10 @@ function dibujarSelectorEnfoque(res) {
   $("#nota-tabla").textContent = columnas;
   $("#nota-enfoque").innerHTML = res.enfoque === "valor"
     ? "<b>Por valor.</b> La tabla se indexa por el <i>ahorro</i> v: cada celda guarda el <b>menor costo</b> para lograr exactamente ese ahorro. " +
-      "Al final se toma el mayor ahorro cuyo costo cabe en B. Cuesta Θ(n·D), con D = Σ ahorros: no depende de B, así que sirve cuando B es muy grande."
-    : "<b>Por presupuesto.</b> La tabla se indexa por el <i>presupuesto</i> b: cada celda guarda el <b>mayor ahorro</b> posible gastando a lo sumo b. " +
-      "Cuesta Θ(n·B): sirve cuando B es moderado.";
+      "Al final se toma el mayor ahorro cuyo costo cabe en B." +
+      '<details class="plegable"><summary>Costo teórico (opcional)</summary>Cuesta Θ(n·D), con D = Σ ahorros: no depende de B, así que sirve cuando B es muy grande.</details>'
+    : "<b>Por presupuesto.</b> La tabla se indexa por el <i>presupuesto</i> b: cada celda guarda el <b>mayor ahorro</b> posible gastando a lo sumo b." +
+      '<details class="plegable"><summary>Costo teórico (opcional)</summary>Cuesta Θ(n·B): sirve cuando B es moderado.</details>';
 }
 
 function memoriaTabla(celdas) {
@@ -382,7 +442,12 @@ function dibujarResumen(res) {
   const pieComprobacion = fb
     ? (fb.ahorro === res.ahorro ? "coincide con la fuerza bruta" : "NO coincide con la fuerza bruta (ahorro " + fb.ahorro + ")")
     : "la fuerza bruta solo se corre con n ≤ 12";
-  $("#resumen").innerHTML =
+  const prefijo = estado.flujoNoCadena ? "Si las etapas fueran una detrás de otra: " : "";
+  const respuesta = k
+    ? prefijo + "<b>Respuesta:</b> conviene acelerar " + k + (k === 1 ? " etapa" : " etapas") + ". Con " + num(res.costo) + " de " + num(res.B) +
+      " de presupuesto, la cadena pasa de durar " + num(res.duracion_original) + " a " + num(res.duracion_final) + "."
+    : prefijo + "<b>Respuesta:</b> con este presupuesto no conviene acelerar ninguna etapa: la cadena sigue durando " + num(res.duracion_original) + ".";
+  $("#resumen").innerHTML = '<p class="respuesta">' + respuesta + "</p>" +
     '<div class="stat destacada"><span class="clave">Etapas aceleradas</span><span class="grande">' + k +
     " <small>de " + res.n + '</small></span><span class="pie">' + (k ? ids : "ninguna") + "</span></div>" +
     '<div class="stat"><span class="clave">Presupuesto usado</span><span class="grande">' + num(res.costo) +
@@ -391,8 +456,8 @@ function dibujarResumen(res) {
     '</span><span class="pie">es el máximo posible con ese presupuesto</span></div>' +
     '<div class="stat"><span class="clave">Duración final de la cadena</span><span class="grande">' + num(res.duracion_final) +
     '</span><span class="pie">antes: ' + num(res.duracion_original) + "</span></div>" +
-    '<div class="stat"><span class="clave">Lo que tardó la DP</span><span class="medio">' + msTexto(res.tiempo_s) +
-    '</span><span class="pie">solo el algoritmo</span></div>' +
+    '<div class="stat"><span class="clave">Tiempo de cálculo</span><span class="medio">' + msTexto(res.tiempo_s) +
+    '</span><span class="pie">lo que tardó la programación dinámica</span></div>' +
     '<div class="stat"><span class="clave">Celdas de la tabla</span><span class="grande">' + num(res.celdas) +
     '</span><span class="pie">' + num(res.n + 1) + " filas × " + num(anchoTabla(res) + 1) + " columnas (" +
     (res.enfoque === "valor" ? "por valor" : "por presupuesto") + ") · ≈ " + memoriaTabla(res.celdas) +
@@ -416,13 +481,13 @@ function dibujarCosto(res) {
   const letra = valor ? "D" : "B";
   const quien = valor ? "ahorro máximo posible D = Σ d_i = " + num(D) : "presupuesto B = " + num(B);
   $("#tarjeta-costo").innerHTML =
-    "<h3>Costo total</h3>" +
+    '<details class="cuentas"><summary>Cuentas técnicas: cuánto cuesta calcular esta respuesta</summary>' +
     '<div class="cols-costo">' +
     '<div class="bloque-costo"><h4>Costo de la solución</h4>' +
     '<p class="ecuacion">Σ costos = ' + lista(res.c) + num(sumaC) + " ≤ B = " + num(B) + "</p>" +
     '<p class="ecuacion">Σ ahorros = ' + lista(res.d) + num(sumaD) + "</p>" +
     '<p class="ecuacion">Duración final = ' + num(res.duracion_original) + " − " + num(sumaD) + " = " + num(res.duracion_final) + "</p>" +
-    "<p>Se acelera lo que más ahorra sin pasarse del presupuesto: ese es el trabajo del algoritmo.</p></div>" +
+    "<p>Se acelera el grupo de etapas que, sumado, más tiempo ahorra sin pasarse del presupuesto. No son necesariamente las que más ahorran por separado.</p></div>" +
     '<div class="bloque-costo"><h4>Costo del algoritmo (' + (valor ? "por valor" : "por presupuesto") + ") con los números del caso</h4>" +
     '<p class="ecuacion">celdas de la tabla = (n+1)·(' + letra + "+1) = " + num(n + 1) + " · " + num(ancho + 1) + " = " + num(res.celdas) + "</p>" +
     '<p class="ecuacion">cálculos de celda = n·(' + letra + "+1) = " + num(calculos) + "</p>" +
@@ -432,7 +497,7 @@ function dibujarCosto(res) {
     " bits. Con 10 bits más, la tabla sería unas 1.024 veces más grande.</p>" +
     "<p><b>Contra la otra tabla:</b> por presupuesto tendría " + num(res.celdas_presupuesto) + " celdas y por valor " + num(res.celdas_valor) +
     ". Entre las dos se paga Θ(n·mín(B, D)) (" + quien + ").</p></div>" +
-    "</div>";
+    "</div></details>";
 }
 
 function dibujarFuerzaBruta(res) {
@@ -507,16 +572,17 @@ function dibujarPaso(f) {
   if (f.fase === "inicio") {
     if (res.tabla && !valor) {
       frase = "Empezamos con la fila 0: con <strong>0 etapas</strong> no se puede acelerar nada, así que el ahorro es 0 con cualquier presupuesto.";
-      expl = "<p>La tabla tiene una fila por etapa (de 0 a " + res.n + ") y una columna por presupuesto (de 0 a " + num(res.B) + "). " +
+      expl = '<p class="pista">Para cada presupuesto se compara: no acelerar esta etapa, o acelerarla y usar lo que sobra. ' +
+        "Primero se llena la tabla, fila por fila; después se recorre hacia atrás para saber qué etapas se aceleraron.</p>" +
+        "<p>La tabla tiene una fila por etapa (de 0 a " + res.n + ") y una columna por presupuesto (de 0 a " + num(res.B) + "). " +
         "Cada celda guarda el <b>mayor ahorro posible</b> usando solo las primeras etapas y gastando a lo sumo ese presupuesto.</p>" +
-        '<p class="formula">' + FORMULA_P + "</p>" +
-        '<p class="pista">Primero se llena la tabla, fila por fila; después se recorre hacia atrás para saber qué etapas se aceleraron.</p>';
+        '<details class="plegable"><summary>Ver la fórmula (opcional)</summary><p class="formula">' + FORMULA_P + "</p></details>";
     } else if (res.tabla) {
       frase = "Empezamos con la fila 0: con <strong>0 etapas</strong> solo se logra el ahorro 0, y cuesta 0. Cualquier otro ahorro es imposible (∞).";
       expl = "<p>La tabla tiene una fila por etapa (de 0 a " + res.n + ") y una columna por ahorro (de 0 a " + num(res.D) + "). " +
         "Cada celda guarda el <b>menor costo</b> para lograr exactamente ese ahorro con las primeras etapas; ∞ si no se puede o si pasa de B = " + num(res.B) + ".</p>" +
-        '<p class="formula">' + FORMULA_V + "</p>" +
-        '<p class="pista">Primero se llena la tabla; después se toma el mayor ahorro cuyo costo cabe en B y se recorre hacia atrás.</p>';
+        '<p class="pista">Primero se llena la tabla; después se toma el mayor ahorro cuyo costo cabe en B y se recorre hacia atrás.</p>' +
+        '<details class="plegable"><summary>Ver la fórmula (opcional)</summary><p class="formula">' + FORMULA_V + "</p></details>";
     } else {
       frase = "La tabla es demasiado grande para dibujarla, pero el algoritmo sí la calculó. Aquí se ve la <strong>reconstrucción</strong>.";
       expl = "<p>La tabla tiene " + num(res.celdas) + " celdas. Para no saturar la página solo se muestran las decisiones, " +
@@ -542,14 +608,17 @@ function dibujarPaso(f) {
     frase = "Llenamos la fila de " + elegida(i) + ": dura <strong>" + t + "</strong>, cuesta <strong>" + c +
       "</strong> acelerarla y ahorra <strong>" + d + "</strong>.";
     if (valor) {
-      expl = '<p class="formula">C[' + i + "][v] = mín( C[" + (i - 1) + "][v] , " + c + " + C[" + (i - 1) + "][v−" + d + "] )</p>" +
-        "<p>En cada una de las " + num(W + 1) + " celdas se pregunta: ¿cuál es el menor costo para lograr <i>exactamente</i> este ahorro?</p><ul>" +
+      expl = '<details class="plegable"><summary>Ver la fórmula (opcional)</summary><p class="formula">C[' + i + "][v] = mín( C[" + (i - 1) + "][v] , " + c + " + C[" + (i - 1) + "][v−" + d + "] )</p></details>" +
+        "<p>En " + (W + 1 === 1 ? "la única celda" : "cada una de las " + num(W + 1) + " celdas") +
+        " se pregunta: ¿cuál es el menor costo para lograr <i>exactamente</i> este ahorro?</p><ul>" +
         "<li><b>" + num(aparte) + "</b> celdas: este ahorro es menor que lo que ahorra la etapa (" + d + ") → no se puede usar; se copia lo de arriba.</li>" +
         "<li><b>" + num(igual) + "</b> celdas: se puede usar, pero no sale más barato (o pasa de B) → igual que arriba.</li>" +
         "<li><b>" + num(mejora) + "</b> celdas: acelerarla logra ese ahorro más barato, o lo hace posible → celda verde.</li></ul>";
     } else {
-      expl = '<p class="formula">DP[' + i + "][b] = máx( DP[" + (i - 1) + "][b] , " + d + " + DP[" + (i - 1) + "][b−" + c + "] )</p>" +
-        "<p>En cada una de las " + num(W + 1) + " celdas se pregunta lo mismo: ¿conviene acelerar esta etapa?</p><ul>" +
+      expl = '<p class="pista">Para cada presupuesto se compara: no acelerar esta etapa, o acelerarla y usar lo que sobra.</p>' +
+        '<details class="plegable"><summary>Ver la fórmula (opcional)</summary><p class="formula">DP[' + i + "][b] = máx( DP[" + (i - 1) + "][b] , " + d + " + DP[" + (i - 1) + "][b−" + c + "] )</p></details>" +
+        "<p>En " + (W + 1 === 1 ? "la única celda" : "cada una de las " + num(W + 1) + " celdas") +
+        " se pregunta lo mismo: ¿conviene acelerar esta etapa?</p><ul>" +
         "<li><b>" + num(aparte) + "</b> celdas: no cabe (cuesta " + c + " y hay menos) → se copia lo de arriba.</li>" +
         "<li><b>" + num(igual) + "</b> celdas: cabe, pero acelerarla no mejora el ahorro → igual que arriba.</li>" +
         "<li><b>" + num(mejora) + "</b> celdas: acelerarla ahorra más → celda verde.</li></ul>";
@@ -717,10 +786,9 @@ function dibujarTabla(f, centrar) {
       else {
         txt = fmt(T[i][b]);
         if (T[i][b] === Infinity) cls0 = " inf";
-        const mejora = actual && (valor ? T[i][b] < T[i - 1][b] : T[i][b] > T[i - 1][b]);
-        if (mejora) cls = "c-nuevo";
-        else if (actual) cls = "c-igual";
-        else cls = "c-cubierto";
+        const mejora = i > 0 && (valor ? T[i][b] < T[i - 1][b] : T[i][b] > T[i - 1][b]);
+        if (actual) cls = mejora ? "c-nuevo" : "c-igual";
+        else cls = mejora ? "c-mejoro" : "c-cubierto";
       }
       if (camino.has(clave)) cls += " c-camino";
       if (clave === ahora) cls += " c-ahora";
@@ -755,7 +823,7 @@ function dibujarCadena(f) {
     let cls = "pend", extra = "";
     if (decididas.has(i)) {
       cls = decididas.get(i) ? "acel" : "noacel";
-      if (decididas.get(i)) extra = '<span class="linea">pasa a durar <b>' + (t - d) + "</b></span>";
+      extra = decididas.get(i) ? '<span class="linea">se acelera: pasa a durar <b>' + (t - d) + "</b></span>" : '<span class="linea">no se acelera</span>';
     }
     html += '<div class="eta ' + cls + (i === ahora ? " ahora" : "") + '"><b>' + nombreEtapa(i) + "</b>" +
       '<span class="linea">dura ' + t + "</span>" +
@@ -769,10 +837,13 @@ function dibujarSolucion() {
   $("#tabla-solucion").innerHTML = res.aceleradas.map((i) =>
     '<div class="par-cobertura"><span class="e">' + nombreEtapa(i) + '</span><span class="m">cuesta ' + res.c[i - 1] +
     " · ahorra " + res.d[i - 1] + "</span></div>").join("");
-  $("#nota-solucion").textContent = res.aceleradas.length
+  const cierre = res.aceleradas.length
+    ? "Recorrido terminado: quedan elegidas " + res.aceleradas.map((i) => nombreEtapa(i)).join(", ") + "."
+    : "Recorrido terminado: ninguna etapa quedó elegida.";
+  $("#nota-solucion").textContent = cierre + " " + (res.aceleradas.length
     ? "Se gastan " + num(res.costo) + " de " + num(res.B) + " y se ahorran " + num(res.ahorro) + ": la cadena pasa de durar " +
       num(res.duracion_original) + " a durar " + num(res.duracion_final) + "."
-    : "Ninguna etapa se acelera: con este presupuesto no hay ninguna que cuadre, y la cadena sigue durando " + num(res.duracion_original) + ".";
+    : "Con este presupuesto no hay ninguna etapa que cuadre, y la cadena sigue durando " + num(res.duracion_original) + ".");
 }
 
 /* ------------------------------ controles ------------------------------ */
@@ -816,6 +887,7 @@ function activarTab(nombre) {
 function elegirArchivo(archivo) {
   /* Lee el archivo en el navegador; el análisis lo hace el servidor con el lector del proyecto. */
   ocultarError();
+  TipoCaso.limpiarAvisos("#avisos-tipo");
   if (!archivo) return;
   if (!/\.json$/i.test(archivo.name)) {
     mostrarError("El archivo debe ser .json.");
@@ -939,6 +1011,12 @@ generarFilas();
 (function cargarCasoDeLasPruebasAleatorias() {
   const nombre = new URLSearchParams(location.search).get("caso");
   if (!nombre) return;
+  /* ?caso=sesion: el caso viene guardado en sessionStorage por otra página del visor. */
+  if (nombre === "sesion") {
+    const guardado = TipoCaso.casoDeSesion();
+    if (guardado) analizar(guardado.texto, guardado.nombre);
+    return;
+  }
   fetch("/api/aleatorios/caso?nombre=" + encodeURIComponent(nombre))
     .then((r) => r.json().then((d) => ({ ok: r.ok, d: d })))
     .then(({ ok, d }) => {

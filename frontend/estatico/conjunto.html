@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un presupuesto para todo — Visor de la Variante 2</title>
+  <link rel="stylesheet" href="/estatico/estilos.css">
+  <link rel="stylesheet" href="/estatico/conjunto.css">
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <div class="marca-titulo">
+      <div class="logo" aria-hidden="true"><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span></div>
+      <div>
+        <h1>Un presupuesto para todo: auditar y acelerar</h1>
+        <p class="subtitulo">Visor de la Variante 2 (presupuesto conjunto de aceleración y auditoría) · Análisis y Diseño de Algoritmos · Universidad de Caldas</p>
+      </div>
+    </div>
+    <div class="acciones-cab">
+      <nav class="selector-parte" aria-label="Cambiar de parte">
+        <a href="/">Inicio</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto" aria-current="page">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas">Gráficas</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
+      </nav>
+      <div class="pildora"><i class="punto" aria-hidden="true"></i>Funcionando en este equipo <span class="mono" id="direccion"></span></div>
+    </div>
+  </header>
+
+  <!-- ============ 1. El problema, en dos líneas ============ -->
+  <section class="panel" aria-labelledby="titulo-problema">
+    <div class="encabezado-seccion">
+      <span class="num-paso" aria-hidden="true">1</span>
+      <div>
+        <h2 id="titulo-problema">El problema, en dos líneas</h2>
+        <p class="ayuda-corta">Un solo dinero para dos cosas: revisar los riesgos y apurar la cadena</p>
+      </div>
+    </div>
+    <div class="intro-explicacion">
+      <p><strong>Hay un solo presupuesto B.</strong> Primero se paga la auditoría que revisa <strong>todos</strong> los riesgos,
+        buscando la más barata posible (ese costo mínimo de auditoría se llama <b>a*</b>).</p>
+      <p><strong>Con lo que sobra, B − a*, se acelera la cadena</strong> de etapas para que el proceso termine lo antes posible,
+        igual que en la Parte 1. Si a* se come todo el presupuesto, no hay solución.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. Cargar el caso ============ -->
+  <section class="panel" aria-labelledby="titulo-carga">
+    <div class="encabezado-seccion">
+      <span class="num-paso" aria-hidden="true">2</span>
+      <div>
+        <h2 id="titulo-carga">Elegir un ejemplo o subir tu caso</h2>
+        <p class="ayuda-corta">Archivo .json con el presupuesto conjunto; el resultado se calcula al instante</p>
+      </div>
+    </div>
+
+    <p class="nota-estado oculto" id="calculando" role="status">Calculando… hallar la auditoría más barata puede tardar unos segundos.</p>
+
+    <h3>Ejemplos listos</h3>
+    <div class="ejemplos" id="ejemplos"><span class="nota">Preparando ejemplos…</span></div>
+
+    <label class="zona-archivo" id="zona-archivo" for="entrada-archivo">
+      <span class="zona-titulo">O elige / arrastra tu archivo .json aquí</span>
+      <span class="zona-ayuda">Formato de la profesora, con <span class="mono">presupuesto_conjunto_aceleracion_y_auditoria</span></span>
+      <input type="file" id="entrada-archivo" class="solo-lectores" accept=".json,application/json">
+    </label>
+
+    <details class="plegable">
+      <summary>Ver o escribir el caso como texto</summary>
+      <textarea id="entrada-texto" spellcheck="false" aria-label="Caso en JSON"
+        placeholder='{&#10;  "parametros": { "presupuesto_conjunto_aceleracion_y_auditoria": 10 },&#10;  "categorias_riesgo": [ { "id": "R1", "categoria": "r1" } ],&#10;  "etapas": [ { "id": "E01", "duracion_normal": 9, "costo_aceleracion": 5, "reduccion_tiempo_si_acelera": 6, "variaciones_auditoria": [ { "id": "completa", "costo": 3, "riesgos_cubiertos": ["R1"] } ] }, ... ]&#10;}'></textarea>
+      <button class="btn primario" id="btn-texto" type="button">Analizar texto</button>
+    </details>
+
+    <div class="banner-error oculto" id="banner-error" role="alert">
+      <span class="icono-error" aria-hidden="true">!</span>
+      <div class="cuerpo-error">
+        <div class="titulo-error" id="titulo-error">No pudimos analizar el caso</div>
+        <div id="mensaje-error"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Resultado ============ -->
+  <section id="panel-resultado" aria-labelledby="titulo-resultado">
+    <div class="encabezado-seccion">
+      <span class="num-paso verde" aria-hidden="true">3</span>
+      <div>
+        <h2 id="titulo-resultado">La respuesta y cómo se decidió</h2>
+        <p class="ayuda-corta" id="subtitulo-caso">Carga un caso o abre un ejemplo</p>
+      </div>
+    </div>
+
+    <div class="avisos" id="avisos-tipo"></div>
+
+    <div class="vacio" id="vacio">
+      <div class="vacio-titulo">Todavía no hay nada que mostrar</div>
+      <div class="vacio-texto">Abre un ejemplo o carga un caso arriba. Aquí verás cómo se reparte el presupuesto, qué se audita, qué se acelera y qué pasaría con el método rápido.</div>
+    </div>
+
+    <div class="oculto salida-conjunto" id="salida">
+      <div class="barra-version oculto" id="barra-version">
+        <span class="rotulo">Versión de la auditoría</span>
+        <div class="vistas" role="group" aria-label="Versión de la auditoría">
+          <button class="btn-ing" type="button" data-version="completas" aria-pressed="true">Solo completas (principal)</button>
+          <button class="btn-ing" type="button" data-version="parciales" aria-pressed="false">Con parciales</button>
+        </div>
+        <span class="nota">Mostrando: <b id="nombre-version"></b></span>
+      </div>
+
+      <div class="tarjeta oculto sin-solucion" id="sin-solucion"></div>
+
+      <div id="con-solucion" class="salida-conjunto">
+        <div class="resumen" id="resumen"></div>
+
+        <div class="tarjeta">
+          <h3>Cómo se reparte el presupuesto B</h3>
+          <div class="barra-presupuesto" id="barra-presupuesto"></div>
+          <p class="leyenda-barra" id="leyenda-barra"></p>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Paso 1 · Qué interacciones se auditan</h3>
+          <div id="auditoria"></div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Paso 2 · Etapa por etapa: ¿se acelera o no?</h3>
+          <div id="decisiones"></div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>¿Y si se audita con el método rápido?</h3>
+          <div id="voraz"></div>
+        </div>
+
+        <details class="tarjeta">
+          <summary>Ver las fórmulas y la complejidad</summary>
+          <div class="cuerpo-formulas">
+            <p><b>a*</b> es el costo mínimo de un conjunto de interacciones que cubre las r categorías de riesgo. Se halla de forma exacta (fuerza bruta si hay pocas opciones; si no, por subconjuntos de categorías).</p>
+            <p>Con lo que sobra, <b>B_dp = B − a*</b>, se llena la tabla de la programación dinámica de la Parte 1:</p>
+            <p class="formula">DP[i][b] = max( DP[i−1][b],  d_i + DP[i−1][b − c_i] )   si c_i ≤ b</p>
+            <p>La respuesta es DP[n][B_dp]. Llenar y leer la tabla cuesta <b>T(n, B) = O(n · (B − a*))</b>, pseudo-polinomial
+              (B ocupa log₂B bits, así que es exponencial en el tamaño real de la entrada).</p>
+            <p>El método rápido de auditoría (voraz ponderado) elige en cada paso la opción con menor costo por categoría nueva.
+              No garantiza el costo mínimo: se sabe que gasta a lo sumo <b>H(d) · a*</b>, con</p>
+            <p class="formula">H(d) = 1 + ½ + … + 1/d ≤ ln d + 1   (Chvátal, 1979) · en este caso H(d) = <span id="cota-hd"></span></p>
+            <p>Por eso la pérdida de ahorro que se muestra arriba tiene un máximo garantizado: si H(d) · a* ≤ B, la pérdida nunca
+              pasa de OPT(B − a*) − OPT(B − H(d) · a*); si no, en el peor caso se pierde todo el ahorro.</p>
+          </div>
+        </details>
+
+        <details class="tarjeta oculto" id="detalle-tabla-dp">
+          <summary>Ver la tabla de la programación dinámica (si es pequeña)</summary>
+          <div id="tabla-dp"></div>
+        </details>
+
+        <details class="tarjeta evidencia">
+          <summary>Vista técnica: la evidencia en texto</summary>
+          <pre class="desplazable" id="evidencia"></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Herramienta de apoyo local para la sustentación. Los cálculos los hace el mismo código del proyecto; esta página solo los muestra.
+  </footer>
+</div>
+<script src="/estatico/guardar.js"></script>
+<script src="/estatico/tipo_caso.js"></script>
+<script src="/estatico/conjunto.js"></script>
+</body>
+</html>

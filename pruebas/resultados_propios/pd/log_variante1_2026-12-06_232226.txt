@@ -1,0 +1,149 @@
+LOG DE EJECUCIÓN - Variante 1: auditoría ponderada por costo
+Versión del código: 57f6aef
+Fecha: 2026-12-06 23:22:26
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/pd --salida pruebas/resultados_propios/pd
+Archivos leídos: /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/01_b_cero.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/03_nada_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/07_empates.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/11_limite_n12.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/12_n13_sin_fuerza_bruta.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/13_n20_b_moderado.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/15_n50_b_un_tercio.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/17_n200_b_enorme_base_no_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/19_n400_ninguna_tabla_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/20_valor_gana_n8_costos_enormes.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/21_valor_gana_n12_presupuesto_en_millones.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/24_valor_gana_n60_ahorro_unitario.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/26_valor_gana_n150_base_no_cabe.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/28_cruce_empate_b_igual_d.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/29_presupuesto_gana_n10.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/31_presupuesto_gana_n40_b_un_cuarto.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/33_presupuesto_gana_n150.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/35_mezcla_d_cero_y_c_cero.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/40_valor_gana_base_si_cabe_n30.json, /home/makkima16/Universidad/Algoritmos/Proyecto/pruebas/casos_propios/pd/entrada_G3_mochila_20_nodos.json
+==============================================================================
+
+[1/20] Caso: 01_b_cero
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[2/20] Caso: 03_nada_cabe
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[3/20] Caso: 07_empates
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[4/20] Caso: 11_limite_n12
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[5/20] Caso: 12_n13_sin_fuerza_bruta
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[6/20] Caso: 13_n20_b_moderado
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[7/20] Caso: 15_n50_b_un_tercio
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[8/20] Caso: 17_n200_b_enorme_base_no_cabe
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[9/20] Caso: 19_n400_ninguna_tabla_cabe
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[10/20] Caso: 20_valor_gana_n8_costos_enormes
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[11/20] Caso: 21_valor_gana_n12_presupuesto_en_millones
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[12/20] Caso: 24_valor_gana_n60_ahorro_unitario
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[13/20] Caso: 26_valor_gana_n150_base_no_cabe
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[14/20] Caso: 28_cruce_empate_b_igual_d
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[15/20] Caso: 29_presupuesto_gana_n10
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[16/20] Caso: 31_presupuesto_gana_n40_b_un_cuarto
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[17/20] Caso: 33_presupuesto_gana_n150
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[18/20] Caso: 35_mezcla_d_cero_y_c_cero
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[19/20] Caso: 40_valor_gana_base_si_cabe_n30
+  - variante1: no aplica: el caso no trae datos de la Parte 2 (sin medición)
+
+[20/20] Caso: entrada_G3_mochila_20_nodos
+  - variante1: J=[1, 16, 6, 13] costo=27 | óptimo 26 | razón 1.0385 | H(d) 2.0833 (0.000037 s)
+  - variante1_parcial: J=[1, 16, 6, 23] costo=26 (E01 (completa), E16 (completa), E06 (completa), E03 (parcial)) | óptimo 24 | razón 1.0833 | H(d) 2.0833 (0.000042 s)
+
+--- Detalle del paso a paso (entrada_G3_mochila_20_nodos_variante1.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: entrada_G3_mochila_20_nodos.json
+==============================================================================
+Caso: entrada_G3_mochila_20_nodos
+Voraz ponderado — traza de elecciones
+  Paso 1: interacción 1 (E01) | costo 6 | categorías nuevas {R01, R02, R03, R10} (4) | costo por categoría 1.5000 | acumulado 6 | faltan {R04, R05, R06, R07, R08, R09, R11, R12}
+  Paso 2: interacción 16 (E16) | costo 7 | categorías nuevas {R04, R05, R09, R12} (4) | costo por categoría 1.7500 | acumulado 13 | faltan {R06, R07, R08, R11}
+  Paso 3: interacción 6 (E06) | costo 8 | categorías nuevas {R07, R08, R11} (3) | costo por categoría 2.6667 | acumulado 21 | faltan {R06}
+  Paso 4: interacción 13 (E13) | costo 6 | categorías nuevas {R06} (1) | costo por categoría 6.0000 | acumulado 27 | faltan {}
+Cobertura final (categoría -> interacción):
+  categoría R01 (sesgo) -> interacción E01
+  categoría R02 (privacidad) -> interacción E01
+  categoría R03 (formato) -> interacción E01
+  categoría R04 (seguridad) -> interacción E16
+  categoría R05 (trazabilidad) -> interacción E16
+  categoría R06 (equidad) -> interacción E13
+  categoría R07 (coherencia) -> interacción E06
+  categoría R08 (robustez) -> interacción E06
+  categoría R09 (disponibilidad) -> interacción E16
+  categoría R10 (cumplimiento) -> interacción E01
+  categoría R11 (integridad) -> interacción E06
+  categoría R12 (transparencia) -> interacción E16
+Interacciones auditadas: [1, 16, 6, 13] (4): E01, E16, E06, E13
+Costo total: 27
+Cubre todas las categorías: sí
+Tiempo: 0.000037 s
+Óptimo (subconjuntos de categorías): costo 26 con [11, 14, 12, 13]: E11, E14, E12, E13
+Razón voraz / óptimo: 1.0385
+Cota H(d): 2.0833
+
+------------------------------------------------------------------------------
+Opciones de auditoría
+Versión SOLO COMPLETAS: un costo a_j por interacción, la definición de la variante 1. Las 15 variaciones parciales del archivo no se usan aquí; se miden aparte, en la versión con parciales.
+Interacciones: 20 | opciones: 20
+Opciones elegidas por el voraz: E01, E16, E06, E13
+Interacciones a auditar: E01, E16, E06, E13
+Costo del voraz: 27 | Costo real tras depurar: 27 | Ahorro por depurar: 0
+Óptimo sobre las 20 opciones (subconjuntos de categorías): 26 | razón costo real / óptimo: 1.0385
+
+--- Detalle del paso a paso (entrada_G3_mochila_20_nodos_variante1_parcial.txt) ---
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: entrada_G3_mochila_20_nodos.json
+==============================================================================
+Caso: entrada_G3_mochila_20_nodos
+Voraz ponderado — traza de elecciones
+  Paso 1: interacción 1 (E01 (completa)) | costo 6 | categorías nuevas {R01, R02, R03, R10} (4) | costo por categoría 1.5000 | acumulado 6 | faltan {R04, R05, R06, R07, R08, R09, R11, R12}
+  Paso 2: interacción 16 (E16 (completa)) | costo 7 | categorías nuevas {R04, R05, R09, R12} (4) | costo por categoría 1.7500 | acumulado 13 | faltan {R06, R07, R08, R11}
+  Paso 3: interacción 6 (E06 (completa)) | costo 8 | categorías nuevas {R07, R08, R11} (3) | costo por categoría 2.6667 | acumulado 21 | faltan {R06}
+  Paso 4: interacción 23 (E03 (parcial)) | costo 5 | categorías nuevas {R06} (1) | costo por categoría 5.0000 | acumulado 26 | faltan {}
+Cobertura final (categoría -> interacción):
+  categoría R01 (sesgo) -> interacción E01 (completa)
+  categoría R02 (privacidad) -> interacción E01 (completa)
+  categoría R03 (formato) -> interacción E01 (completa)
+  categoría R04 (seguridad) -> interacción E16 (completa)
+  categoría R05 (trazabilidad) -> interacción E16 (completa)
+  categoría R06 (equidad) -> interacción E03 (parcial)
+  categoría R07 (coherencia) -> interacción E06 (completa)
+  categoría R08 (robustez) -> interacción E06 (completa)
+  categoría R09 (disponibilidad) -> interacción E16 (completa)
+  categoría R10 (cumplimiento) -> interacción E01 (completa)
+  categoría R11 (integridad) -> interacción E06 (completa)
+  categoría R12 (transparencia) -> interacción E16 (completa)
+Interacciones auditadas: [1, 16, 6, 23] (4): E01 (completa), E16 (completa), E06 (completa), E03 (parcial)
+Costo total: 26
+Cubre todas las categorías: sí
+Tiempo: 0.000042 s
+Óptimo (subconjuntos de categorías): costo 24 con [7, 17, 35, 18]: E07 (completa), E17 (completa), E19 (parcial), E18 (completa)
+Razón voraz / óptimo: 1.0833
+Cota H(d): 2.0833
+
+------------------------------------------------------------------------------
+Opciones de auditoría
+Interacciones: 20 | opciones: 35 (20 completas, 15 parciales)
+Versión CON PARCIALES (extensión): el voraz ponderado (sin cambios) eligió entre las 35 opciones; cada opción es un conjunto con su costo.
+Opciones elegidas por el voraz: E01 (completa), E16 (completa), E06 (completa), E03 (parcial)
+Interacciones a auditar: E01 (completa), E16 (completa), E06 (completa), E03 (parcial)
+Costo del voraz: 26 | Costo real tras depurar: 26 | Ahorro por depurar: 0
+Óptimo sobre las 35 opciones (subconjuntos de categorías): 24 | razón costo real / óptimo: 1.0833
+
+==============================================================================
+Fin de la ejecución: 20 caso(s), 0 error(es).

@@ -88,6 +88,51 @@ def generar_caso(nombre: str, n: int, r: int, semilla: int, densidad: float) -> 
     }
 
 
+FLUJOS = ("sin_cruces", "con_cruces", "mezclados")
+
+
+def _niveles(n: int, flujo: str) -> List[Tuple[int, int]]:
+    """Aristas (desde 1) de un DAG con una etapa inicial y una final.
+
+    sin_cruces: dos ramas independientes que se juntan al final.
+    con_cruces: niveles de dos etapas en los que cada una precede a las dos del nivel siguiente.
+    Con menos etapas de las necesarias (n < 4) queda una cadena.
+    """
+    if n < 4:
+        return [(i, i + 1) for i in range(1, n)]
+    medias = list(range(2, n))
+    if flujo == "sin_cruces":
+        aristas = []
+        for rama in (medias[0::2], medias[1::2]):
+            camino = [1] + rama + [n]
+            aristas += list(zip(camino, camino[1:]))
+        return sorted(aristas)
+    niveles = [[1]] + [medias[i:i + 2] for i in range(0, len(medias), 2)] + [[n]]
+    return [(u, v) for a, b in zip(niveles, niveles[1:]) for u in a for v in b]
+
+
+def agregar_variantes(caso: Dict, flujo: str) -> Dict:
+    """Agrega al caso el flujo (Variante 3 o 4) y el presupuesto conjunto (Variante 2).
+
+    Usa un generador de azar aparte: los datos de las Partes 1 y 2 de cada semilla no cambian.
+    El presupuesto conjunto solo se agrega si el costo mínimo de auditoría se puede calcular
+    de forma exacta (r <= 16, o a lo sumo 12 opciones contando las parciales).
+    """
+    n = caso["parametros"]["numero_etapas"]
+    r = caso["parametros"]["numero_categorias_riesgo"]
+    ids = [e["id"] for e in caso["etapas"]]
+    aristas = _niveles(n, flujo)
+    caso["flujo"] = [{"origen": ids[u - 1], "destino": ids[v - 1]} for u, v in aristas]
+    cruza = flujo == "con_cruces" and n >= 6
+    caso["parametros"]["variante"] = "paralelo_con_cruces" if cruza else "paralelo_sin_cruces"
+    if r <= 16 or sum(len(e["variaciones_auditoria"]) for e in caso["etapas"]) <= 12:
+        rng = random.Random(caso["semilla"] + 104729)
+        auditoria = sum(v["costo"] for e in caso["etapas"] for v in e["variaciones_auditoria"] if v["id"] == "completa")
+        caso["parametros"]["presupuesto_conjunto_aceleracion_y_auditoria"] = (
+            caso["parametros"]["presupuesto_aceleracion_B"] + int(auditoria * rng.uniform(0.2, 0.5)))
+    return caso
+
+
 def combinaciones(malla: bool) -> List[Tuple[int, int, float]]:
     """(n, r, densidad) del juego fijo: 22 casos, o 110 con `malla` (todo n de 10..20 con todo r de 6..15)."""
     if malla:
@@ -123,16 +168,25 @@ def validar_parametros(cantidad: int, n_min: int, n_max: int, r_min: int, r_max:
 
 
 def generar_lote(cantidad: int = 20, semilla: int = 2026, n_min: int = 8, n_max: int = 16,
-                 r_min: int = 6, r_max: int = 15, densidades: Optional[List[str]] = None) -> List[Dict]:
-    """`cantidad` casos aleatorios (n, r y densidad sorteados con la semilla). Nombres `aleatorio_NNN_...`."""
+                 r_min: int = 6, r_max: int = 15, densidades: Optional[List[str]] = None,
+                 flujo: Optional[str] = None) -> List[Dict]:
+    """`cantidad` casos aleatorios (n, r y densidad sorteados con la semilla). Nombres `aleatorio_NNN_...`.
+
+    Con `flujo` (uno de FLUJOS) cada caso trae además lo de las Variantes 2 a 4; con "mezclados" se
+    alternan los casos sin cruces y con cruces. Sin `flujo`, solo las Partes 1 y 2 y la Variante 1.
+    """
     densidades = list(densidades) if densidades else list(DENSIDADES)
     validar_parametros(cantidad, n_min, n_max, r_min, r_max, densidades)
+    if flujo is not None and flujo not in FLUJOS:
+        raise ErrorDeParametros("flujo debe ser %s" % ", ".join(FLUJOS))
     rng = random.Random(semilla)
     lote = []
     for idx in range(cantidad):
         n = rng.randint(n_min, n_max)
         r = rng.randint(r_min, r_max)
         dens = DENSIDADES[rng.choice(densidades)]
-        lote.append(generar_caso(_nombre("aleatorio_%03d" % (idx + 1), n, r, dens), n, r,
-                                 semilla * 1000 + idx, dens))
+        caso = generar_caso(_nombre("aleatorio_%03d" % (idx + 1), n, r, dens), n, r, semilla * 1000 + idx, dens)
+        if flujo is not None:
+            agregar_variantes(caso, ("sin_cruces", "con_cruces")[idx % 2] if flujo == "mezclados" else flujo)
+        lote.append(caso)
     return lote

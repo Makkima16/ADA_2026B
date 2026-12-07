@@ -1,0 +1,18 @@
+{
+  "experimentos": [
+    "parte1_tiempo_vs_B.json",
+    "parte1_tiempo_vs_n.json",
+    "parte2_razon.json",
+    "parte2_tiempo.json",
+    "v3_brecha.json",
+    "v3_exacto.json",
+    "v3_heuristica.json",
+    "v4_brecha.json",
+    "v4_exacto.json",
+    "v4_heuristica.json",
+    "v4_mochila_ruta.json",
+    "variante1_razon.json",
+    "variante1_tiempo.json",
+    "variante2_perdida_vs_B.json"
+  ]
+}
