@@ -1,0 +1,47 @@
+{
+ "version": "22df9b6",
+ "fecha": "2026-12-07 09:46:00",
+ "casos": 1,
+ "parte1": null,
+ "parte2": null,
+ "variante": {
+  "casos": 1,
+  "con_parcial": 0,
+  "con_depuracion": 0,
+  "con_optimo": 0,
+  "optimo_ok": 0,
+  "razon_max": 0.0,
+  "viola_cota": 0,
+  "mas_barata": 0,
+  "igual": 0,
+  "mas_cara": 0,
+  "ahorro_medio_pct": 0.0
+ },
+ "variante_parcial": null,
+ "variante2": {
+  "casos": 0,
+  "con_solucion": 0,
+  "comparables": 0,
+  "con_perdida": 0,
+  "perdida_max": 0,
+  "filas": []
+ },
+ "variante3": {
+  "casos": 0,
+  "con_optimo": 0,
+  "optimas": 0,
+  "brecha_max": 0,
+  "una_ruta_engana": 0,
+  "filas": []
+ },
+ "variante4": {
+  "casos": 0,
+  "con_optimo": 0,
+  "optimas": 0,
+  "brecha_max": 0,
+  "una_ruta_engana": 0,
+  "filas": []
+ },
+ "sin_parte1": [],
+ "sin_parte2": []
+}

@@ -1,0 +1,2 @@
+caso,parte,resultado,tiempo_s,traza
+caso_sustentacion_grupal,variante1,"J=[26, 22, 30, 2, 10, 33, 9, 34, 43, 24] costo=60",0.000455,caso_sustentacion_grupal_variante1.txt

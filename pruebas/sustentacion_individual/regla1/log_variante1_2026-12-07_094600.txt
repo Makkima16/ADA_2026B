@@ -1,0 +1,84 @@
+LOG DE EJECUCIÓN - Variante 1: auditoría ponderada por costo
+Versión del código: 22df9b6
+Fecha: 2026-12-07 09:46:00
+Python: 3.12.10
+Comando: python3 run_all.py --casos pruebas/sustentacion_individual/entrada --salida pruebas/sustentacion_individual/regla1 --partes variante
+Archivos leídos: C:\Users\lauca\Desktop\Semestre VII\Analisis\Proyecto final\ADA_2026B\pruebas\sustentacion_individual\entrada\caso_sustentacion_grupal.json
+==============================================================================
+
+[1/1] Caso: caso_sustentacion_grupal
+  - variante1: J=[26, 22, 30, 2, 10, 33, 9, 34, 43, 24] costo=60 (0.000455 s)
+
+--- Detalle del paso a paso (caso_sustentacion_grupal_variante1.txt) ---
+Versión del código: 22df9b6 | Generado: 2026-12-07 09:46:00 | Archivo: caso_sustentacion_grupal.json
+==============================================================================
+Caso: caso_sustentacion_grupal
+Regla de la sustentación individual: 1
+Voraz ponderado — traza de elecciones
+  Paso 1: interacción 26 (E26) | costo 5 | categorías nuevas {R1, R2, R4, R5, R7, R16, R18, R23, R26, R31} (10) | costo por categoría 0.5000 | acumulado 5 | faltan {R3, R6, R8, R9, R10, R11, R12, R13, R14, R15, R17, R19, R20, R21, R22, R24, R25, R27, R28, R29, R30, R32, R33, R34, R35}
+  Paso 2: interacción 22 (E22) | costo 6 | categorías nuevas {R8, R9, R12, R13, R22, R24} (6) | costo por categoría 1.0000 | acumulado 11 | faltan {R3, R6, R10, R11, R14, R15, R17, R19, R20, R21, R25, R27, R28, R29, R30, R32, R33, R34, R35}
+  Paso 3: interacción 30 (E30) | costo 7 | categorías nuevas {R11, R15, R29, R30, R32, R33} (6) | costo por categoría 1.1667 | acumulado 18 | faltan {R3, R6, R10, R14, R17, R19, R20, R21, R25, R27, R28, R34, R35}
+  Paso 4: interacción 29 (E29) | costo 6 | categorías nuevas {R3, R21, R27, R28} (4) | costo por categoría 1.5000 | acumulado 24 | faltan {R6, R10, R14, R17, R19, R20, R25, R34, R35}
+  Paso 5: interacción 2 (E02) | costo 4 | categorías nuevas {R14, R25} (2) | costo por categoría 2.0000 | acumulado 28 | faltan {R6, R10, R17, R19, R20, R34, R35}
+  Paso 6: interacción 10 (E10) | costo 7 | categorías nuevas {R10, R35} (2) | costo por categoría 3.5000 | acumulado 35 | faltan {R6, R17, R19, R20, R34}
+  Paso 7: interacción 33 (E33) | costo 8 | categorías nuevas {R17, R20} (2) | costo por categoría 4.0000 | acumulado 43 | faltan {R6, R19, R34}
+  Paso 8: interacción 9 (E09) | costo 5 | categorías nuevas {R6} (1) | costo por categoría 5.0000 | acumulado 48 | faltan {R19, R34}
+  Paso 9: interacción 34 (E34) | costo 6 | categorías nuevas {R34} (1) | costo por categoría 6.0000 | acumulado 54 | faltan {R19}
+  Paso 10: interacción 43 (E43) | costo 8 | categorías nuevas {R19} (1) | costo por categoría 8.0000 | acumulado 62 | faltan {}
+Qué hizo la regla 1:
+  Regla 1 (intercambio): voraz original E26, E22, E30, E29, E02, E10, E33, E09, E34, E43 con costo 62
+    sale E29 (costo 6), entra E24 (costo 4): sigue cubriendo todo, costo 60
+  Resultado de la regla 1: E26, E22, E30, E02, E10, E33, E09, E34, E43, E24 con costo 60
+Cobertura final (categoría -> interacción):
+  categoría R1 (r1) -> interacción E26
+  categoría R2 (r2) -> interacción E26
+  categoría R3 (r3) -> interacción E43
+  categoría R4 (r4) -> interacción E26
+  categoría R5 (r5) -> interacción E26
+  categoría R6 (r6) -> interacción E09
+  categoría R7 (r7) -> interacción E26
+  categoría R8 (r8) -> interacción E22
+  categoría R9 (r9) -> interacción E22
+  categoría R10 (r10) -> interacción E10
+  categoría R11 (r11) -> interacción E30
+  categoría R12 (r12) -> interacción E22
+  categoría R13 (r13) -> interacción E22
+  categoría R14 (r14) -> interacción E02
+  categoría R15 (r15) -> interacción E30
+  categoría R16 (r16) -> interacción E26
+  categoría R17 (r17) -> interacción E33
+  categoría R18 (r18) -> interacción E26
+  categoría R19 (r19) -> interacción E43
+  categoría R20 (r20) -> interacción E33
+  categoría R21 (r21) -> interacción E33
+  categoría R22 (r22) -> interacción E22
+  categoría R23 (r23) -> interacción E26
+  categoría R24 (r24) -> interacción E22
+  categoría R25 (r25) -> interacción E02
+  categoría R26 (r26) -> interacción E26
+  categoría R27 (r27) -> interacción E09
+  categoría R28 (r28) -> interacción E34
+  categoría R29 (r29) -> interacción E30
+  categoría R30 (r30) -> interacción E30
+  categoría R31 (r31) -> interacción E26
+  categoría R32 (r32) -> interacción E30
+  categoría R33 (r33) -> interacción E30
+  categoría R34 (r34) -> interacción E34
+  categoría R35 (r35) -> interacción E10
+Interacciones auditadas: [26, 22, 30, 2, 10, 33, 9, 34, 43, 24] (10): E26, E22, E30, E02, E10, E33, E09, E34, E43, E24
+Costo total: 60
+Cubre todas las categorías: sí
+Tiempo: 0.000455 s
+Cota H(d): 2.9290
+
+------------------------------------------------------------------------------
+Opciones de auditoría
+Interacciones: 50 | opciones: 50 (50 completas, 0 parciales)
+Este caso trae una sola opción de auditoría por interacción (sin parciales).
+Opciones elegidas por el voraz: E26, E22, E30, E02, E10, E33, E09, E34, E43, E24
+Interacciones a auditar: E26, E22, E30, E02, E10, E33, E09, E34, E43, E24
+Costo del voraz: 60 | Costo real tras depurar: 60 | Ahorro por depurar: 0
+Óptimo: no se calcula (más de 12 opciones y r > 16)
+
+==============================================================================
+Fin de la ejecución: 1 caso(s), 0 error(es).

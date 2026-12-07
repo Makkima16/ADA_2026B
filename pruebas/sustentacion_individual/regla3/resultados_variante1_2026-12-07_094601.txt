@@ -1,0 +1,12 @@
+RESULTADOS - Variante 1: auditoría ponderada por costo
+Versión del código: 22df9b6
+Fecha: 2026-12-07 09:46:01
+Python: 3.12.10
+Comando: python3 run_all.py --casos pruebas/sustentacion_individual/entrada --salida pruebas/sustentacion_individual/regla3 --partes variante
+Archivos leídos: C:\Users\lauca\Desktop\Semestre VII\Analisis\Proyecto final\ADA_2026B\pruebas\sustentacion_individual\entrada\caso_sustentacion_grupal.json
+==============================================================================
+
+Caso: caso_sustentacion_grupal
+  Versión: solo completas
+  Resultado: J=[26, 29, 30, 32, 34, 33, 43, 35] costo=66
+  Tiempo: 0.000343 s

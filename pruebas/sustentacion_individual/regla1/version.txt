@@ -1,0 +1,6 @@
+Commit: 22df9b6
+Cambios sin commit en src/ o run_all.py: no
+Fecha: 2026-12-07 09:46:00
+Python: 3.12.10
+Comando: python3 run_all.py --casos pruebas/sustentacion_individual/entrada --salida pruebas/sustentacion_individual/regla1 --partes variante
+Casos: 1
