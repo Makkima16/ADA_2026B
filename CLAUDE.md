@@ -14,7 +14,7 @@ Si dos fuentes se contradicen, manda la de mayor prioridad:
 
 Contradicción conocida y sin resolver: `Proyecto_ADAG3.md` pide ponderar la auditoría por la importancia de las categorías y `Proyecto-2026B.md` por el costo de auditoría. Se implementó el costo; falta confirmarlo con la profesora.
 
-La documentación vive en `docs/`, con dos carpetas: `docs/entregables/` (lo que se entrega: `Entregable 2.5v.docx`, que es el informe, y `Manual técnico 2.5v.docx`, siempre de la misma versión; `informe.docx` y `Manual técnico.docx` son la versión anterior) y `docs/documentacion/` (documentos de apoyo de cada integrante, estudios y versiones anteriores; no se entregan).
+La documentación vive en `docs/`, con dos carpetas: `docs/entregables/` (lo que se entrega: `Entregable 2.5v.docx`, que es el informe, y `Manual técnico 2.5v.docx`, siempre de la misma versión; `Manual técnico.docx` es la versión anterior) y `docs/documentacion/` (documentos de apoyo de cada integrante, estudios y versiones anteriores; no se entregan).
 
 ## Qué es el proyecto
 
@@ -65,8 +65,9 @@ src/auditoria/        # lo que decide qué interacciones auditar
   base/               #   Parte 2: voraz, fuerza bruta, lectura, resolver, traza, verificacion_exacta.py (mínimo real por subconjuntos de categorías), experimento_graficas.py y enfoques/ (aparte del voraz base; no reemplazan a auditoria.py)
   variante1_ponderada/ #  Variante 1: ponderada.py, opciones, lectura, resolver, traza y experimento_ponderada.py
 src/generacion_casos/ # generador de casos aleatorios (formato JSON de la profesora), vaciado seguro de las carpetas temporales y prueba vía run_all.py
+src/registro_ejecucion.py # resultados_*.txt, log_*.txt y zip de cada ejecución
 src/registro_mediciones.py # guarda los JSON de mediciones con la versión del código y arma indice.json
-frontend/             # visor local de apoyo (inicio, resultados, dos partes, cuatro variantes, gráficas y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/ y src/generacion_casos/
+frontend/             # visor local de apoyo (inicio, dos partes, cuatro variantes, gráficas y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/ y src/generacion_casos/
 casos/                # casos de la profesora (SOLO LECTURA)
 data/                 # datos de prueba de la segunda entrega (SOLO LECTURA)
 resultados/           # salida, tiempo y traza por caso (se regenera completo)
@@ -77,6 +78,7 @@ pruebas/              # material del grupo: casos y evidencias propios y tempora
   resultados_propios/ #   evidencias de los casos propios; se versionan
   resultados_temporales/ # evidencias de los casos temporales (se vacía y reescribe en cada prueba; en .gitignore)
 probar_aleatorios.py  # genera casos aleatorios y los prueba desde la terminal (llama a run_all.py, no lo reemplaza)
+ejecuciones/          # resultados y logs de lo ejecutado desde las páginas del visor (en .gitignore)
 tests/                # pruebas (DP vs fuerza bruta, voraz vs óptimo y cota H(d))
 ```
 
@@ -107,7 +109,8 @@ python3 run_all.py --casos casos/ --salida resultados/ --mediciones        # evi
 
 Si un comando no existe todavía, créalo siguiendo esta convención en vez de inventar otra. **Excepción: `run_all.py`.** Lo creó el integrante 3; los demás integrantes no deben crear su propia versión. Debe cumplir esto:
 - Usa solo las funciones públicas de cada parte: `src/aceleracion/base/` (`leer_instancia`, `resolver_caso`, `formatear_caso` y, para los enfoques, `enfoques/resolver_enfoques`: `resolver_enfoques_p1`, `formatear_solucion_p1`, `formatear_enfoques_p1`, `tabla_enfoques_p1`) y `src/auditoria/base/` (`leer_instancia`, `resolver_caso`, `formatear_resultado`; los enfoques del voraz con `enfoques/comparacion/resolver_enfoques`; la variante con `leer_opciones`, `resolver_caso_ponderado`, `depurar` y `formatear_opciones`). No reimplementa algoritmos ni lectura.
-- Recibe `--casos` (una o varias carpetas de entrada, solo lectura; nombres de caso sin repetir) y `--salida` (directorio donde regenera **todo** `resultados/`). Desde una terminal abre al terminar la página `/resultados` del visor (`--sin-visor`, `--puerto`); llamado por otro programa o prueba, no. Opcionales: `--lista` (solo los casos nombrados en un archivo), `--partes parte1 parte2 variante variante2 variante3 variante4` (qué revisar; por defecto todo; `variante` es la 1) y `--sin-enfoques` (solo las soluciones base).
+- Recibe `--casos` (una o varias carpetas de entrada, solo lectura; nombres de caso sin repetir) y `--salida` (directorio donde regenera **todo** `resultados/`). Opcionales: `--lista` (solo los casos nombrados en un archivo), `--partes parte1 parte2 variante variante2 variante3 variante4` (qué revisar; por defecto todo; `variante` es la 1) y `--sin-enfoques` (solo las soluciones base).
+- Al terminar escribe en la carpeta de salida, por cada parte ejecutada, `resultados_<parte>_<fecha>.txt` (respuesta final y tiempo) y `log_<parte>_<fecha>.txt` (versión, comando, archivos leídos y el paso a paso de cada caso); si se ejecutó más de una parte, además `resultados_y_logs_<fecha>.zip` con las carpetas `resultados/` y `logs/`. La terminal imprime la carpeta y los nombres. En el visor, cada ejecución en la página de una parte o variante guarda esos dos archivos en `ejecuciones/<parte>_<fecha>/` (con una copia del caso en `entrada/`) y muestra la ruta en pantalla; en `/aleatorios` el zip se copia además a `ejecuciones/aleatorios_<fecha>/` (`src/registro_ejecucion.py`).
 - Por caso escribe resultado, tiempo y traza, identificados por nombre de caso. Parte 1 y Parte 2 (y la variante ponderada) deben quedar en la misma versión.
 - **Mide todos los enfoques, no solo la base.** Parte 1: la DP por presupuesto (base) y la DP por valor, cada una si cabe en memoria; si la base no cabe, el caso se resuelve solo por valor y la evidencia lo dice; si ninguna cabe, el mensaje es que la tabla es demasiado grande. Parte 2: las ocho combinaciones del voraz (base, esenciales, rareza, parejas y sus combinaciones; «todo junto» es la última). Los resultados quedan en `resumen.csv`, en los archivos `*_enfoques.txt` y en las tablas de `comparacion.md`, y se ven también en el visor (`/aleatorios`).
 - **Variantes 2, 3 y 4:** la 2 corre si el caso trae el presupuesto conjunto (solo completas y, si hay parciales, con parciales); la 3, si trae `flujo`; la 4 reemplaza a la 3 cuando `parametros.variante` es `paralelo_con_cruces` (o si se pide `--partes variante4` sin `variante3`). Si el `flujo` no es una cadena, la fila de la Parte 1 lo advierte.

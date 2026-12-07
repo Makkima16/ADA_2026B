@@ -101,14 +101,10 @@ TIPOS_ESTATICOS = {
     "graficas.html": "text/html; charset=utf-8",
     "graficas.js": "application/javascript; charset=utf-8",
     "graficas.css": "text/css; charset=utf-8",
-    "resultados.html": "text/html; charset=utf-8",
-    "resultados.js": "application/javascript; charset=utf-8",
+    "guardar.js": "application/javascript; charset=utf-8",
     "cruces.html": "text/html; charset=utf-8",
     "ponderada.html": "text/html; charset=utf-8",
 }
-
-# Carpeta que muestra /resultados: la de la última corrida de run_all.py (se cambia con --resultados).
-CARPETA_RESULTADOS = RAIZ / "resultados"
 
 # Generar y probar casos aleatorios usa las mismas dos carpetas de la raíz: de a un pedido por vez.
 CANDADO_ALEATORIOS = threading.Lock()
@@ -124,7 +120,6 @@ PAGINAS = {
     "/ponderada": "ponderada.html",
     "/conjunto": "conjunto.html",
     "/graficas": "graficas.html",
-    "/resultados": "resultados.html",
 }
 
 
@@ -411,14 +406,6 @@ class Visor(BaseHTTPRequestHandler):
             self._json(200, {"ejemplos": visor_conjunto.ejemplos()})
         elif ruta == "/api/graficas":
             self._json(200, visor_graficas.datos())
-        elif ruta == "/api/resultados":
-            self._json(200, estado_resultados())
-        elif ruta == "/api/resultados/traza":
-            archivo = parse_qs(urlparse(self.path).query).get("archivo", [""])[0]
-            try:
-                self._json(200, {"texto": probar_casos.leer_traza(archivo, CARPETA_RESULTADOS)})
-            except FileNotFoundError:
-                self._json(404, {"error": "esa traza no está en la carpeta de resultados (quizá se regeneró)"})
         elif ruta.startswith("/api/aleatorios/"):
             self._api_aleatorios_get(ruta)
         elif ruta.startswith("/index"):
@@ -449,6 +436,8 @@ class Visor(BaseHTTPRequestHandler):
             self._api_paralelo(visor_paralelo.analizar_cruces)
         elif self.path == "/api/conjunto/resolver":
             self._api_conjunto()
+        elif self.path.startswith("/api/guardar/"):
+            self._api_guardar(self.path[len("/api/guardar/"):])
         elif self.path == "/api/aleatorios/solo-voraz":
             self._api_experimento_auditoria()
         elif self.path == "/api/aleatorios/solo-pd":
@@ -467,6 +456,7 @@ class Visor(BaseHTTPRequestHandler):
     def _estado_aleatorios(self) -> dict:
         casos, salida = carpetas_temporales.CASOS_TEMPORALES, carpetas_temporales.RESULTADOS_TEMPORALES
         return {"casos": carpetas_temporales.listar_casos(casos), "resumen": probar_casos.leer_resumen(salida),
+                "registros": probar_casos.listar_registros(salida), "carpeta_resultados": str(salida),
                 "comparacion": probar_casos.leer_comparacion(salida), "enfoques": probar_casos.leer_resumen_enfoques(salida),
                 "limites": {"casos": generador_casos.MAX_CASOS, "voraz_por_densidad": MAX_INSTANCIAS_VORAZ,
                             "pd": pruebas_pd.MAX_INSTANCIAS}}
@@ -543,7 +533,29 @@ class Visor(BaseHTTPRequestHandler):
         if proceso.returncode not in (0, 1):      # 1 = algún caso dio ERROR; queda en su evidencia
             self._json(500, {"error": "run_all.py falló: %s" % (proceso.stderr.strip() or proceso.stdout.strip())})
             return
-        self._json(200, self._estado_aleatorios())
+        try:
+            copia = probar_casos.conservar_zip(carpetas_temporales.RESULTADOS_TEMPORALES)
+        except OSError as e:
+            self._json(500, {"error": "no se pudo copiar el zip a ejecuciones/: %s" % e})
+            return
+        self._json(200, dict(self._estado_aleatorios(), copia_zip=copia))
+
+    def _api_guardar(self, parte: str) -> None:
+        """Guarda los resultados y el log de lo que se acaba de ejecutar en una página."""
+        pedido = self._leer_pedido()
+        if pedido is None:
+            return
+        texto, nombre, _ = pedido
+        try:
+            carpeta, archivos = probar_casos.guardar_ejecucion(parte, texto, nombre)
+        except ValueError as e:
+            self._json(400, {"error": str(e)})
+        except subprocess.TimeoutExpired:
+            self._json(504, {"error": "la ejecución tardó más de %d s y se cortó" % probar_casos.TIEMPO_MAXIMO_S})
+        except OSError as e:
+            self._json(500, {"error": "no se pudieron escribir los archivos: %s" % e})
+        else:
+            self._json(200, {"carpeta": str(carpeta), "archivos": archivos})
 
     def _servir_estatico(self, nombre: str) -> None:
         try:
@@ -778,27 +790,14 @@ class Visor(BaseHTTPRequestHandler):
         """Consola limpia: solo errores de transporte, no cada request."""
 
 
-def estado_resultados() -> dict:
-    """Filas de resumen.csv de CARPETA_RESULTADOS y la versión con la que se generaron."""
-    version = CARPETA_RESULTADOS / "version.txt"
-    lineas = version.read_text(encoding="utf-8").splitlines() if version.is_file() else []
-    return {"carpeta": str(CARPETA_RESULTADOS), "resumen": probar_casos.leer_resumen(CARPETA_RESULTADOS),
-            "version": " · ".join(l for l in lineas if l.startswith(("Commit:", "Fecha:")))}
-
-
 def main(argv=None) -> int:
-    global CARPETA_RESULTADOS
     parser = argparse.ArgumentParser(
         description="Visor local: inicio, Parte 1 (programación dinámica) y Parte 2 (voraz), con ingreso de casos y traza paso a paso."
     )
     parser.add_argument("--puerto", type=int, default=8765, help="puerto local (por defecto 8765)")
     parser.add_argument("--no-abrir", action="store_true", help="no abrir el navegador")
-    parser.add_argument("--resultados", help="carpeta de evidencias que muestra /resultados (por defecto, resultados/)")
     parser.add_argument("--pagina", default="/", help="página que se abre en el navegador (por defecto, el inicio)")
     args = parser.parse_args(argv)
-    if args.resultados:
-        CARPETA_RESULTADOS = Path(args.resultados).resolve()
-
     servidor = ThreadingHTTPServer(("127.0.0.1", args.puerto), Visor)
     url = "http://127.0.0.1:%d" % args.puerto
     print("Visor del proyecto (dos partes y cuatro variantes) en %s  (Ctrl+C para detener)" % url)

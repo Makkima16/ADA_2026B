@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:45 | Archivo: 33_presupuesto_gana_n150.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: 33_presupuesto_gana_n150.json
 ==============================================================================
 Caso: 33_presupuesto_gana_n150   (n = 150 etapas, B = 1048)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [1, 3, 4, 8, 11, 13, 16, 21, 22, 25, 28, 29, 30, 31, 33, 36, 
 Costo usado: 1047 de B = 1048
 Ahorro: 2970
 Duración final: 2960 (original 5930)
-Tiempo de la DP: 0.040208 s
+Tiempo de la DP: 0.040752 s
 Solución válida (costo <= B y sumas coherentes): sí
 Fuerza bruta: no se corre (n > 12)
 

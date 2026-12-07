@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:38 | Archivo: 02_todos_optimos.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 02_todos_optimos.json
 ==============================================================================
 Caso: 02_todos_optimos   (n = 3 interacciones, r = 4 categorías)
 
@@ -18,7 +18,7 @@ Enfoque: Esenciales   [clave e]
 Interacciones esenciales (únicas de alguna categoría): 1 (E01), 2 (E02)
   Paso 1: interacción 1 (E01) | categorías nuevas {R01, R02} | faltan {R03, R04}
   Paso 2: interacción 2 (E02) | categorías nuevas {R03, R04} | faltan {}
-Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.011 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.010 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -26,7 +26,7 @@ Enfoque: Rareza   [clave r]
 ==============================================================================
   Paso 1: interacción 1 (E01) | categorías nuevas {R01, R02} | faltan {R03, R04}
   Paso 2: interacción 2 (E02) | categorías nuevas {R03, R04} | faltan {}
-Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.027 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.031 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -60,7 +60,7 @@ Enfoque: Rareza + parejas   [clave rp]
 ==============================================================================
   Paso 1: interacción 1 (E01) | categorías nuevas {R01, R02} | faltan {R03, R04} | pareja (1, 2)
   Paso 2: interacción 2 (E02) | categorías nuevas {R03, R04} | faltan {}
-Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.033 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.037 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -69,5 +69,5 @@ Enfoque: Los tres (enfoque D)   [clave erp]
 Interacciones esenciales (únicas de alguna categoría): 1 (E01), 2 (E02)
   Paso 1: interacción 1 (E01) | categorías nuevas {R01, R02} | faltan {R03, R04}
   Paso 2: interacción 2 (E02) | categorías nuevas {R03, R04} | faltan {}
-Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.009 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 2] (2) | cubre todo: sí | tiempo 0.007 ms | razón al óptimo 1.000
 Contra el voraz base: igual

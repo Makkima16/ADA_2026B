@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:38 | Archivo: 10_esenciales_y_parejas_empeoran.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 10_esenciales_y_parejas_empeoran.json
 ==============================================================================
 Caso: 10_esenciales_y_parejas_empeoran   (n = 9 interacciones, r = 9 categorías)
 
@@ -33,7 +33,7 @@ Enfoque: Rareza   [clave r]
   Paso 2: interacción 2 (E02) | categorías nuevas {R05, R08} | faltan {R01, R04, R07}
   Paso 3: interacción 1 (E01) | categorías nuevas {R07} | faltan {R01, R04}
   Paso 4: interacción 5 (E05) | categorías nuevas {R01, R04} | faltan {}
-Interacciones auditadas: [9, 2, 1, 5] (4) | cubre todo: sí | tiempo 0.050 ms | razón al óptimo 1.000
+Interacciones auditadas: [9, 2, 1, 5] (4) | cubre todo: sí | tiempo 0.051 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -44,7 +44,7 @@ Enfoque: Parejas   [clave p]
   Paso 3: interacción 2 (E02) | categorías nuevas {R08} | faltan {R02, R04} | pareja (2, 5)
   Paso 4: interacción 5 (E05) | categorías nuevas {R04} | faltan {R02} | pareja (5, 8)
   Paso 5: interacción 8 (E08) | categorías nuevas {R02} | faltan {}
-Interacciones auditadas: [1, 4, 2, 5, 8] (5) | cubre todo: sí | tiempo 0.053 ms | razón al óptimo 1.250
+Interacciones auditadas: [1, 4, 2, 5, 8] (5) | cubre todo: sí | tiempo 0.054 ms | razón al óptimo 1.250
 Contra el voraz base: 1 interacciones más (peor)
 
 ==============================================================================
@@ -56,7 +56,7 @@ Interacciones esenciales (únicas de alguna categoría): 1 (E01)
   Paso 3: interacción 2 (E02) | categorías nuevas {R08} | faltan {R02, R04}
   Paso 4: interacción 5 (E05) | categorías nuevas {R04} | faltan {R02}
   Paso 5: interacción 8 (E08) | categorías nuevas {R02} | faltan {}
-Interacciones auditadas: [1, 4, 2, 5, 8] (5) | cubre todo: sí | tiempo 0.047 ms | razón al óptimo 1.250
+Interacciones auditadas: [1, 4, 2, 5, 8] (5) | cubre todo: sí | tiempo 0.055 ms | razón al óptimo 1.250
 Contra el voraz base: 1 interacciones más (peor)
 
 ==============================================================================
@@ -68,7 +68,7 @@ Interacciones esenciales (únicas de alguna categoría): 1 (E01)
   Paso 3: interacción 2 (E02) | categorías nuevas {R08} | faltan {R02, R04} | pareja (2, 5)
   Paso 4: interacción 5 (E05) | categorías nuevas {R04} | faltan {R02} | pareja (5, 8)
   Paso 5: interacción 8 (E08) | categorías nuevas {R02} | faltan {}
-Interacciones auditadas: [1, 4, 2, 5, 8] (5) | cubre todo: sí | tiempo 0.044 ms | razón al óptimo 1.250
+Interacciones auditadas: [1, 4, 2, 5, 8] (5) | cubre todo: sí | tiempo 0.051 ms | razón al óptimo 1.250
 Contra el voraz base: 1 interacciones más (peor)
 
 ==============================================================================
@@ -78,7 +78,7 @@ Enfoque: Rareza + parejas   [clave rp]
   Paso 2: interacción 2 (E02) | categorías nuevas {R05, R08} | faltan {R01, R02, R04, R06} | pareja (2, 9)
   Paso 3: interacción 9 (E09) | categorías nuevas {R02, R06} | faltan {R01, R04} | pareja (5, 9)
   Paso 4: interacción 5 (E05) | categorías nuevas {R01, R04} | faltan {}
-Interacciones auditadas: [1, 2, 9, 5] (4) | cubre todo: sí | tiempo 0.157 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 2, 9, 5] (4) | cubre todo: sí | tiempo 0.155 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -89,5 +89,5 @@ Interacciones esenciales (únicas de alguna categoría): 1 (E01)
   Paso 2: interacción 2 (E02) | categorías nuevas {R05, R08} | faltan {R01, R02, R04, R06} | pareja (2, 9)
   Paso 3: interacción 9 (E09) | categorías nuevas {R02, R06} | faltan {R01, R04} | pareja (5, 9)
   Paso 4: interacción 5 (E05) | categorías nuevas {R01, R04} | faltan {}
-Interacciones auditadas: [1, 2, 9, 5] (4) | cubre todo: sí | tiempo 0.114 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 2, 9, 5] (4) | cubre todo: sí | tiempo 0.109 ms | razón al óptimo 1.000
 Contra el voraz base: igual

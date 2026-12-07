@@ -1,6 +1,6 @@
 # Comparación de resultados
 
-Versión del código: b65035c · Generado: 2026-12-06 22:36:31 · Casos: 1
+Versión del código: 57f6aef · Generado: 2026-12-06 23:22:29 · Casos: 1
 
 El mínimo real (óptimo) de la Parte 2 y de la variante se calcula por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16; en la Parte 1 solo por fuerza bruta con n ≤ 12. Donde no se puede calcular aparece «—».
 
@@ -19,7 +19,7 @@ No aplica la Parte 2 en 1 casos (no traen sus datos; se analizan solo con la otr
 
 | Relación | Casos | Con las dos tablas | Celdas (presupuesto) | Celdas (valor) | Tiempo presupuesto (ms) | Tiempo valor (ms) | La de menos celdas fue más rápida |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| B menor que D | 1 | 1 | 25 | 105 | 0.023 | 0.022 | 0 de 1 |
+| B menor que D | 1 | 1 | 25 | 105 | 0.026 | 0.027 | 1 de 1 |
 | B igual a D | 0 | 0 | — | — | — | — | — |
 | B mayor que D | 0 | 0 | — | — | — | — | — |
 
@@ -34,13 +34,13 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | n | B | Tabla usada | Etapas aceleradas | Costo usado | Presupuesto usado | Ahorro DP | Ahorro fuerza bruta | ¿Coinciden? | Duración inicial → final | Reducción | Tiempo DP (ms) |
 | --- | ---: | ---: | :---: | --- | ---: | ---: | ---: | ---: | :---: | --- | ---: | ---: |
-| simulado_sin_cruce | 4 | 4 | presupuesto | [3] | 4 | 100 % | 8 | 8 | sí | 45 → 37 | 17.8 % | 0.023 |
+| simulado_sin_cruce | 4 | 4 | presupuesto | [3] | 4 | 100 % | 8 | 8 | sí | 45 → 37 | 17.8 % | 0.026 |
 
 ## Variante 3 — Etapas en paralelo
 
 | Caso | n | m | B | Sin acelerar | Óptimo | Heurística | Brecha | Exacto (ms) | Heurística (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| simulado_sin_cruce | 4 | 4 | 4 | 45 | 37 | 42 | 5 | 0.028 | 0.025 |
+| simulado_sin_cruce | 4 | 4 | 4 | 45 | 37 | 42 | 5 | 0.028 | 0.033 |
 
 ### Parte 1 — DP por presupuesto y por valor, caso por caso
 
@@ -48,6 +48,6 @@ Las dos tablas son exactas: cuando las dos caben deben dar el mismo ahorro. «Ce
 
 | Caso | n | B | D | Celdas presupuesto | Celdas valor | Ahorro presupuesto | Ahorro valor | ¿Coinciden? | Tiempo presupuesto (ms) | Tiempo valor (ms) | Solución del caso |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | --- |
-| simulado_sin_cruce | 4 | 4 | 20 | 25 | 105 | 8 | 8 | sí | 0.023 | 0.022 | por presupuesto |
+| simulado_sin_cruce | 4 | 4 | 20 | 25 | 105 | 8 | 8 | sí | 0.026 | 0.027 | por presupuesto |
 
 

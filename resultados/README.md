@@ -8,7 +8,8 @@ python3 run_all.py --casos data/data-segunda-entrega/g3 --salida resultados/segu
 ```
 
 La raíz tiene los casos de `casos/`; `segunda_entrega/`, los datos de prueba del grupo 3; `mediciones/`, los tiempos y
-comparaciones que dibuja el visor. Las evidencias de los casos simulados de las Variantes 3 y 4 están en
+comparaciones que dibuja el visor (cada JSON guarda el commit con el que se midió; se vuelven a medir solo si cambia
+un algoritmo). Las evidencias de los casos simulados de las Variantes 3 y 4 están en
 `pruebas/resultados_propios/variante3/` y `variante4/`. Por cada caso, identificado por su nombre:
 
 | Archivo | Contenido |
@@ -24,5 +25,8 @@ comparaciones que dibuja el visor. Las evidencias de los casos simulados de las 
 | `<caso>_variante4.txt` | Variante 4: lo anterior, la mochila sobre una sola ruta y la tabla de rutas |
 | `resumen.csv`, `comparacion.md`, `resumen_enfoques.json` | Resumen por caso y por enfoque, tablas comparativas y los mismos datos en JSON |
 | `version.txt` | Commit, fecha, versión de Python, comando y número de casos |
+| `resultados_<parte>_<fecha>.txt` | La respuesta final de cada caso y su tiempo, por parte o variante |
+| `log_<parte>_<fecha>.txt` | Versión, comando, archivos leídos y el paso a paso de cada caso |
+| `resultados_y_logs_<fecha>.zip` | Los archivos anteriores en las carpetas `resultados/` y `logs/` |
 
 Los tiempos son de una sola ejecución y dependen de la máquina.

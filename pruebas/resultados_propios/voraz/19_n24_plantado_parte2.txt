@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:36:38 | Archivo: 19_n24_plantado.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:28 | Archivo: 19_n24_plantado.json
 ==============================================================================
 Caso: 19_n24_plantado
 Voraz — traza de elecciones
@@ -38,5 +38,5 @@ Cobertura final (categoría -> interacción):
   categoría R24 (Riesgo 24) -> interacción E06
 Interacciones auditadas: [1, 2, 6, 10, 8, 19, 22, 20, 23] (9): E01, E02, E06, E10, E08, E19, E22, E20, E23
 Cubre todas las categorías: sí
-Tiempo: 0.000065 s
+Tiempo: 0.000062 s
 Cota H(d): 2.0833

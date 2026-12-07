@@ -344,6 +344,16 @@
     hayCasos = (estado.casos || []).length > 0;
     $("#panel-resultados").classList.toggle("oculto", !hayCasos);
     if (!hayCasos) return;
+    const registros = estado.registros || [];
+    $("#res-archivos").classList.toggle("oculto", !registros.length);
+    $("#res-archivos").innerHTML = registros.length ? "<b>Resultados y logs guardados en</b> <span class=\"mono\">" + esc(estado.carpeta_resultados) +
+      "</span><br>" + (registros[0].endsWith(".zip") ? "Todo junto en <span class=\"mono\">" + esc(registros[0]) + "</span>."
+        : registros.map((n) => '<span class="mono">' + esc(n) + "</span>").join(" · ")) +
+      " Esta carpeta se vacía en la siguiente corrida; el zip queda además en <span class=\"mono\">ejecuciones/</span>." : "";
+    if (esCorridaNueva && registros.length) {
+      window.avisoGuardado("Resultados y logs guardados en:", estado.copia_zip ? [estado.copia_zip]
+        : [estado.carpeta_resultados].concat(registros));
+    }
     if (!hayResultados) {
       mostrarResultados("Casos listos para probar", "<b>" + plural(estado.casos.length, "caso generado", "casos generados") + "</b> en <span class=\"mono\">pruebas/casos_temporales/</span>. Pulsa «Probar los casos» para correrlos.");
       ["#res-p1", "#res-p2"].concat(BLOQUES).forEach((id) => $(id).classList.add("oculto"));

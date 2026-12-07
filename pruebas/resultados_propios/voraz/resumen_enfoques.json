@@ -1,6 +1,6 @@
 {
- "version": "b65035c",
- "fecha": "2026-12-06 22:36:38",
+ "version": "57f6aef",
+ "fecha": "2026-12-06 23:22:28",
  "casos": 20,
  "parte1": null,
  "parte2": {
@@ -12,7 +12,7 @@
    "peor": 0,
    "razon_max": 2.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 2.8605842472691284e-05
+   "tiempo_medio_s": 3.41422097622662e-05
   },
   "Esenciales": {
    "clave": "e",
@@ -22,7 +22,7 @@
    "peor": 2,
    "razon_max": 2.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 2.5087576145061146e-05
+   "tiempo_medio_s": 3.7654420961380794e-05
   },
   "Rareza": {
    "clave": "r",
@@ -32,7 +32,7 @@
    "peor": 1,
    "razon_max": 2.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 9.490252552112857e-05
+   "tiempo_medio_s": 0.00011241652828175575
   },
   "Parejas": {
    "clave": "p",
@@ -42,7 +42,7 @@
    "peor": 3,
    "razon_max": 1.3333333333333333,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0001465574214786389
+   "tiempo_medio_s": 0.00015188384292598225
   },
   "Esenciales + rareza": {
    "clave": "er",
@@ -52,7 +52,7 @@
    "peor": 2,
    "razon_max": 2.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 6.920420932338425e-05
+   "tiempo_medio_s": 7.424379031075851e-05
   },
   "Esenciales + parejas": {
    "clave": "ep",
@@ -62,7 +62,7 @@
    "peor": 2,
    "razon_max": 1.3333333333333333,
    "viola_cota": 0,
-   "tiempo_medio_s": 9.970842266308242e-05
+   "tiempo_medio_s": 0.00010610768482652739
   },
   "Rareza + parejas": {
    "clave": "rp",
@@ -72,7 +72,7 @@
    "peor": 1,
    "razon_max": 1.3333333333333333,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0005185744230402632
+   "tiempo_medio_s": 0.0005586299483088384
   },
   "Los tres (enfoque D)": {
    "clave": "erp",
@@ -82,7 +82,7 @@
    "peor": 1,
    "razon_max": 1.3333333333333333,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0003758615823340063
+   "tiempo_medio_s": 0.0004026611591382932
   },
   "instancias": 19,
   "con_optimo": 15,

@@ -1,4 +1,4 @@
-Versión del código: b65035c | Generado: 2026-12-06 22:34:31 | Archivo: entrada_G3_mochila_20_nodos.json
+Versión del código: 57f6aef | Generado: 2026-12-06 23:22:24 | Archivo: entrada_G3_mochila_20_nodos.json
 ==============================================================================
 Caso: entrada_G3_mochila_20_nodos   (Variante 2 — Presupuesto conjunto: con parciales)
 n = 20 etapas | r = 12 categorías | q = 35 opciones de auditoría | B conjunto = 100
@@ -21,7 +21,7 @@ n = 20 etapas | r = 12 categorías | q = 35 opciones de auditoría | B conjunto 
    - Pérdida real de ahorro por usar voraz en vez de a*: 2
    - Cota teórica máxima de pérdida: 20
 
-Tiempo total Variante 2 (a* + DP): 0.000749 s
+Tiempo total Variante 2 (a* + DP): 0.000750 s
 
 Decisiones de la DP (sobre presupuesto restante B_dp = 76):
 Etapa 20 (E20): no se acelera (DP[20][76] = DP[19][76] = 58)

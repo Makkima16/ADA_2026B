@@ -42,8 +42,8 @@ Reglas que cumple (CLAUDE.md):
   Se lee archivo por archivo con `leer_instancia` (la función que usa `leer_casos` por
   dentro) para que un caso mal formado no detenga los demás: el error queda en su evidencia.
 * No escribe nada en `--casos` (acepta una o varias carpetas; los nombres de los casos no se pueden repetir).
-* Al ejecutarlo desde una terminal abre el visor en la página de resultados al terminar (Ctrl+C para cerrarlo); se evita con --sin-visor.
-  Si lo ejecuta otro programa o una prueba, no se abre.
+* Al terminar escribe, por cada parte ejecutada, `resultados_<parte>_<fecha>.txt` y `log_<parte>_<fecha>.txt`
+  (y, si fue más de una parte, un zip con todos) e imprime sus rutas completas (`registro_ejecucion.py`).
 * Regenera todo `--salida`: antes de escribir borra SOLO los archivos que este script
   genera (*_parte1.txt, *_parte2.txt, *_variante*.txt, *_enfoques.txt, resumen.csv, version.txt, comparacion.md).
 """
@@ -84,6 +84,7 @@ from auditoria.base.resolver import resolver_caso as resolver_p2       # noqa: E
 from auditoria.base.traza import formatear_resultado        # noqa: E402
 from auditoria.variante1_ponderada.resolver_ponderada import resolver_caso_ponderado       # noqa: E402
 from auditoria.variante1_ponderada.traza_ponderada import formatear_resultado_ponderado     # noqa: E402
+from registro_ejecucion import es_archivo_de_registro, escribir_registros   # noqa: E402
 
 EXTENSIONES = (".json", ".txt")
 # Lo que se puede elegir revisar con --partes ("variante" es la Variante 1).
@@ -111,7 +112,8 @@ def version_codigo():
 def limpiar_salida(salida):
     """Borra solo lo que este script genera, para regenerarlo completo."""
     for p in salida.iterdir():
-        if p.is_file() and (p.name in ARCHIVOS_GENERADOS or p.name.endswith(SUFIJOS_GENERADOS)):
+        if p.is_file() and (p.name in ARCHIVOS_GENERADOS or p.name.endswith(SUFIJOS_GENERADOS)
+                            or es_archivo_de_registro(p.name)):
             p.unlink()
 
 
@@ -622,20 +624,8 @@ def listar_archivos_de_casos(carpetas):
     return sorted(archivos, key=lambda p: p.name)
 
 
-def abrir_visor(puerto, salida):
-    """Levanta el visor local, abre la página de resultados de `salida` y queda atendiendo hasta Ctrl+C."""
-    carpeta = str(Path(__file__).resolve().parent / "frontend")
-    if carpeta not in sys.path:
-        sys.path.insert(0, carpeta)
-    import servidor
-    try:
-        servidor.main(["--puerto", str(puerto), "--resultados", str(salida), "--pagina", "/resultados"])
-    except OSError:                                  # el puerto está ocupado: casi siempre, un visor ya abierto
-        print("El puerto %d ya está en uso (¿otro visor abierto?). Ciérralo con Ctrl+C o usa --puerto con otro número." % puerto)
-
-
-def main(argv=None, visor=False):
-    """Genera las evidencias. Con `visor=True` (ejecución desde la terminal) abre el visor al terminar."""
+def main(argv=None):
+    """Genera las evidencias."""
     ap = argparse.ArgumentParser(description="Corre todos los casos y genera las evidencias.")
     ap.add_argument("--casos", required=True, nargs="+", help="una o varias carpetas de casos (solo lectura)")
     ap.add_argument("--salida", required=True, help="directorio donde se regeneran las evidencias")
@@ -652,9 +642,6 @@ def main(argv=None, visor=False):
     ap.add_argument("--mediciones", action="store_true",
                     help="además, vaciar <salida>/mediciones/ y regenerarla con los experimentos (tarda unos minutos; "
                          "también reescribe las figuras de pruebas/resultados_propios/)")
-    ap.add_argument("--sin-visor", dest="sin_visor", action="store_true",
-                    help="no abrir el visor al terminar (solo se abre al ejecutar el comando desde una terminal)")
-    ap.add_argument("--puerto", type=int, default=8765, help="puerto del visor (por defecto 8765)")
     args = ap.parse_args(argv)
     sin_tabla = args.sin_tabla
     partes = tuple(args.partes)
@@ -685,7 +672,8 @@ def main(argv=None, visor=False):
     limpiar_salida(salida)
     commit, sucio = version_codigo()
     version = commit + (" (con cambios sin commit)" if sucio else "")
-    fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    inicio = datetime.now()
+    fecha = inicio.strftime("%Y-%m-%d %H:%M:%S")
 
     filas = []
     casos_datos = []                            # (nombre, {"p1", "inst", "p2", "v1"}) para la tabla de comparación
@@ -722,13 +710,12 @@ def main(argv=None, visor=False):
         w = csv.writer(f)
         w.writerow(["caso", "parte", "resultado", "tiempo_s", "traza"])
         w.writerows(filas)
+    comando = "python3 run_all.py --casos %s --salida %s%s%s" % (
+        nombres_carpetas, args.salida, "" if partes == PARTES else " --partes " + " ".join(partes),
+        (" --sin-enfoques" if args.sin_enfoques else "") + (" --mediciones" if args.mediciones else ""))
     (salida / "version.txt").write_text(
         "Commit: %s\nCambios sin commit en src/ o run_all.py: %s\nFecha: %s\nPython: %s\nComando: %s\nCasos: %d\n"
-        % (commit, "sí" if sucio else "no", fecha, platform.python_version(),
-           "python3 run_all.py --casos %s --salida %s%s%s" % (nombres_carpetas, args.salida,
-                                                                   "" if partes == PARTES else " --partes " + " ".join(partes),
-                                                                   (" --sin-enfoques" if args.sin_enfoques else "")
-                                                                   + (" --mediciones" if args.mediciones else "")), len(archivos)),
+        % (commit, "sí" if sucio else "no", fecha, platform.python_version(), comando, len(archivos)),
         encoding="utf-8")
 
     fallidos = generar_mediciones(salida) if args.mediciones else []
@@ -737,10 +724,15 @@ def main(argv=None, visor=False):
           % (len(archivos), len(filas), errores, Path(args.salida) / "resumen.csv"))
     if sucio:
         print("Aviso: hay cambios sin commit; para la entrega, haz commit y vuelve a correr.")
-    if visor and not args.sin_visor and sys.stdout.isatty():
-        abrir_visor(args.puerto, salida)
+    encabezado = ["Versión del código: %s" % version, "Fecha: %s" % fecha, "Python: %s" % platform.python_version(),
+                  "Comando: %s" % comando, "Archivos leídos: %s" % ", ".join(str(a) for a in archivos)]
+    registros = escribir_registros(salida, filas, encabezado, inicio.strftime("%Y-%m-%d_%H%M%S"))
+    if registros:
+        print("\nArchivos para entregar, guardados en %s:" % salida)
+        for ruta in registros:
+            print("  %s" % ruta.name)
     return 1 if errores else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(visor=True))
+    sys.exit(main())

@@ -29,3 +29,6 @@ env/
 # --- Casos y resultados aleatorios del visor y de probar_aleatorios.py (se regeneran; no se suben) ---
 pruebas/casos_temporales/
 pruebas/resultados_temporales/
+
+# --- Resultados y logs de lo que se ejecuta desde las páginas del visor ---
+ejecuciones/
