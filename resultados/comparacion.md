@@ -1,6 +1,6 @@
 # Comparación de resultados
 
-Versión del código: 63f5858 · Generado: 2026-12-06 20:44:27 · Casos: 1
+Versión del código: f337dc7 · Generado: 2026-12-06 22:00:22 · Casos: 1
 
 El mínimo real (óptimo) de la Parte 2 y de la variante se calcula por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16; en la Parte 1 solo por fuerza bruta con n ≤ 12. Donde no se puede calcular aparece «—».
 
@@ -20,7 +20,7 @@ El mínimo real (óptimo) de la Parte 2 y de la variante se calcula por fuerza b
 
 | Relación | Casos | Con las dos tablas | Celdas (presupuesto) | Celdas (valor) | Tiempo presupuesto (ms) | Tiempo valor (ms) | La de menos celdas fue más rápida |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| B menor que D | 1 | 1 | 1533 | 3486 | 0.697 | 0.851 | 1 de 1 |
+| B menor que D | 1 | 1 | 1533 | 3486 | 0.372 | 0.366 | 0 de 1 |
 | B igual a D | 0 | 0 | — | — | — | — | — |
 | B mayor que D | 0 | 0 | — | — | — | — | — |
 
@@ -33,13 +33,13 @@ El mínimo real (óptimo) de la Parte 2 y de la variante se calcula por fuerza b
 | Enfoque | No llegó al mínimo | Contra el voraz base (mejor / igual / peor) | Razón máxima al óptimo | Pasó de H(d) | Tiempo medio (ms) |
 | --- | :---: | :---: | ---: | ---: | ---: |
 | Voraz base | 0 de 1 | — (es la referencia) | 1.000 | 0 | 0.035 |
-| Esenciales | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.032 |
-| Rareza | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.128 |
-| Parejas | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.165 |
+| Esenciales | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.039 |
+| Rareza | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.123 |
+| Parejas | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.166 |
 | Esenciales + rareza | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.109 |
-| Esenciales + parejas | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.171 |
-| Rareza + parejas | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.699 |
-| Los tres (enfoque D) | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.803 |
+| Esenciales + parejas | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.187 |
+| Rareza + parejas | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.800 |
+| Los tres (enfoque D) | 0 de 1 | 0 / 1 / 0 | 1.000 | 0 | 0.698 |
 
 No llegó al mínimo, según la densidad (casos con óptimo de cada una):
 
@@ -74,7 +74,7 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | n | B | Tabla usada | Etapas aceleradas | Costo usado | Presupuesto usado | Ahorro DP | Ahorro fuerza bruta | ¿Coinciden? | Duración inicial → final | Reducción | Tiempo DP (ms) |
 | --- | ---: | ---: | :---: | --- | ---: | ---: | ---: | ---: | :---: | --- | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 20 | 72 | presupuesto | [2, 3, 4, 6, 8, 12] | 72 | 100 % | 55 | — | — | 501 → 446 | 11.0 % | 0.697 |
+| entrada_G3_mochila_20_nodos | 20 | 72 | presupuesto | [2, 3, 4, 6, 8, 12] | 72 | 100 % | 55 | — | — | 501 → 446 | 11.0 % | 0.372 |
 
 ## Parte 2 (mínimo número) vs Variante 1 (mínimo costo)
 
@@ -82,7 +82,7 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | n | r | d | H(d) | P2: \|J\| | P2: óptimo | P2: razón | V1: \|J\| | V1: costo | V1: óptimo | V1: razón | Costo del J de la P2 | Ahorro de la V1 | P2 (ms) | V1 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 20 | 12 | 4 | 2.083 | 4 | 4 | 1.000 | 4 | 27 | 26 | 1.038 | 29 | 2 (7 %) | 0.031 | 0.040 |
+| entrada_G3_mochila_20_nodos | 20 | 12 | 4 | 2.083 | 4 | 4 | 1.000 | 4 | 27 | 26 | 1.038 | 29 | 2 (7 %) | 0.038 | 0.040 |
 
 
 ## Variante 2 — Presupuesto conjunto de auditoría y aceleración
@@ -91,14 +91,14 @@ a* es el costo mínimo de auditar; lo que sobra (B − a*) va a la mochila. «P�
 
 | Caso | Auditoría | B | a* | Costo del voraz | Ahorro | Ahorro con voraz | Pérdida | Tiempo (ms) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | solo completas | 100 | 26 | 27 | 56 | 55 | 1 | 0.612 |
-| entrada_G3_mochila_20_nodos | con parciales | 100 | 24 | 26 | 58 | 56 | 2 | 0.798 |
+| entrada_G3_mochila_20_nodos | solo completas | 100 | 26 | 27 | 56 | 55 | 1 | 0.606 |
+| entrada_G3_mochila_20_nodos | con parciales | 100 | 24 | 26 | 58 | 56 | 2 | 0.767 |
 
 ## Variante 3 — Etapas en paralelo
 
 | Caso | n | m | B | Sin acelerar | Óptimo | Heurística | Brecha | Exacto (ms) | Heurística (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 20 | 19 | 72 | 501 | 446 | 446 | 0 | 2087.747 | 0.123 |
+| entrada_G3_mochila_20_nodos | 20 | 19 | 72 | 501 | 446 | 446 | 0 | 1977.393 | 0.131 |
 
 ### Parte 1 — DP por presupuesto y por valor, caso por caso
 
@@ -106,11 +106,11 @@ Las dos tablas son exactas: cuando las dos caben deben dar el mismo ahorro. «Ce
 
 | Caso | n | B | D | Celdas presupuesto | Celdas valor | Ahorro presupuesto | Ahorro valor | ¿Coinciden? | Tiempo presupuesto (ms) | Tiempo valor (ms) | Solución del caso |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | --- |
-| entrada_G3_mochila_20_nodos | 20 | 72 | 165 | 1533 | 3486 | 55 | 55 | sí | 0.697 | 0.851 | por presupuesto |
+| entrada_G3_mochila_20_nodos | 20 | 72 | 165 | 1533 | 3486 | 55 | 55 | sí | 0.372 | 0.366 | por presupuesto |
 
 ### Parte 2 — tamaño de J de cada enfoque, caso por caso
 
-Cada celda es el número de interacciones que eligió el enfoque; menos es mejor. «Óptimo» es el mínimo real por fuerza bruta (solo con n ≤ 12). Las claves son los ingredientes: e = esenciales, r = rareza, p = parejas; «todo» = los tres.
+Cada celda es el número de interacciones que eligió el enfoque; menos es mejor. «Óptimo» es el mínimo real (fuerza bruta con n ≤ 12; si no, subconjuntos de categorías con r ≤ 16). Las claves son los ingredientes: e = esenciales, r = rareza, p = parejas; «todo» = los tres.
 
 | Caso | n | r | H(d) | Óptimo | Voraz base | Esenciales | Rareza | Parejas | Esenciales + rareza | Esenciales + parejas | Rareza + parejas | Los tres (enfoque D) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -120,5 +120,5 @@ Cada celda es el número de interacciones que eligió el enfoque; menos es mejor
 
 | Caso | Voraz base | Esenciales | Rareza | Parejas | Esenciales + rareza | Esenciales + parejas | Rareza + parejas | Los tres (enfoque D) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 0.035 | 0.032 | 0.128 | 0.165 | 0.109 | 0.171 | 0.699 | 0.803 |
+| entrada_G3_mochila_20_nodos | 0.035 | 0.039 | 0.123 | 0.166 | 0.109 | 0.187 | 0.800 | 0.698 |
 

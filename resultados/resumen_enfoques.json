@@ -1,6 +1,6 @@
 {
- "version": "63f5858",
- "fecha": "2026-12-06 20:44:27",
+ "version": "f337dc7",
+ "fecha": "2026-12-06 22:00:22",
  "casos": 1,
  "parte1": {
   "parametros": {
@@ -33,9 +33,9 @@
     "corridas": 1,
     "celdas_presupuesto": 1533,
     "celdas_valor": 3486,
-    "tiempo_presupuesto": 0.0006965810025576502,
-    "tiempo_valor": 0.0008511710038874298,
-    "regla_mas_rapida": 1,
+    "tiempo_presupuesto": 0.0003724490088643506,
+    "tiempo_valor": 0.00036622799234464765,
+    "regla_mas_rapida": 0,
     "regla_valida": 1
    },
    "B igual a D": {
@@ -72,7 +72,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 3.468600334599614e-05
+   "tiempo_medio_s": 3.5375996958464384e-05
   },
   "Esenciales": {
    "clave": "e",
@@ -82,7 +82,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 3.230100264772773e-05
+   "tiempo_medio_s": 3.8712998502887785e-05
   },
   "Rareza": {
    "clave": "r",
@@ -92,7 +92,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0001276199909625575
+   "tiempo_medio_s": 0.0001232920039910823
   },
   "Parejas": {
    "clave": "p",
@@ -102,7 +102,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.00016545099788345397
+   "tiempo_medio_s": 0.00016620200767647475
   },
   "Esenciales + rareza": {
    "clave": "er",
@@ -112,7 +112,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.00010945599933620542
+   "tiempo_medio_s": 0.000108584004919976
   },
   "Esenciales + parejas": {
    "clave": "ep",
@@ -122,7 +122,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.00017101199773605913
+   "tiempo_medio_s": 0.00018674098828341812
   },
   "Rareza + parejas": {
    "clave": "rp",
@@ -132,7 +132,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0006987350061535835
+   "tiempo_medio_s": 0.000799821995315142
   },
   "Los tres (enfoque D)": {
    "clave": "erp",
@@ -142,7 +142,7 @@
    "peor": 0,
    "razon_max": 1.0,
    "viola_cota": 0,
-   "tiempo_medio_s": 0.0008034019992919639
+   "tiempo_medio_s": 0.0006980909965932369
   },
   "instancias": 1,
   "con_optimo": 1,

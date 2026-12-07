@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 21:14:07 | Archivo: 12_limite_n12.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 12_limite_n12.json
 ==============================================================================
 Caso: 12_limite_n12
 Voraz — traza de elecciones
@@ -22,7 +22,7 @@ Cobertura final (categoría -> interacción):
   categoría R10 (Riesgo 10) -> interacción E10
 Interacciones auditadas: [10, 1, 2, 3, 4, 5, 9] (7): E10, E01, E02, E03, E04, E05, E09
 Cubre todas las categorías: sí
-Tiempo: 0.000037 s
+Tiempo: 0.000046 s
 Óptimo (fuerza bruta): [2, 3, 4, 5, 9, 10] (6): E02, E03, E04, E05, E09, E10
 Razón voraz / óptimo: 1.1667
 Cota H(d): 1.8333

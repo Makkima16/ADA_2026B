@@ -41,7 +41,7 @@ La primera entrega (problema base y Variante 1) se conserva. Entregables: inform
 - **Validación experimental:** semillas fijas, al menos 5 tamaños por algoritmo, mediana de 7 corridas y gráficas sin matplotlib. Los JSON van en `resultados/mediciones/` mediante `src/registro_mediciones.py`.
 - **Repositorio y manual:** código, dependencias, README, instrucciones de ejecución, estructura, formatos de entrada/salida y limitaciones.
 - **Casos de la profesora:** por caso, resultado, tiempo y traza (DP: decisiones y etapas; voraz: elección en cada paso y cobertura; variantes: lo mismo que corresponda).
-- **Pendiente (integrante 3):** mostrar las Variantes 2 a 4 en la página de pruebas aleatorias del visor. Si cambia `src/` o `run_all.py`, regenerar `resultados/`.
+- **Visor:** una página por cada parte y variante (`/ponderada` es la 1 y `/cruces` la 4) y las pruebas aleatorias con resultados de las cuatro variantes. Si cambia `src/` o `run_all.py`, regenerar `resultados/`.
 - **Reparto:** la integrante 1 sigue en el grupo, pero ahora se encarga de unos talleres; el integrante 2 asumió lo que faltaba de su parte (2026-12-05).
 
 **Formato de los casos:** llegó un ejemplo (`entrada_G3_mochila_20_nodos.json`) y se lee tal cual para las dos partes y la variante. Si los casos finales cambian, se adapta solo la lectura. `flujo` (aristas del DAG, V3) y `presupuesto_conjunto_aceleracion_y_auditoria` (V2) se leen; la `importancia` de las categorías se lee y se guarda, sin usar. Un caso que trae el presupuesto conjunto y no `presupuesto_aceleracion_B` es solo de la Variante 2 (más la Parte 2 y la Variante 1): la Parte 1 y la Variante 3 figuran como «no aplica».
@@ -66,7 +66,7 @@ src/auditoria/        # lo que decide qué interacciones auditar
   variante1_ponderada/ #  Variante 1: ponderada.py, opciones, lectura, resolver, traza y experimento_ponderada.py
 src/generacion_casos/ # generador de casos aleatorios (formato JSON de la profesora), vaciado seguro de las carpetas temporales y prueba vía run_all.py
 src/registro_mediciones.py # guarda los JSON de mediciones con la versión del código y arma indice.json
-frontend/             # visor local de apoyo (inicio, Parte 1, Parte 2, Variante 3 y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/ y src/generacion_casos/
+frontend/             # visor local de apoyo (inicio, resultados, dos partes, cuatro variantes, gráficas y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/ y src/generacion_casos/
 casos/                # casos de la profesora (SOLO LECTURA)
 data/                 # datos de prueba de la segunda entrega (SOLO LECTURA)
 resultados/           # salida, tiempo y traza por caso (se regenera completo)

@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 21:14:07 | Archivo: 15_n20_r40.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 15_n20_r40.json
 ==============================================================================
 Caso: 15_n20_r40   (n = 20 interacciones, r = 40 categorías)
 
@@ -20,7 +20,7 @@ Enfoque: Voraz base   [clave voraz base]
   Paso 10: interacción 9 (E09) | categorías nuevas {R30} | faltan {R16, R25}
   Paso 11: interacción 14 (E14) | categorías nuevas {R16} | faltan {R25}
   Paso 12: interacción 20 (E20) | categorías nuevas {R25} | faltan {}
-Interacciones auditadas: [8, 15, 1, 18, 10, 3, 5, 6, 4, 9, 14, 20] (12) | cubre todo: sí | tiempo 0.075 ms
+Interacciones auditadas: [8, 15, 1, 18, 10, 3, 5, 6, 4, 9, 14, 20] (12) | cubre todo: sí | tiempo 0.080 ms
 
 ==============================================================================
 Enfoque: Esenciales   [clave e]
@@ -36,7 +36,7 @@ Interacciones esenciales (únicas de alguna categoría): 3 (E03), 8 (E08), 9 (E0
   Paso 8: interacción 20 (E20) | categorías nuevas {R25, R33} | faltan {R02, R08, R20, R29}
   Paso 9: interacción 5 (E05) | categorías nuevas {R02, R08, R20} | faltan {R29}
   Paso 10: interacción 4 (E04) | categorías nuevas {R29} | faltan {}
-Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.040 ms
+Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.043 ms
 Contra el voraz base: 2 interacciones menos (mejor)
 
 ==============================================================================
@@ -52,7 +52,7 @@ Enfoque: Rareza   [clave r]
   Paso 8: interacción 14 (E14) | categorías nuevas {R14, R16} | faltan {R25, R29, R33}
   Paso 9: interacción 20 (E20) | categorías nuevas {R25, R33} | faltan {R29}
   Paso 10: interacción 4 (E04) | categorías nuevas {R29} | faltan {}
-Interacciones auditadas: [15, 10, 3, 8, 18, 9, 5, 14, 20, 4] (10) | cubre todo: sí | tiempo 0.257 ms
+Interacciones auditadas: [15, 10, 3, 8, 18, 9, 5, 14, 20, 4] (10) | cubre todo: sí | tiempo 0.277 ms
 Contra el voraz base: 2 interacciones menos (mejor)
 
 ==============================================================================
@@ -69,7 +69,7 @@ Enfoque: Parejas   [clave p]
   Paso 9: interacción 14 (E14) | categorías nuevas {R14, R16} | faltan {R25, R29} | pareja (4, 14)
   Paso 10: interacción 4 (E04) | categorías nuevas {R29} | faltan {R25} | pareja (4, 20)
   Paso 11: interacción 20 (E20) | categorías nuevas {R25} | faltan {}
-Interacciones auditadas: [8, 15, 1, 18, 10, 3, 5, 9, 14, 4, 20] (11) | cubre todo: sí | tiempo 0.445 ms
+Interacciones auditadas: [8, 15, 1, 18, 10, 3, 5, 9, 14, 4, 20] (11) | cubre todo: sí | tiempo 0.474 ms
 Contra el voraz base: 1 interacciones menos (mejor)
 
 ==============================================================================
@@ -86,7 +86,7 @@ Interacciones esenciales (únicas de alguna categoría): 3 (E03), 8 (E08), 9 (E0
   Paso 8: interacción 20 (E20) | categorías nuevas {R25, R33} | faltan {R02, R08, R20, R29}
   Paso 9: interacción 5 (E05) | categorías nuevas {R02, R08, R20} | faltan {R29}
   Paso 10: interacción 4 (E04) | categorías nuevas {R29} | faltan {}
-Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.069 ms
+Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.074 ms
 Contra el voraz base: 2 interacciones menos (mejor)
 
 ==============================================================================
@@ -103,7 +103,7 @@ Interacciones esenciales (únicas de alguna categoría): 3 (E03), 8 (E08), 9 (E0
   Paso 8: interacción 20 (E20) | categorías nuevas {R25, R33} | faltan {R02, R08, R20, R29}
   Paso 9: interacción 5 (E05) | categorías nuevas {R02, R08, R20} | faltan {R29} | pareja (4, 5)
   Paso 10: interacción 4 (E04) | categorías nuevas {R29} | faltan {}
-Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.079 ms
+Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.093 ms
 Contra el voraz base: 2 interacciones menos (mejor)
 
 ==============================================================================
@@ -119,7 +119,7 @@ Enfoque: Rareza + parejas   [clave rp]
   Paso 8: interacción 14 (E14) | categorías nuevas {R14, R16} | faltan {R25, R29, R33} | pareja (14, 20)
   Paso 9: interacción 20 (E20) | categorías nuevas {R25, R33} | faltan {R29} | pareja (4, 20)
   Paso 10: interacción 4 (E04) | categorías nuevas {R29} | faltan {}
-Interacciones auditadas: [15, 10, 3, 8, 18, 9, 5, 14, 20, 4] (10) | cubre todo: sí | tiempo 1.408 ms
+Interacciones auditadas: [15, 10, 3, 8, 18, 9, 5, 14, 20, 4] (10) | cubre todo: sí | tiempo 1.564 ms
 Contra el voraz base: 2 interacciones menos (mejor)
 
 ==============================================================================
@@ -136,5 +136,5 @@ Interacciones esenciales (únicas de alguna categoría): 3 (E03), 8 (E08), 9 (E0
   Paso 8: interacción 20 (E20) | categorías nuevas {R25, R33} | faltan {R02, R08, R20, R29}
   Paso 9: interacción 5 (E05) | categorías nuevas {R02, R08, R20} | faltan {R29} | pareja (4, 5)
   Paso 10: interacción 4 (E04) | categorías nuevas {R29} | faltan {}
-Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.299 ms
+Interacciones auditadas: [3, 8, 9, 10, 14, 15, 18, 20, 5, 4] (10) | cubre todo: sí | tiempo 0.319 ms
 Contra el voraz base: 2 interacciones menos (mejor)

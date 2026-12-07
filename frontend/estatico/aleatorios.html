@@ -21,10 +21,13 @@
     <div class="acciones-cab">
       <nav class="selector-parte" aria-label="Cambiar de parte">
         <a href="/">Inicio</a>
-        <a href="/aceleracion">Parte 1 · Aceleración</a>
-        <a href="/auditoria">Parte 2 · Auditoría</a>
-        <a href="/conjunto">Variante 2 · Conjunto</a>
-        <a href="/paralelo">Variante 3 · En paralelo</a>
+        <a href="/resultados">Resultados</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
         <a href="/graficas">Gráficas</a>
         <a href="/aleatorios" aria-current="page">Pruebas aleatorias</a>
       </nav>
@@ -56,7 +59,7 @@
     </div>
     <div class="modos" role="radiogroup" aria-labelledby="titulo-modo">
       <label class="modo"><input type="radio" name="modo" value="completo" checked>
-        <b>Las dos partes y la variante</b>
+        <b>Las dos partes y las cuatro variantes</b>
         <span>Hasta <b id="lim-completo">500</b> casos. Cada caso se guarda como archivo y se revisa con todos los métodos del proyecto (con el script <span class="mono">run_all.py</span>): queda su resultado, tiempo y traza.</span></label>
       <label class="modo"><input type="radio" name="modo" value="pd">
         <b>Solo Parte 1 (programación dinámica)</b>
@@ -93,10 +96,16 @@
           <label><input type="checkbox" name="densidad" value="medio" checked> medio</label>
           <label><input type="checkbox" name="densidad" value="denso" checked> denso</label>
         </fieldset>
+        <label>Cómo se conectan las etapas (Variantes 3 y 4)
+          <select id="al-flujo">
+            <option value="mezclados" selected>Mezclados: mitad sin cruces y mitad con cruces</option>
+            <option value="sin_cruces">Sin cruces (Variante 3)</option>
+            <option value="con_cruces">Con cruces (Variante 4)</option>
+          </select></label>
         <button class="btn grande" id="al-generar" type="button">Generar casos</button>
         <button class="btn primario grande" id="al-probar" type="button" disabled>Probar los casos</button>
       </div>
-      <details class="plegable"><summary>Detalle técnico: cómo se comprueba y dónde quedan los archivos</summary><p class="nota">Se compara además contra el mínimo real: por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16. Los casos se escriben en <span class="mono">pruebas/casos_temporales/</span> y las evidencias en <span class="mono">pruebas/resultados_temporales/</span>; las dos carpetas se vacían en cada corrida y no se suben a git.</p></details>
+      <details class="plegable"><summary>Detalle técnico: cómo se comprueba y dónde quedan los archivos</summary><p class="nota">Con menos de 4 etapas el flujo queda en fila, y las ramas solo se cruzan desde 6 etapas. El mejor resultado de las Variantes 3 y 4 se calcula hasta n = 20 y cada caso de ese tamaño tarda unos 2 segundos; la corrida se corta a los 5 minutos. Se compara además contra el mínimo real: por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16. Los casos se escriben en <span class="mono">pruebas/casos_temporales/</span> y las evidencias en <span class="mono">pruebas/resultados_temporales/</span>; las dos carpetas se vacían en cada corrida y no se suben a git.</p></details>
 
       <div class="subida" id="zona-subida">
         <h3 class="subtitulo-pruebas">¿Tienes tus propios casos? (por ejemplo, los de la profesora)</h3>
@@ -201,6 +210,9 @@
       <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 1</span> Auditoría ponderada por costo · solo completas (versión principal)</h3>
       <p class="nota-cmp">Cada interacción tiene su propio costo de auditoría (a_j en la definición de la variante). Con n ≤ 12 el mínimo real sale por fuerza bruta; con n mayor y r ≤ 16, por subconjuntos de categorías.</p>
       <div class="resumen" id="var-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="var-tabla"></table></div>
+      </details>
     </div>
 
     <div id="res-varp" class="bloque-parte oculto">
@@ -209,9 +221,36 @@
       <div class="resumen" id="varp-stats"></div>
     </div>
 
+    <div id="res-v2" class="bloque-parte oculto">
+      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 2</span> Un solo presupuesto para auditar y acelerar</h3>
+      <p class="nota-cmp">Primero se paga la auditoría más barata (a*) y lo que sobra se usa para acelerar. «Pérdida» es el ahorro que se deja de obtener si la auditoría la elige el método rápido.</p>
+      <div class="resumen" id="v2-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="v2-tabla"></table></div>
+      </details>
+    </div>
+
+    <div id="res-v3" class="bloque-parte oculto">
+      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 3</span> Etapas en paralelo, sin cruces</h3>
+      <p class="nota-cmp">El proceso dura lo que su camino más largo. Se compara el método rápido con el mejor resultado posible.</p>
+      <div class="resumen" id="v3-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="v3-tabla"></table></div>
+      </details>
+    </div>
+
+    <div id="res-v4" class="bloque-parte oculto">
+      <h3 class="subtitulo-parte"><span class="etiqueta-parte">Variante 4</span> Ramas que se cruzan</h3>
+      <p class="nota-cmp">Además se prueba mirar una sola ruta, como si fuera la Parte 1: «promete» es lo que parece durar y «dura» es lo que de verdad dura el proceso.</p>
+      <div class="resumen" id="v4-stats"></div>
+      <details class="plegable"><summary>Ver caso por caso, con su traza</summary>
+      <div style="overflow-x:auto;max-height:420px"><table class="tabla-cmp tabla-pruebas" id="v4-tabla"></table></div>
+      </details>
+    </div>
+
     <div id="res-selector" class="bloque-parte oculto">
       <h3 class="subtitulo-parte"><span class="etiqueta-parte">Un caso</span> Ver un caso en detalle</h3>
-      <p class="nota-cmp">Elige un caso: aquí ves su resultado en cada parte y puedes abrirlo <b>paso a paso</b> en el visor de la Parte 1 o de la Parte 2.</p>
+      <p class="nota-cmp">Elige un caso: aquí ves su resultado en cada parte y puedes abrirlo <b>paso a paso</b> en el visor de cada parte o variante.</p>
       <div class="selector-caso">
         <button class="btn mini" id="caso-ant" type="button" aria-label="Caso anterior">‹</button>
         <label class="selector-lista"><span>Caso</span><select id="sel-caso"></select></label>

@@ -170,8 +170,10 @@ def test_generar_probar_y_resumen_por_parte(url, carpetas):
     estado, d = _post(url, "/api/aleatorios/generar", {"cantidad": 6, "semilla": 3, "n_min": 5, "n_max": 9, "r_min": 4, "r_max": 7})
     assert estado == 200 and len(d["casos"]) == 6 and d["enfoques"] == {}
     estado, d = _post(url, "/api/aleatorios/probar", {})
-    assert estado == 200 and len(d["resumen"]) == 6 * 16
+    assert estado == 200 and not [f for f in d["resumen"] if f["resultado"].startswith("ERROR")]
     e = d["enfoques"]
+    assert e["variante2"]["casos"] >= 6 and e["variante3"]["casos"] + e["variante4"]["casos"] == 6    # con n < 6 no caben cruces
+    assert e["variante4"]["con_optimo"] == len(e["variante4"]["filas"]) > 0
     assert e["casos"] == 6 and e["parte1"]["hechas"] == 6 and e["parte2"]["instancias"] == 6 and e["variante"]["casos"] == 6
     assert e["variante_parcial"]["casos"] == 6 and e["variante_parcial"]["con_parcial"] > 0    # la extensión con parciales se mide aparte
     assert e["parte1"]["ambas"]["coinciden"] == e["parte1"]["ambas"]["corridas"] == 6          # las dos DP dan lo mismo
@@ -281,8 +283,10 @@ def test_variante_no_factible(url):
 
 
 def test_la_pagina_de_la_variante_y_su_script_se_sirven(url):
-    with urllib.request.urlopen(url + "/auditoria") as r:
+    with urllib.request.urlopen(url + "/ponderada") as r:
         cuerpo = r.read().decode("utf-8")
-        assert 'id="panel-variante"' in cuerpo and 'data-vista="variante"' in cuerpo and "variante.js" in cuerpo
+        assert 'id="panel-variante"' in cuerpo and "variante.js" in cuerpo
+    with urllib.request.urlopen(url + "/auditoria") as r:
+        assert 'id="panel-variante"' not in r.read().decode("utf-8")          # /auditoria es solo la Parte 2
     with urllib.request.urlopen(url + "/estatico/variante.js") as r:
         assert "/api/auditoria/variante" in r.read().decode("utf-8")

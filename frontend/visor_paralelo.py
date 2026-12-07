@@ -1,4 +1,4 @@
-"""Datos de la Variante 3 para el visor (página /paralelo).
+"""Datos de las Variantes 3 y 4 para el visor (páginas /paralelo y /cruces).
 
 No contiene lógica del problema: lee con `aceleracion.variante3_paralelo.lectura`, resuelve con
 `resolver_caso` y toma la evidencia de `formatear_resultado`. Solo agrega lo que
@@ -16,6 +16,8 @@ from aceleracion.variante3_paralelo.lectura import leer_instancia
 from aceleracion.variante3_paralelo.resolver import resolver_caso
 from aceleracion.variante3_paralelo.ruta import orden_topologico
 from aceleracion.variante3_paralelo.traza import formatear_resultado
+from aceleracion.variante4_cruces.traza import formatear_variante4
+from aceleracion.variante4_cruces.variante4 import duraciones_con, resolver_variante4
 
 RAIZ = Path(__file__).resolve().parents[1]
 CASO_DOCENTE = RAIZ / "casos" / "entrada_G3_mochila_20_nodos.json"
@@ -41,15 +43,43 @@ def _solucion(s):
             "ruta": s.ruta_critica, "tiempo_s": s.tiempo_s, "valida": s.valida}
 
 
-def analizar(texto, nombre):
-    """Lee y resuelve el caso; devuelve lo que dibuja la página. Lanza ValueError si el caso no sirve."""
+def _leer(texto, nombre):
     with tempfile.TemporaryDirectory(prefix="frontend_paralelo_") as directorio:
         camino = Path(directorio) / ("%s.json" % nombre)
         camino.write_text(texto, encoding="utf-8")
         inst = leer_instancia(camino)
     if len(inst.t) > MAX_ETAPAS_VISOR:
         raise ValueError("el visor admite hasta %d etapas (el caso tiene %d)" % (MAX_ETAPAS_VISOR, len(inst.t)))
+    return inst
+
+
+def analizar(texto, nombre):
+    """Variante 3: lee y resuelve el caso. Lanza ValueError si el caso no sirve."""
+    inst = _leer(texto, nombre)
     r = resolver_caso(inst)
+    return _datos(inst, r, formatear_resultado(r))
+
+
+def analizar_cruces(texto, nombre):
+    """Variante 4: lo de la Variante 3 más la mochila sobre una sola ruta y la tabla de rutas."""
+    inst = _leer(texto, nombre)
+    v4 = resolver_variante4(inst)
+    datos = _datos(inst, v4.base, formatear_variante4(v4))
+    m = v4.sobre_ruta_original
+    columnas = [("Sin acelerar", []), ("Mochila sobre una ruta", m.aceleradas), ("Método rápido", v4.base.heuristica.aceleradas)]
+    if v4.base.exacto is not None:
+        columnas.append(("Mejor posible", v4.base.exacto.aceleradas))
+    filas = []
+    for ruta in v4.rutas or []:
+        filas.append({"ruta": ruta, "duraciones": [sum(duraciones_con(inst, a)[i - 1] for i in ruta) for _, a in columnas]})
+    datos["mochila"] = {"ruta": m.ruta, "aceleradas": m.aceleradas, "costo": m.costo, "promete": m.duracion_ruta_despues,
+                        "duracion": m.duracion_flujo, "ruta_critica": m.ruta_critica_flujo, "tiempo_s": m.tiempo_s}
+    datos["rutas"] = {"total": v4.total_rutas, "columnas": [nombre for nombre, _ in columnas],
+                      "filas": filas if v4.rutas is not None else None}
+    return datos
+
+
+def _datos(inst, r, evidencia):
     return {
         "nombre": r.nombre, "n": r.n, "m": r.m, "B": r.B,
         "ids": [inst.etiqueta_etapa(i) for i in range(1, r.n + 1)],
@@ -61,7 +91,7 @@ def analizar(texto, nombre):
         "pasos": [{"ruta": p.ruta, "duracion_antes": p.duracion_antes, "candidatas": p.candidatas,
                    "etapa": p.etapa, "restante": p.restante, "duracion_despues": p.duracion_despues}
                   for p in r.pasos],
-        "evidencia": formatear_resultado(r),
+        "evidencia": evidencia,
     }
 
 
@@ -91,3 +121,16 @@ def ejemplos():
                       "descripcion": "20 etapas en cadena: coincide con la Parte 1",
                       "texto": CASO_DOCENTE.read_text(encoding="utf-8")})
     return lista
+
+
+@lru_cache(maxsize=1)
+def ejemplos_cruces():
+    """Casos con ramas que se cruzan que ya están en el repositorio."""
+    candidatos = [
+        (RAIZ / "pruebas" / "casos_propios" / "variante4" / "simulado_cruces.json", "Seis etapas, dos cruces",
+         "Mirar una sola ruta promete mucho menos de lo que el proceso dura de verdad"),
+        (RAIZ / "data" / "data-segunda-entrega" / "g3" / "variante_4.json", "Dato de prueba de la segunda entrega",
+         "Diez etapas con varios cruces"),
+    ]
+    return [{"nombre": ruta.stem, "titulo": titulo, "descripcion": descripcion, "texto": ruta.read_text(encoding="utf-8")}
+            for ruta, titulo, descripcion in candidatos if ruta.is_file()]

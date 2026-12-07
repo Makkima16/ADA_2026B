@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 20:46:52 | Archivo: variante_1.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: variante_1.json
 ==============================================================================
 Caso: variante_1
 Voraz — traza de elecciones
@@ -16,7 +16,7 @@ Cobertura final (categoría -> interacción):
   categoría R8 (r8) -> interacción E06
 Interacciones auditadas: [1, 6, 5] (3): E01, E06, E05
 Cubre todas las categorías: sí
-Tiempo: 0.000035 s
+Tiempo: 0.000024 s
 Óptimo (fuerza bruta): [1, 5, 6] (3): E01, E05, E06
 Razón voraz / óptimo: 1.0000
 Cota H(d): 1.8333

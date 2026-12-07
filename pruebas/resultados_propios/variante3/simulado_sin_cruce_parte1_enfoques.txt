@@ -1,14 +1,14 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 20:46:52 | Archivo: simulado_sin_cruce.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: simulado_sin_cruce.json
 ==============================================================================
 Caso: simulado_sin_cruce   (n = 4 etapas, B = 4, D = suma de ahorros = 20)
 
 Límite de celdas por tabla: 10000000
 
 DP por presupuesto (base): 25 celdas, cabe
-    etapas aceleradas [3] | costo 4 de B = 4 | ahorro 8 | duración 45 -> 37 | tiempo 0.024 ms | válida: sí
+    etapas aceleradas [3] | costo 4 de B = 4 | ahorro 8 | duración 45 -> 37 | tiempo 0.026 ms | válida: sí
     fuerza bruta (n <= 12): ahorro 8 (coincide)
 DP por valor: 105 celdas, cabe
-    etapas aceleradas [3] | costo 4 de B = 4 | ahorro 8 | duración 45 -> 37 | tiempo 0.033 ms | válida: sí
+    etapas aceleradas [3] | costo 4 de B = 4 | ahorro 8 | duración 45 -> 37 | tiempo 0.034 ms | válida: sí
     fuerza bruta (n <= 12): ahorro 8 (coincide)
 
 Las dos tablas dieron el mismo ahorro (8).

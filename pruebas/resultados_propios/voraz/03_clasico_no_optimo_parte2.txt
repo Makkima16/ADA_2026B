@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 21:14:07 | Archivo: 03_clasico_no_optimo.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 03_clasico_no_optimo.json
 ==============================================================================
 Caso: 03_clasico_no_optimo
 Voraz — traza de elecciones
@@ -14,7 +14,7 @@ Cobertura final (categoría -> interacción):
   categoría R06 (Riesgo 6) -> interacción E03
 Interacciones auditadas: [1, 2, 3] (3): E01, E02, E03
 Cubre todas las categorías: sí
-Tiempo: 0.000009 s
+Tiempo: 0.000010 s
 Óptimo (fuerza bruta): [2, 3] (2): E02, E03
 Razón voraz / óptimo: 1.5000
 Cota H(d): 2.0833

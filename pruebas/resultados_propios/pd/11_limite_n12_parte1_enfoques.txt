@@ -1,16 +1,16 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 21:14:04 | Archivo: 11_limite_n12.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: 11_limite_n12.json
 ==============================================================================
 Caso: 11_limite_n12   (n = 12 etapas, B = 85, D = suma de ahorros = 176)
 
 Límite de celdas por tabla: 10000000
 
 DP por presupuesto (base): 1118 celdas, cabe
-    etapas aceleradas [2, 3, 7, 8, 9, 10, 12] | costo 85 de B = 85 | ahorro 144 | duración 305 -> 161 | tiempo 0.229 ms | válida: sí
+    etapas aceleradas [2, 3, 7, 8, 9, 10, 12] | costo 85 de B = 85 | ahorro 144 | duración 305 -> 161 | tiempo 0.228 ms | válida: sí
     fuerza bruta (n <= 12): ahorro 144 (coincide)
 DP por valor: 2301 celdas, cabe
-    etapas aceleradas [2, 3, 7, 8, 9, 10, 12] | costo 85 de B = 85 | ahorro 144 | duración 305 -> 161 | tiempo 0.226 ms | válida: sí
+    etapas aceleradas [2, 3, 7, 8, 9, 10, 12] | costo 85 de B = 85 | ahorro 144 | duración 305 -> 161 | tiempo 0.284 ms | válida: sí
     fuerza bruta (n <= 12): ahorro 144 (coincide)
 
 Las dos tablas dieron el mismo ahorro (144).
-Más rápida en este caso: DP por valor. Menos celdas: DP por presupuesto.
+Más rápida en este caso: DP por presupuesto. Menos celdas: DP por presupuesto.
 Solución del caso (la que se reporta en la evidencia de la Parte 1): DP por presupuesto (base).

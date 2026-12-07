@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 21:14:07 | Archivo: 18_n30_r30_parejas_peor.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 18_n30_r30_parejas_peor.json
 ==============================================================================
 Caso: 18_n30_r30_parejas_peor
 Voraz — traza de elecciones
@@ -41,5 +41,5 @@ Cobertura final (categoría -> interacción):
   categoría R30 (Riesgo 30) -> interacción E19
 Interacciones auditadas: [30, 6, 19, 7, 23, 4] (6): E30, E06, E19, E07, E23, E04
 Cubre todas las categorías: sí
-Tiempo: 0.000063 s
+Tiempo: 0.000072 s
 Cota H(d): 3.0199

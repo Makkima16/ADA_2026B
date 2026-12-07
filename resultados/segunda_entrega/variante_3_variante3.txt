@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 20:46:52 | Archivo: variante_3.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: variante_3.json
 ==============================================================================
 Caso: variante_3
 Variante 3: etapas en paralelo (n = 10, m = 11, B = 20)
@@ -11,7 +11,7 @@ Exacto (enumeración de subconjuntos)
   Duración final: 48 (ahorro 21)
   Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E10
   Comprobación de la solución: correcta
-  Tiempo: 0.003534 s
+  Tiempo: 0.002990 s
 
 Heurística (mejor d/c en la ruta crítica; sin garantía)
   Etapas aceleradas: E02, E03, E06, E07
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 57 (ahorro 12)
   Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E10
   Comprobación de la solución: correcta
-  Tiempo: 0.000135 s
+  Tiempo: 0.000062 s
 
 Brecha de la heurística (duración menos la óptima): 9
 

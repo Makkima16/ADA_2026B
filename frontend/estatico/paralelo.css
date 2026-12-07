@@ -58,3 +58,4 @@
 .nodo .cd { font-size: 11px; fill: var(--texto-2); }
 
 .evidencia pre { white-space: pre-wrap; }
+#cruces .respuesta { margin-bottom: 12px; }

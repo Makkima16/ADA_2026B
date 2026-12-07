@@ -13,28 +13,28 @@ img{max-width:100%;border:1px solid #e5e7eb;margin:8px 0 18px}
 <p class="nota">Generado por <code>src/aceleracion/variante3_paralelo/experimento_graficas.py</code>. Los tiempos dependen de la máquina.</p>
 <h2>Tiempo del exacto contra 2^n · (n + m)</h2>
 <table><tr><th>n</th><th>m</th><th>Trabajo teórico</th><th>Mediana (s)</th><th>Cociente</th></tr>
-<tr><td>8</td><td>9</td><td>4.352</td><td>0.000800</td><td>1.839e-07</td></tr>
-<tr><td>10</td><td>15</td><td>25.600</td><td>0.004090</td><td>1.598e-07</td></tr>
-<tr><td>12</td><td>14</td><td>106.496</td><td>0.018634</td><td>1.750e-07</td></tr>
-<tr><td>14</td><td>27</td><td>671.744</td><td>0.096658</td><td>1.439e-07</td></tr>
-<tr><td>16</td><td>25</td><td>2.686.976</td><td>0.411265</td><td>1.531e-07</td></tr>
-<tr><td>18</td><td>38</td><td>14.680.064</td><td>1.986793</td><td>1.353e-07</td></tr></table>
+<tr><td>8</td><td>9</td><td>4.352</td><td>0.000741</td><td>1.703e-07</td></tr>
+<tr><td>10</td><td>15</td><td>25.600</td><td>0.003993</td><td>1.560e-07</td></tr>
+<tr><td>12</td><td>14</td><td>106.496</td><td>0.017226</td><td>1.618e-07</td></tr>
+<tr><td>14</td><td>27</td><td>671.744</td><td>0.091632</td><td>1.364e-07</td></tr>
+<tr><td>16</td><td>25</td><td>2.686.976</td><td>0.388591</td><td>1.446e-07</td></tr>
+<tr><td>18</td><td>38</td><td>14.680.064</td><td>1.937624</td><td>1.320e-07</td></tr></table>
 <img src="figura_v3_exacto.svg" alt="Tiempo del exacto frente al trabajo teórico">
 <h2>Tiempo de la heurística contra n · (n + m)</h2>
 <table><tr><th>n</th><th>m</th><th>Pasos</th><th>Trabajo teórico</th><th>Mediana (s)</th><th>Cociente</th></tr>
-<tr><td>50</td><td>122</td><td>13</td><td>8.600</td><td>0.000550</td><td>6.396e-08</td></tr>
-<tr><td>100</td><td>492</td><td>23</td><td>59.200</td><td>0.002690</td><td>4.544e-08</td></tr>
-<tr><td>200</td><td>1998</td><td>93</td><td>439.600</td><td>0.035678</td><td>8.116e-08</td></tr>
-<tr><td>400</td><td>7957</td><td>161</td><td>3.342.800</td><td>0.280132</td><td>8.380e-08</td></tr>
-<tr><td>800</td><td>31735</td><td>285</td><td>26.028.000</td><td>1.941378</td><td>7.459e-08</td></tr></table>
+<tr><td>50</td><td>122</td><td>13</td><td>8.600</td><td>0.000719</td><td>8.356e-08</td></tr>
+<tr><td>100</td><td>492</td><td>23</td><td>59.200</td><td>0.002616</td><td>4.420e-08</td></tr>
+<tr><td>200</td><td>1998</td><td>93</td><td>439.600</td><td>0.036630</td><td>8.333e-08</td></tr>
+<tr><td>400</td><td>7957</td><td>161</td><td>3.342.800</td><td>0.263489</td><td>7.882e-08</td></tr>
+<tr><td>800</td><td>31735</td><td>285</td><td>26.028.000</td><td>1.820508</td><td>6.994e-08</td></tr></table>
 <img src="figura_v3_heuristica.svg" alt="Tiempo de la heurística frente al trabajo teórico">
 <h2>Exacto contra heurística en las mismas instancias</h2>
 <table><tr><th>n</th><th>% óptimas</th><th>Razón media</th><th>Razón máxima</th><th>Tiempo exacto (s)</th><th>Tiempo heurística (s)</th></tr>
-<tr><td>6</td><td>91.5%</td><td>1.0105</td><td>1.3529</td><td>0.000171</td><td>0.000028</td></tr>
-<tr><td>8</td><td>83.0%</td><td>1.0127</td><td>1.2188</td><td>0.000820</td><td>0.000044</td></tr>
-<tr><td>10</td><td>79.5%</td><td>1.0130</td><td>1.1935</td><td>0.004222</td><td>0.000075</td></tr>
-<tr><td>12</td><td>69.5%</td><td>1.0171</td><td>1.2333</td><td>0.020740</td><td>0.000105</td></tr>
-<tr><td>14</td><td>61.5%</td><td>1.0207</td><td>1.1915</td><td>0.099513</td><td>0.000135</td></tr></table>
+<tr><td>6</td><td>91.5%</td><td>1.0105</td><td>1.3529</td><td>0.000168</td><td>0.000029</td></tr>
+<tr><td>8</td><td>83.0%</td><td>1.0127</td><td>1.2188</td><td>0.000787</td><td>0.000042</td></tr>
+<tr><td>10</td><td>79.5%</td><td>1.0130</td><td>1.1935</td><td>0.003999</td><td>0.000064</td></tr>
+<tr><td>12</td><td>69.5%</td><td>1.0171</td><td>1.2333</td><td>0.019795</td><td>0.000101</td></tr>
+<tr><td>14</td><td>61.5%</td><td>1.0207</td><td>1.1915</td><td>0.095247</td><td>0.000131</td></tr></table>
 <img src="figura_v3_comparacion.svg" alt="Tiempo mediano del exacto y de la heurística">
 <img src="figura_v3_brecha.svg" alt="Brecha de la heurística frente al óptimo">
 </body></html>

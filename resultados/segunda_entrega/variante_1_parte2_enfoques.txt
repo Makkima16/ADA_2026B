@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 20:46:52 | Archivo: variante_1.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: variante_1.json
 ==============================================================================
 Caso: variante_1   (n = 10 interacciones, r = 8 categorías)
 
@@ -11,7 +11,7 @@ Enfoque: Voraz base   [clave voraz base]
   Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8}
   Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5}
   Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
-Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.024 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.019 ms | razón al óptimo 1.000
 
 ==============================================================================
 Enfoque: Esenciales   [clave e]
@@ -20,7 +20,7 @@ Interacciones esenciales (únicas de alguna categoría): ninguna
   Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8}
   Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5}
   Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
-Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.032 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.023 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -29,7 +29,7 @@ Enfoque: Rareza   [clave r]
   Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8}
   Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5}
   Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
-Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.071 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.060 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -38,7 +38,7 @@ Enfoque: Parejas   [clave p]
   Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8} | pareja (1, 6)
   Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5} | pareja (5, 6)
   Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
-Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.055 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.051 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -58,7 +58,7 @@ Interacciones esenciales (únicas de alguna categoría): ninguna
   Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8} | pareja (1, 6)
   Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5} | pareja (5, 6)
   Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
-Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.046 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.044 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -67,7 +67,7 @@ Enfoque: Rareza + parejas   [clave rp]
   Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8} | pareja (1, 6)
   Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5} | pareja (5, 6)
   Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
-Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.164 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.180 ms | razón al óptimo 1.000
 Contra el voraz base: igual
 
 ==============================================================================
@@ -77,5 +77,5 @@ Interacciones esenciales (únicas de alguna categoría): ninguna
   Paso 1: interacción 1 (E01) | categorías nuevas {R1, R2, R3} | faltan {R4, R5, R6, R7, R8} | pareja (1, 6)
   Paso 2: interacción 6 (E06) | categorías nuevas {R6, R7, R8} | faltan {R4, R5} | pareja (5, 6)
   Paso 3: interacción 5 (E05) | categorías nuevas {R4, R5} | faltan {}
-Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.153 ms | razón al óptimo 1.000
+Interacciones auditadas: [1, 6, 5] (3) | cubre todo: sí | tiempo 0.151 ms | razón al óptimo 1.000
 Contra el voraz base: igual

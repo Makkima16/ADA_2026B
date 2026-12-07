@@ -308,11 +308,8 @@ zona.addEventListener("drop", (e) => {
 });
 cargarEjemplos();
 
-/* Si se llega desde otra página del visor, la dirección trae ?caso=sesion: el caso viene en sessionStorage. */
-(function cargarCasoDeOtraPagina() {
-  if (new URLSearchParams(location.search).get("caso") !== "sesion") return;
-  const guardado = TipoCaso.casoDeSesion();
-  if (!guardado) return;
-  $("#entrada-texto").value = guardado.texto;
-  analizar(guardado.texto, guardado.nombre);
-})();
+/* El caso puede venir de otra página (?caso=sesion) o de «Pruebas aleatorias» (?caso=NOMBRE). */
+TipoCaso.casoDeLaDireccion((texto, nombre) => {
+  $("#entrada-texto").value = texto;
+  analizar(texto, nombre);
+}, mostrarError);

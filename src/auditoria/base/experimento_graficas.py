@@ -2,7 +2,7 @@
 """Datos y figuras de la Parte 2: voraz, cota H(d) y tiempo.
 
 Genera, con semilla fija:
-  1. Las 9000 instancias de la Tabla 4 (3 familias x 3000) y guarda, por instancia,
+  1. Las 9000 instancias de la Tabla 11 (3 familias x 3000) y guarda, por instancia,
      n, r, d, optimo, |J| del voraz, razon |J|/optimo y H(d).
   2. Tiempos del voraz en dos familias: aleatoria (n = r) y de peor caso
      (r = 2n - 1, cada S_j de tamano n y una categoria nueva por interaccion).

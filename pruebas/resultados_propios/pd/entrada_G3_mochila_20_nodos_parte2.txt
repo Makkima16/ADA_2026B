@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 21:14:04 | Archivo: entrada_G3_mochila_20_nodos.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: entrada_G3_mochila_20_nodos.json
 ==============================================================================
 Caso: entrada_G3_mochila_20_nodos
 Voraz — traza de elecciones
@@ -21,7 +21,7 @@ Cobertura final (categoría -> interacción):
   categoría R12 (transparencia) -> interacción E16
 Interacciones auditadas: [1, 16, 6, 3] (4): E01, E16, E06, E03
 Cubre todas las categorías: sí
-Tiempo: 0.000040 s
+Tiempo: 0.000033 s
 Óptimo (subconjuntos de categorías): [7, 17, 19, 18] (4): E07, E17, E19, E18
 Razón voraz / óptimo: 1.0000
 Cota H(d): 2.0833

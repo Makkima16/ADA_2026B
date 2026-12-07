@@ -1,4 +1,4 @@
-Versión del código: 63f5858 | Generado: 2026-12-06 21:14:07 | Archivo: 02_todos_optimos.json
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 02_todos_optimos.json
 ==============================================================================
 Caso: 02_todos_optimos
 Voraz — traza de elecciones
@@ -11,7 +11,7 @@ Cobertura final (categoría -> interacción):
   categoría R04 (Riesgo 4) -> interacción E02
 Interacciones auditadas: [1, 2] (2): E01, E02
 Cubre todas las categorías: sí
-Tiempo: 0.000019 s
+Tiempo: 0.000025 s
 Óptimo (fuerza bruta): [1, 2] (2): E01, E02
 Razón voraz / óptimo: 1.0000
 Cota H(d): 1.5000

@@ -23,7 +23,7 @@
 
   <section class="presentacion" aria-labelledby="titulo-inicio">
     <h2 id="titulo-inicio">¿Qué quieres explicar hoy?</h2>
-    <p>Dos problemas de una misma cadena de trabajo —acelerar etapas y auditar riesgos— y sus tres variantes. Elige uno, carga un caso y míralo decidir paso a paso, con palabras sencillas.</p>
+    <p>Dos problemas de una misma cadena de trabajo —acelerar etapas y auditar riesgos— y sus cuatro variantes. Elige uno, carga un caso y míralo decidir paso a paso, con palabras sencillas.</p>
   </section>
 
   <main class="portales">
@@ -67,9 +67,27 @@
         <li>Sube, crea o pega un caso de interacciones y riesgos</li>
         <li>Mira qué decide el voraz en cada paso y por qué</li>
         <li>Compáralo con el mínimo real por fuerza bruta</li>
-        <li>Variante 1: la misma auditoría, pero con costos por interacción, para gastar lo menos posible</li>
-      </ul>
+              </ul>
       <span class="portal-entrar">Entrar a la auditoría
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="portal" href="/ponderada" aria-labelledby="v1-titulo">
+      <div class="portal-cab">
+        <span class="etiqueta-parte">Variante 1</span>
+        <span class="tecnica">Auditoría con costos</span>
+      </div>
+      <div class="ilustracion" aria-hidden="true">
+        <svg width="220" height="80" viewBox="0 0 220 80" fill="none"><circle cx="40" cy="40" r="14" fill="var(--primario-suave)"/><circle cx="105" cy="40" r="22" fill="var(--acento)"/><circle cx="180" cy="40" r="30" fill="var(--primario)"/></svg>
+      </div>
+      <h3 id="v1-titulo">¿Y si auditar cuesta distinto?</h3>
+      <p class="portal-texto">Cada interacción tiene su precio: hay que cubrir todos los riesgos gastando lo menos posible.</p>
+      <ul class="portal-lista">
+        <li>Sube un caso con costos o abre el ejemplo</li>
+        <li>Mira qué elige el voraz en cada paso y compáralo con el mínimo real</li>
+      </ul>
+      <span class="portal-entrar">Entrar a la auditoría con costos
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -121,6 +139,41 @@
       </span>
     </a>
 
+    <a class="portal" href="/cruces" aria-labelledby="v4-titulo">
+      <div class="portal-cab">
+        <span class="etiqueta-parte">Variante 4</span>
+        <span class="tecnica">Ramas que se cruzan</span>
+      </div>
+      <div class="ilustracion" aria-hidden="true">
+        <svg width="220" height="100" viewBox="0 0 220 100" fill="none" stroke="var(--primario)" stroke-width="3"><path d="M40 25 L170 25M40 75 L170 75M40 25 L170 75M40 75 L170 25"/><circle cx="35" cy="25" r="15" fill="var(--panel)"/><circle cx="35" cy="75" r="15" fill="var(--panel)"/><circle cx="180" cy="25" r="15" fill="var(--acento)"/><circle cx="180" cy="75" r="15" fill="var(--acento)"/></svg>
+      </div>
+      <h3 id="v4-titulo">¿Y si las ramas se cruzan?</h3>
+      <p class="portal-texto">Una etapa pertenece a varias rutas: arreglar solo la más larga ya no basta.</p>
+      <ul class="portal-lista">
+        <li>Abre un ejemplo o sube tu caso</li>
+        <li>Compara mirar una sola ruta con el método rápido y con el mejor posible</li>
+      </ul>
+      <span class="portal-entrar">Entrar a las ramas que se cruzan
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="portal" href="/resultados" aria-labelledby="res-titulo">
+      <div class="portal-cab">
+        <span class="etiqueta-parte">Resultados</span>
+        <span class="tecnica">Los casos ya corridos</span>
+      </div>
+      <h3 id="res-titulo">Ver los resultados</h3>
+      <p class="portal-texto">Lo que dejó la última corrida de <span class="mono">run_all.py</span>: resultado, tiempo y traza de cada caso.</p>
+      <ul class="portal-lista">
+        <li>Un caso por tarjeta, con cada parte y variante</li>
+        <li>Abre la traza sin salir de la página</li>
+      </ul>
+      <span class="portal-entrar">Entrar a los resultados
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
     <a class="portal" href="/graficas" aria-labelledby="g-titulo">
       <div class="portal-cab">
         <span class="etiqueta-parte">Gráficas</span>
@@ -148,13 +201,13 @@
     <a class="portal" href="/aleatorios" aria-labelledby="p3-titulo">
       <div class="portal-cab">
         <span class="etiqueta-parte">Pruebas</span>
-        <span class="tecnica">Casos al azar · Las dos partes y la variante</span>
+        <span class="tecnica">Casos al azar · Las dos partes y las variantes</span>
       </div>
       <h3 id="p3-titulo">Generar y probar casos</h3>
       <p class="portal-texto">Crea casos al azar con los rangos que elijas y pruébalos al instante, con la traza de cada parte. No acumula nada: cada vez se reescriben las carpetas temporales.</p>
       <ul class="portal-lista">
         <li>Elige cuántos casos, n, r y densidad (con semilla fija)</li>
-        <li>Mira el caso generado y el resultado de la Parte 1, la Parte 2 y la variante</li>
+        <li>Mira el caso generado y el resultado de las dos partes y las variantes</li>
         <li>Lo mismo desde la terminal: <span class="mono">python3 probar_aleatorios.py</span></li>
       </ul>
       <span class="portal-entrar">Entrar a los casos aleatorios

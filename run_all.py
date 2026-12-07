@@ -449,6 +449,31 @@ def agregados(casos_datos):
             agregar_variante(items) if items else None, agregar_variante(items_p) if items_p else None)
 
 
+def agregados_variantes(casos_datos):
+    """Resumen y filas por caso de las Variantes 2, 3 y 4, para la página de pruebas aleatorias del visor."""
+    v2 = [(n, d["v2"]) for n, d in casos_datos if d.get("v2") is not None]
+    comparables = [r for _, r in v2 if r.hay_solucion_voraz]
+    resultado = {"variante2": {
+        "casos": len(v2), "con_solucion": sum(r.hay_solucion for _, r in v2), "comparables": len(comparables),
+        "con_perdida": sum(r.perdida_real > 0 for r in comparables),
+        "perdida_max": max((r.perdida_real for r in comparables), default=0),
+        "filas": [{"caso": n, "B": r.B_conjunto, "a_estrella": r.a_estrella,
+                   "voraz": r.costo_voraz_auditoria, "ahorro": r.ahorro_exacto if r.hay_solucion else None,
+                   "perdida": r.perdida_real if r.hay_solucion_voraz else None} for n, r in v2]}}
+    for clave in ("variante3", "variante4"):
+        filas = [(n, d[clave], d.get(clave + "_m")) for n, d in casos_datos if d.get(clave) is not None]
+        brechas = [r.heuristica.duracion - r.exacto.duracion for _, r, _ in filas if r.exacto is not None]
+        resultado[clave] = {
+            "casos": len(filas), "con_optimo": len(brechas), "optimas": brechas.count(0),
+            "brecha_max": max(brechas, default=0),
+            "una_ruta_engana": sum(m is not None and m.duracion_flujo > m.duracion_ruta_despues for _, _, m in filas),
+            "filas": [{"caso": n, "n": r.n, "B": r.B, "original": r.duracion_original,
+                       "optimo": r.exacto.duracion if r.exacto else None, "heuristica": r.heuristica.duracion,
+                       "promete": m.duracion_ruta_despues if m else None,
+                       "una_ruta": m.duracion_flujo if m else None} for n, r, m in filas]}
+    return resultado
+
+
 def tabla_comparacion(casos_datos, version, fecha):
     """Tablas en Markdown que comparan los resultados de todos los casos.
 
@@ -686,6 +711,7 @@ def main(argv=None, visor=False):
     agg1, agg2, aggv, aggvp = agregados(casos_datos)
     (salida / "resumen_enfoques.json").write_text(json.dumps({
         "version": version, "fecha": fecha, "casos": len(casos_datos), "parte1": agg1, "parte2": agg2, "variante": aggv, "variante_parcial": aggvp,
+        **agregados_variantes(casos_datos),
         "sin_parte1": [n for n, d in casos_datos if d.get("sin_p1")], "sin_parte2": [n for n, d in casos_datos if d.get("sin_p2")],
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     if not sin_tabla:

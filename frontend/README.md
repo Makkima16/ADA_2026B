@@ -1,8 +1,8 @@
-# Visor del proyecto: aceleración (Parte 1) y voraz (Parte 2)
+# Visor del proyecto: las dos partes y las cuatro variantes
 
 Herramienta de apoyo con una **página de inicio** y un visor por parte: **Parte 1 (aceleración de la cadena, programación dinámica)** y **Parte 2 (cobertura mínima de auditoría, voraz)**. Más abajo, la sección de la Parte 1; lo que sigue de esta introducción describe la Parte 2.
 
-La Parte 2 permite Permite cargar un caso, ejecutar el
+La Parte 2 permite cargar un caso, ejecutar el
 voraz de la entrega y los enfoques de `src/auditoria/base/enfoques/`, y ver paso a paso cómo decide cada uno y por qué.
 Sirve para explicar y defender el algoritmo con lenguaje entendible para cualquier persona.
 
@@ -26,6 +26,15 @@ Se entra desde la página de inicio o con el selector de arriba. Carga un caso (
 - la evidencia en texto.
 
 El exacto solo se corre con n ≤ 20 y la página admite hasta 200 etapas. El servidor (`visor_paralelo.py`) usa `leer_instancia`, `resolver_caso` y `formatear_resultado` de `src/aceleracion/variante3_paralelo/`; solo calcula la columna de cada etapa para dibujarla. Pruebas en `tests/test_frontend_paralelo.py`.
+
+## Variante 4: ramas que se cruzan (`/cruces`)
+
+Usa el mismo grafo y paso a paso que `/paralelo` (`estatico/paralelo.js`, activado con `<body data-variante="4">`) y agrega:
+
+- una cuarta vista, **Mirando una sola ruta**: la mochila de la Parte 1 resuelta sobre la ruta crítica original, medida en todo el flujo;
+- la tabla de rutas, con la duración de cada una sin acelerar, con esa mochila, con la heurística y con el óptimo (si hay más de 50 rutas no se listan).
+
+El servidor (`visor_paralelo.analizar_cruces`) usa `resolver_variante4` y `formatear_variante4` de `src/aceleracion/variante4_cruces/`. Rutas: `GET /api/cruces/ejemplos` y `POST /api/cruces/resolver`. Pruebas en `tests/test_visor_cruces.py`.
 
 ## Pensado para quien no sabe de algoritmos (2026-11-28)
 
@@ -124,25 +133,26 @@ resultados agregados. Es el mismo experimento de siempre (los comandos `ablacion
 - **Parte 1:** tarjetas (las dos tablas dieron lo mismo, contra la fuerza bruta, tabla más chica, solo por valor, no se corrieron) y la tabla por relación entre B y D.
 - **Parte 2:** tarjetas (casos, el voraz normal llegó al mínimo, el que más veces llega) y la tabla con una fila por enfoque: llega al mínimo, no llega, mejor / igual / peor que el voraz normal, razón máxima, pasa H(d) y, en el modo completo, el tiempo medio; la fila con más aciertos va resaltada. Debajo, el desglose por densidad y los casos más chicos donde un enfoque empeoró.
 - **Variante 1** (solo modo completo), en dos bloques: **solo completas** (la versión principal: casos, si llegó al mínimo real, cómo se compara con el J de la Parte 2) y **con parciales** (la extensión: cuántos casos con parciales y con depuración, y cómo se compara contra la versión solo completas del mismo caso).
-- **Un caso en detalle** (solo modo completo): un selector (con anterior y siguiente) para elegir uno de los casos; muestra su ficha (resultado de la Parte 1, de la Parte 2 y de la variante en sus dos versiones, y los ocho enfoques) y dos botones, **Ver paso a paso en Aceleración** y **Ver paso a paso en Auditoría**, que abren esa página ya con el caso cargado (`/aceleracion?caso=NOMBRE` y `/auditoria?caso=NOMBRE`: la página pide el caso a `GET /api/aleatorios/caso` y lo analiza como si lo hubieras subido). Un botón queda desactivado si el caso no trae datos de esa parte. Un tercer botón, **Ver la variante ponderada paso a paso**, abre `/auditoria?caso=NOMBRE&modo=variante`. Solo aparece cuando se corren las dos partes con `run_all.py`; las tablas por caso quedan en `comparacion.md` y en las trazas.
+- **Un caso en detalle** (solo modo completo): un selector (con anterior y siguiente) para elegir uno de los casos; muestra su ficha (resultado de cada parte y variante, y los ocho enfoques) y un botón por cada una, que abre esa página ya con el caso cargado (`?caso=NOMBRE`: la página pide el caso a `GET /api/aleatorios/caso`). Las Variantes 2, 3 y 4 solo tienen botón si el caso las trae.
+- **Resultados por variante:** un bloque para cada variante (1 a 4) con su resumen y una tabla caso por caso con enlace a la traza. Los datos de las Variantes 2 a 4 salen de `resumen_enfoques.json`.
 
 **Modo completo, en detalle**
-- **Generar** (`POST /api/aleatorios/generar`): cantidad (hasta 500), semilla, rango de n (hasta 100), de r (hasta 60) y densidades. Escribe `.json` con el formato de la profesora (con `variaciones_auditoria` parcial y completa) en `pruebas/casos_temporales/`, que se vacía y reescribe en cada generación (también se vacía `pruebas/resultados_temporales/`).
+- **Generar** (`POST /api/aleatorios/generar`): cantidad (hasta 500), semilla, rango de n (hasta 100), de r (hasta 60), densidades y forma del flujo (`mezclados`, `sin_cruces` o `con_cruces`). Cada caso trae además el flujo y, si el mínimo de auditoría se puede calcular, el presupuesto conjunto. Escribe `.json` con el formato de la profesora (con `variaciones_auditoria` parcial y completa) en `pruebas/casos_temporales/`, que se vacía y reescribe en cada generación (también se vacía `pruebas/resultados_temporales/`).
 - **Subir casos propios** (`POST /api/aleatorios/subir`, o arrastrando): hasta 200 `.json` y 50 MB en total; reemplazan `pruebas/casos_temporales/`. **Cada archivo debería traer las dos partes**, como el ejemplo de la profesora. Si un archivo trae solo la Parte 1 o solo la Parte 2, se analiza únicamente la parte que aplica y la otra figura como «no aplica» (no es un error). Antes de borrar nada se comprueba que cada archivo sea un objeto JSON válido; los nombres se sanean y los repetidos se numeran.
 - **Probar** (`POST /api/aleatorios/probar`): llama a `run_all.py` (sin reimplementar nada), que además de `resumen.csv` y `comparacion.md` escribe `resumen_enfoques.json`, de donde salen los resúmenes por parte. `comparacion.md` empieza por el resumen y deja las tablas por caso al final.
 - **Solo una parte:** `POST /api/aleatorios/solo-pd` y `POST /api/aleatorios/solo-voraz`. Validan los parámetros y responden 400 con el motivo.
 - Las dos carpetas están en `.gitignore`. Solo se borran archivos sueltos `.json`, `.txt`, `.csv` o `.md` dentro de carpetas que se llamen exactamente así, nunca de forma recursiva. Las rutas de caso y de traza solo aceptan nombres que existan en esas carpetas.
 - Lo mismo se hace desde la terminal con `python3 probar_aleatorios.py` y `python3 run_all.py` (ver `COMANDOS.md`). La lógica vive en `src/generacion_casos/` y en los módulos `resolver_enfoques.py` de cada parte.
 
-## Variante ponderada en `/auditoria`
+## Variante 1: auditoría ponderada (`/ponderada`)
 
-Sobre la sección de resultados hay un selector **«Qué quieres ver»**: **Voraz normal y enfoques** (lo de siempre) o **Variante ponderada (con costos)**. En modo variante se ve el paso a paso del voraz ponderado, que antes solo existía en las trazas de texto y en las tarjetas de `/aleatorios`:
+Página propia (`/auditoria` queda solo con la Parte 2). Se carga un `.json` o `.txt` con costos, se escribe como texto o se abre el ejemplo, y se ve el paso a paso del voraz ponderado:
 
 - **Versión:** un interruptor **Solo completas** (la versión principal: un costo a_j por interacción) y **Con parciales** (la extensión: cada variación de auditoría es una opción con su costo). Se desactiva si el caso no trae parciales.
 - **Tarjetas:** costo total a pagar, mínimo real (y con qué método se obtuvo), garantía H(d), cuánto costaría el conjunto del voraz normal (Parte 2) con estos costos y, en la versión con parciales, la diferencia contra solo completas y lo que se depuró.
 - **Paso a paso** (anterior, siguiente, reproducir y deslizador): los riesgos aparecen como cubiertos, nuevos en este paso o pendientes; cada paso explica qué opción se eligió, cuánto cuesta, cuántos riesgos nuevos cubre y el costo por riesgo nuevo, con la tabla de las mejores opciones de ese paso para ver por qué ganó. Al terminar, qué opción cubre cada riesgo.
 - **No calcula nada:** el servidor (`POST /api/auditoria/variante`) lee los costos con `leer_opciones` y corre `resolver_caso_ponderado` y `depurar`, y devuelve las dos versiones. Si el caso no trae costos, la página lo dice; si el archivo tiene costos mal escritos, muestra el error del lector.
-- **Desde `/aleatorios`:** `/auditoria?caso=NOMBRE&modo=variante` carga el caso y abre directamente esta vista. Los archivos son `estatico/variante.js` y el panel `#panel-variante` de `index.html`.
+- **Desde `/aleatorios`:** `/ponderada?caso=NOMBRE` carga el caso directamente. Los archivos son `estatico/ponderada.html` y `estatico/variante.js`. Si en `/auditoria` se carga un caso con costos, un aviso enlaza a esta página.
 
 ## Parte 1: aceleración de la cadena (`/aceleracion`)
 
@@ -203,6 +213,10 @@ frontend/
         aceleracion.html, .js, .css        visor de la Parte 1 (tabla de la DP)
         aleatorios.html, .js               pruebas aleatorias: tres modos, resultados por parte (se sirve en /aleatorios)
         index.html, app.js                 visor de la Parte 2 (voraz; se sirve en /auditoria)
+        ponderada.html, variante.js        visor de la Variante 1 (se sirve en /ponderada)
+        conjunto.html, .js                 visor de la Variante 2 (se sirve en /conjunto)
+        paralelo.html, .js, .css           visor de la Variante 3 (se sirve en /paralelo)
+        cruces.html                        visor de la Variante 4 (se sirve en /cruces; usa paralelo.js)
         explicacion.js                     botones de la sección 2 (muestran un enfoque a la vez), común a las dos páginas
         combinador.js                      armador de combinaciones de la sección 2 del visor del voraz
         estilos.css                        diseño común (tema claro "Arena y oliva")
@@ -226,7 +240,7 @@ solo cuenta lo que revisó.
 - Las explicaciones dicen por qué se eligió una interacción según la regla del método; no dicen si fue la mejor
   decisión global (para eso están el mínimo real y la comparación).
 - Las listas de candidatas muestran las 10 mejores y un "… y N más".
-- Cubre la Parte 1 (DP base) y la Parte 2 (voraz base y enfoques). La variante ponderada no está incluida.
+- El exacto de las Variantes 3 y 4 tarda unos 2 s por caso con n = 20; una corrida de muchos casos de ese tamaño puede superar el corte de 5 minutos de las pruebas aleatorias.
 - Las páginas y las rutas de la Parte 1 se prueban en `tests/test_frontend_aceleracion.py` (levanta el servidor en un
   puerto libre y compara contra la DP y la fuerza bruta). El dibujo en el navegador no tiene pruebas automáticas; el visor
   de la Parte 2 se probó con un barrido de casos aleatorios en el navegador. La lógica de los algoritmos está cubierta por `tests/`.

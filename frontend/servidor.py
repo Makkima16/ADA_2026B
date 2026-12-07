@@ -103,6 +103,8 @@ TIPOS_ESTATICOS = {
     "graficas.css": "text/css; charset=utf-8",
     "resultados.html": "text/html; charset=utf-8",
     "resultados.js": "application/javascript; charset=utf-8",
+    "cruces.html": "text/html; charset=utf-8",
+    "ponderada.html": "text/html; charset=utf-8",
 }
 
 # Carpeta que muestra /resultados: la de la última corrida de run_all.py (se cambia con --resultados).
@@ -118,6 +120,8 @@ PAGINAS = {
     "/auditoria": "index.html",
     "/aleatorios": "aleatorios.html",
     "/paralelo": "paralelo.html",
+    "/cruces": "cruces.html",
+    "/ponderada": "ponderada.html",
     "/conjunto": "conjunto.html",
     "/graficas": "graficas.html",
     "/resultados": "resultados.html",
@@ -401,6 +405,8 @@ class Visor(BaseHTTPRequestHandler):
             self._servir_estatico(PAGINAS[ruta])
         elif ruta == "/api/paralelo/ejemplos":
             self._json(200, {"ejemplos": visor_paralelo.ejemplos()})
+        elif ruta == "/api/cruces/ejemplos":
+            self._json(200, {"ejemplos": visor_paralelo.ejemplos_cruces()})
         elif ruta == "/api/conjunto/ejemplos":
             self._json(200, {"ejemplos": visor_conjunto.ejemplos()})
         elif ruta == "/api/graficas":
@@ -439,6 +445,8 @@ class Visor(BaseHTTPRequestHandler):
             self._api_aceleracion(resolver=False)
         elif self.path == "/api/paralelo/resolver":
             self._api_paralelo()
+        elif self.path == "/api/cruces/resolver":
+            self._api_paralelo(visor_paralelo.analizar_cruces)
         elif self.path == "/api/conjunto/resolver":
             self._api_conjunto()
         elif self.path == "/api/aleatorios/solo-voraz":
@@ -487,7 +495,8 @@ class Visor(BaseHTTPRequestHandler):
                 int(datos.get("cantidad", 20)), int(datos.get("semilla", 2026)),
                 int(datos.get("n_min", 8)), int(datos.get("n_max", 16)),
                 int(datos.get("r_min", 6)), int(datos.get("r_max", 15)),
-                [str(d) for d in datos.get("densidades", list(generador_casos.DENSIDADES))])
+                [str(d) for d in datos.get("densidades", list(generador_casos.DENSIDADES))],
+                str(datos.get("flujo", "mezclados")))
         except generador_casos.ErrorDeParametros as e:
             self._json(400, {"error": str(e)})
             return
@@ -709,14 +718,14 @@ class Visor(BaseHTTPRequestHandler):
             return
         self._json(200, _resultado_aceleracion_a_json(rc, enfoque))
 
-    def _api_paralelo(self) -> None:
-        """Variante 3: lee el caso del DAG con la lectura del proyecto y lo resuelve (exacto y heurística)."""
+    def _api_paralelo(self, analizar=None) -> None:
+        """Variantes 3 y 4: lee el caso del DAG con la lectura del proyecto y lo resuelve."""
         pedido = self._leer_pedido()
         if pedido is None:
             return
         texto, nombre, _ = pedido
         try:
-            self._json(200, visor_paralelo.analizar(texto, _nombre_seguro(nombre)))
+            self._json(200, (analizar or visor_paralelo.analizar)(texto, _nombre_seguro(nombre)))
         except ValueError as e:  # errores de lectura, de ciclo o de tamaño
             self._json(400, {"error": str(e)})
         except OSError as e:
@@ -792,7 +801,7 @@ def main(argv=None) -> int:
 
     servidor = ThreadingHTTPServer(("127.0.0.1", args.puerto), Visor)
     url = "http://127.0.0.1:%d" % args.puerto
-    print("Visor del proyecto (inicio, Parte 1, Parte 2 y Variante 3) en %s  (Ctrl+C para detener)" % url)
+    print("Visor del proyecto (dos partes y cuatro variantes) en %s  (Ctrl+C para detener)" % url)
     if not args.no_abrir:
         abrir_navegador(url + args.pagina.rstrip("/"))
     try:
