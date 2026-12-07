@@ -1,0 +1,4 @@
+Versión del código: 63f5858 | Generado: 2026-12-06 21:14:04 | Archivo: 19_n400_ninguna_tabla_cabe.json
+==============================================================================
+Caso: 19_n400_ninguna_tabla_cabe
+ERROR en la Parte 1: la tabla es demasiado grande y no cabe: por presupuesto tendría 40100000401 celdas, por valor 31949675 y el límite es 10000000

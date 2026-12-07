@@ -9,7 +9,7 @@ pero las demás rutas no se acortan y el flujo completo puede durar más de lo q
 Cuando las ramas se cruzan, una etapa pertenece a varias rutas y el número de rutas
 puede crecer de forma exponencial con n.
 
-Eficiencia de la mochila sobre una ruta de k etapas: O(k * B + n + m). Al final del
+Eficiencia de la mochila sobre una ruta de k etapas: O(k * (B + log k) + n + m). Al final del
 archivo está la explicación.
 
 Variables: n = número de etapas, m = número de aristas, B = presupuesto, k = etapas de la ruta.
@@ -120,10 +120,10 @@ def resolver_variante4(inst: InstanciaDAG) -> ResultadoVariante4:
 # duraciones_con -> Θ(n)
 #   Por qué: copiar las n duraciones y restar a lo sumo n reducciones.
 #
-# mochila_sobre_ruta -> T = Θ(k·B + n + m)
+# mochila_sobre_ruta -> T = Θ(k·(B+1) + n + m) + O(k log k)
 #   Por qué: comprobar la ruta cuesta m (armar el conjunto de aristas) + k; la DP de la
-#   Parte 1 sobre k etapas llena una tabla de (k+1)·(B+1) celdas, Θ(k·B); ordenar las
-#   aceleradas cuesta O(k log k), que no supera k·B cuando B >= k; y medir el flujo
+#   Parte 1 sobre k etapas llena una tabla de (k+1)·(B+1) celdas, Θ(k·(B+1)); ordenar las
+#   aceleradas cuesta O(k log k), que solo domina si B es menor que log k; y medir el flujo
 #   completo es una ruta más larga, Θ(n + m). Sigue siendo pseudo-polinomial por B.
 #
 # contar_rutas -> Θ(n + m)
@@ -137,5 +137,5 @@ def resolver_variante4(inst: InstanciaDAG) -> ResultadoVariante4:
 #   Por qué: lo domina el exacto de la Variante 3 (si n <= 20). Aparte, la heurística,
 #   O(n·(n + m)), y hasta dos mochilas sobre una ruta, O(n·B + n + m) cada una.
 #
-# Memoria: Θ(k·B) por la tabla de la mochila.
+# Memoria: Θ(k·(B+1) + n + m): la tabla de la mochila y las listas del grafo.
 # =============================================================================

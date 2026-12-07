@@ -8,6 +8,8 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+import pytest
+
 import run_all  # noqa: E402
 
 
@@ -129,3 +131,22 @@ def test_mediciones_vacia_la_carpeta_y_corre_cada_experimento(tmp_path, monkeypa
     (salida / "mediciones" / "viejo.json").write_text("{}", encoding="utf-8")
     _correr(tmp_path, RAIZ / "pruebas" / "casos_propios" / "variante3", "--mediciones")
     assert [p.name for p in (salida / "mediciones").iterdir()] == ["nuevo.json"]
+
+
+def test_varias_carpetas_de_casos(tmp_path, monkeypatch):
+    abiertos = []
+    monkeypatch.setattr(run_all, "abrir_visor", abiertos.append)
+    una, otra = tmp_path / "a", tmp_path / "b"
+    una.mkdir()
+    otra.mkdir()
+    (una / "c1.txt").write_text("3\n1 2\n3\n", encoding="utf-8")
+    (otra / "c2.txt").write_text("3\n1 2\n3\n", encoding="utf-8")
+    salida = tmp_path / "r"
+    run_all.main(["--casos", str(una), str(otra), "--salida", str(salida), "--sin-tabla"])
+    resumen = (salida / "resumen.csv").read_text(encoding="utf-8")
+    assert "c1," in resumen and "c2," in resumen
+    assert abiertos == []                       # llamado desde código: no abre el visor
+
+    (otra / "c1.txt").write_text("3\n1 2\n3\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="mismo nombre"):
+        run_all.main(["--casos", str(una), str(otra), "--salida", str(salida), "--sin-tabla"])

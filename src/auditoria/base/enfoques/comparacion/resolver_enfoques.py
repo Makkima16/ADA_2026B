@@ -1,8 +1,8 @@
 """Parte 2: mide todos los enfoques del voraz sobre un mismo caso.
 
 Corre las ocho combinaciones de ingredientes (voraz base, esenciales, rareza, parejas y sus
-combinaciones, la última es «todo junto») y, si n <= 12, las compara con el óptimo por fuerza
-bruta. Es lo que usan `run_all.py` y el visor para que los enfoques queden medidos y comparables,
+combinaciones, la última es «todo junto») y las compara con el mínimo real (fuerza bruta si
+n <= 12; si no, subconjuntos de categorías si r <= 16). Es lo que usan `run_all.py` y el visor para que los enfoques queden medidos y comparables,
 no solo el voraz base. No reemplaza a `auditoria.resolver.resolver_caso`: aquel da la solución
 base de la entrega y este da la comparación.
 
@@ -157,8 +157,8 @@ def tabla_enfoques_p2(comparaciones: List[ComparacionP2]) -> str:
         return ""
     orden = [(clave(e, ra, pa), nombre) for nombre, e, ra, pa in COMBINACIONES]
     L = ["### Parte 2 — tamaño de J de cada enfoque, caso por caso", "",
-         "Cada celda es el número de interacciones que eligió el enfoque; menos es mejor. «Óptimo» es el mínimo real por fuerza "
-         "bruta (solo con n ≤ 12). Las claves son los ingredientes: e = esenciales, r = rareza, p = parejas; «todo» = los tres.", "",
+         "Cada celda es el número de interacciones que eligió el enfoque; menos es mejor. «Óptimo» es el mínimo real (fuerza "
+         "bruta con n ≤ 12; si no, subconjuntos de categorías con r ≤ 16). Las claves son los ingredientes: e = esenciales, r = rareza, p = parejas; «todo» = los tres.", "",
          "| Caso | n | r | H(d) | Óptimo | " + " | ".join(n for _, n in orden) + " |",
          "| --- | ---: | ---: | ---: | ---: | " + " | ".join("---:" for _ in orden) + " |"]
     for c in validas:
@@ -176,7 +176,7 @@ def tabla_enfoques_p2(comparaciones: List[ComparacionP2]) -> str:
 def agregar_p2(comparaciones: List[ComparacionP2], ejemplos: int = 3) -> Dict:
     """Resume una lista de casos con el mismo formato que `ablacion_detalle` (el motor en memoria).
 
-    Por enfoque: cuántas veces no llegó al mínimo (solo donde hay óptimo, n <= 12), cuántas mejora, empata o empeora al
+    Por enfoque: cuántas veces no llegó al mínimo (solo donde hay mínimo real: n <= 12 o r <= 16), cuántas mejora, empata o empeora al
     voraz base, la razón máxima al óptimo, cuántas veces superó H(d) veces el óptimo y el tiempo medio. `por_familia`
     desglosa por densidad y `ejemplos` guarda, por enfoque, los casos más chicos donde empeoró al voraz base.
     """

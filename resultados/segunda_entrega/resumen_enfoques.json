@@ -1,0 +1,207 @@
+{
+ "version": "63f5858",
+ "fecha": "2026-12-06 20:46:52",
+ "casos": 4,
+ "parte1": {
+  "parametros": {
+   "instancias": 3
+  },
+  "hechas": 3,
+  "detenido_por_tiempo": false,
+  "recomendado": {
+   "presupuesto": 3,
+   "valor": 0,
+   "empate": 0,
+   "ninguna": 0
+  },
+  "ambas": {
+   "corridas": 3,
+   "coinciden": 3
+  },
+  "fuerza_bruta": {
+   "comparadas": 3,
+   "presupuesto_ok": 3,
+   "valor_ok": 3
+  },
+  "no_corridas": {
+   "presupuesto": 0,
+   "valor": 0
+  },
+  "regiones": {
+   "B menor que D": {
+    "casos": 3,
+    "corridas": 3,
+    "celdas_presupuesto": 517,
+    "celdas_valor": 1584,
+    "tiempo_presupuesto": 0.00018705302500166,
+    "tiempo_valor": 0.00028128898702561855,
+    "regla_mas_rapida": 3,
+    "regla_valida": 3
+   },
+   "B igual a D": {
+    "casos": 0,
+    "corridas": 0,
+    "celdas_presupuesto": 0,
+    "celdas_valor": 0,
+    "tiempo_presupuesto": 0.0,
+    "tiempo_valor": 0.0,
+    "regla_mas_rapida": 0,
+    "regla_valida": 0
+   },
+   "B mayor que D": {
+    "casos": 0,
+    "corridas": 0,
+    "celdas_presupuesto": 0,
+    "celdas_valor": 0,
+    "tiempo_presupuesto": 0.0,
+    "tiempo_valor": 0.0,
+    "regla_mas_rapida": 0,
+    "regla_valida": 0
+   }
+  },
+  "limite_celdas": 10000000,
+  "solo_valor": 0,
+  "ninguna_cabe": 0
+ },
+ "parte2": {
+  "Voraz base": {
+   "clave": "",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 0,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 1.6322748706443235e-05
+  },
+  "Esenciales": {
+   "clave": "e",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 4.582124893204309e-05
+  },
+  "Rareza": {
+   "clave": "r",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 4.40024996350985e-05
+  },
+  "Parejas": {
+   "clave": "p",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 3.345025106682442e-05
+  },
+  "Esenciales + rareza": {
+   "clave": "er",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 3.2152747735381126e-05
+  },
+  "Esenciales + parejas": {
+   "clave": "ep",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 2.857400249922648e-05
+  },
+  "Rareza + parejas": {
+   "clave": "rp",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 0.0001208297508128453
+  },
+  "Los tres (enfoque D)": {
+   "clave": "erp",
+   "no_optimo": 0,
+   "mejora": 0,
+   "igual": 4,
+   "peor": 0,
+   "razon_max": 1.0,
+   "viola_cota": 0,
+   "tiempo_medio_s": 0.00011818475104519166
+  },
+  "instancias": 4,
+  "con_optimo": 4,
+  "por_familia": {
+   "ralo": {
+    "Voraz base": 0,
+    "Esenciales": 0,
+    "Rareza": 0,
+    "Parejas": 0,
+    "Esenciales + rareza": 0,
+    "Esenciales + parejas": 0,
+    "Rareza + parejas": 0,
+    "Los tres (enfoque D)": 0
+   },
+   "medio": {
+    "Voraz base": 0,
+    "Esenciales": 0,
+    "Rareza": 0,
+    "Parejas": 0,
+    "Esenciales + rareza": 0,
+    "Esenciales + parejas": 0,
+    "Rareza + parejas": 0,
+    "Los tres (enfoque D)": 0
+   },
+   "denso": {
+    "Voraz base": 0,
+    "Esenciales": 0,
+    "Rareza": 0,
+    "Parejas": 0,
+    "Esenciales + rareza": 0,
+    "Esenciales + parejas": 0,
+    "Rareza + parejas": 0,
+    "Los tres (enfoque D)": 0
+   }
+  },
+  "casos_por_familia": {
+   "ralo": 0,
+   "medio": 2,
+   "denso": 2
+  },
+  "fallan_cobertura": 0,
+  "ejemplos": {}
+ },
+ "variante": {
+  "casos": 4,
+  "con_parcial": 0,
+  "con_depuracion": 0,
+  "con_optimo": 4,
+  "optimo_ok": 2,
+  "razon_max": 1.4285714285714286,
+  "viola_cota": 0,
+  "mas_barata": 1,
+  "igual": 2,
+  "mas_cara": 1,
+  "ahorro_medio_pct": 2.243589743589743
+ },
+ "variante_parcial": null,
+ "sin_parte1": [
+  "variante_2"
+ ],
+ "sin_parte2": []
+}

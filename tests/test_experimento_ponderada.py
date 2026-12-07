@@ -1,7 +1,10 @@
 """Experimento de verificación de la variante 1 (voraz ponderado contra el óptimo y la cota H(d))."""
 
+import random
+
 import pytest
 
+from auditoria.base.auditoria import voraz
 from auditoria.variante1_ponderada import experimento_ponderada as exp
 
 
@@ -34,3 +37,12 @@ def test_reproduce_las_cifras_del_documento_de_la_variante():
     assert [round(x["razon_media"], 3) for x in r] == [1.028, 1.058, 1.079]
     assert [round(x["razon_max"], 3) for x in r] == [1.421, 1.650, 1.909]
     assert sum(x["superan_cota"] for x in r) == 0
+
+
+def test_costos_unitarios_reproducen_la_parte2():
+    """Con a_j = 1 el voraz ponderado elige lo mismo que el voraz de la Parte 2 (3000 instancias, n 3-30, r 3-40)."""
+    rng = random.Random(2026)
+    for _ in range(3000):
+        n, r = rng.randint(3, 30), rng.randint(3, 40)
+        r, S = exp.instancia_aleatoria(rng, n, r, rng.choice(list(exp.FAMILIAS.values())))
+        assert exp.voraz_ponderado(r, S, [1] * len(S))[0] == voraz(r, S)[0]

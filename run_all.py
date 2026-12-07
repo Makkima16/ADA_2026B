@@ -41,7 +41,9 @@ Reglas que cumple (CLAUDE.md):
 * No reimplementa algoritmos ni lectura: solo llama a las funciones públicas de cada parte.
   Se lee archivo por archivo con `leer_instancia` (la función que usa `leer_casos` por
   dentro) para que un caso mal formado no detenga los demás: el error queda en su evidencia.
-* No escribe nada en `--casos`.
+* No escribe nada en `--casos` (acepta una o varias carpetas; los nombres de los casos no se pueden repetir).
+* Al ejecutarlo desde una terminal abre el visor al terminar (Ctrl+C para cerrarlo); se evita con --sin-visor.
+  Si lo ejecuta otro programa o una prueba, no se abre.
 * Regenera todo `--salida`: antes de escribir borra SOLO los archivos que este script
   genera (*_parte1.txt, *_parte2.txt, *_variante*.txt, *_enfoques.txt, resumen.csv, version.txt, comparacion.md).
 """
@@ -576,9 +578,43 @@ def tabla_comparacion(casos_datos, version, fecha):
     return "\n".join(arriba + ["## Detalle por caso", ""] + L[6:] + detalle_enfoques) + "\n"
 
 
-def main(argv=None):
+def listar_archivos_de_casos(carpetas):
+    """Casos de una o varias carpetas, ordenados por nombre. Dos casos con el mismo nombre se rechazan.
+
+    Las evidencias se nombran con el nombre del caso: si se repitiera, una pisaría a la otra.
+    """
+    archivos, vistos = [], {}
+    for carpeta in carpetas:
+        propios = sorted(p for p in carpeta.iterdir() if p.is_file() and p.suffix.lower() in EXTENSIONES)
+        if not propios:
+            sys.exit("No hay casos .json ni .txt en %s" % carpeta)
+        for p in propios:
+            if p.stem in vistos and vistos[p.stem] != p:
+                sys.exit("Hay dos casos con el mismo nombre: %s y %s" % (vistos[p.stem], p))
+            if p.stem not in vistos:
+                vistos[p.stem] = p
+                archivos.append(p)
+    return sorted(archivos, key=lambda p: p.name)
+
+
+def abrir_visor(puerto):
+    """Levanta el visor local (frontend/servidor.py), abre el navegador y queda atendiendo hasta Ctrl+C."""
+    carpeta = str(Path(__file__).resolve().parent / "frontend")
+    if carpeta not in sys.path:
+        sys.path.insert(0, carpeta)
+    import servidor
+    try:
+        servidor.main(["--puerto", str(puerto)])
+    except OSError:                                  # el puerto está ocupado: casi siempre, el visor ya abierto
+        url = "http://127.0.0.1:%d" % puerto
+        print("El puerto %d ya está en uso; se abre %s (si no es el visor, usa --puerto)." % (puerto, url))
+        servidor.abrir_navegador(url)
+
+
+def main(argv=None, visor=False):
+    """Genera las evidencias. Con `visor=True` (ejecución desde la terminal) abre el visor al terminar."""
     ap = argparse.ArgumentParser(description="Corre todos los casos y genera las evidencias.")
-    ap.add_argument("--casos", required=True, help="directorio de casos (solo lectura)")
+    ap.add_argument("--casos", required=True, nargs="+", help="una o varias carpetas de casos (solo lectura)")
     ap.add_argument("--salida", required=True, help="directorio donde se regeneran las evidencias")
     ap.add_argument("--lista", help="archivo de texto con los nombres de los casos a correr, uno por línea (sin extensión; "
                                     "# comenta); sirve para dejar las evidencias de solo algunos casos de la carpeta")
@@ -593,20 +629,23 @@ def main(argv=None):
     ap.add_argument("--mediciones", action="store_true",
                     help="además, vaciar <salida>/mediciones/ y regenerarla con los experimentos (tarda unos minutos; "
                          "también reescribe las figuras de pruebas/resultados_propios/)")
+    ap.add_argument("--sin-visor", dest="sin_visor", action="store_true",
+                    help="no abrir el visor al terminar (solo se abre al ejecutar el comando desde una terminal)")
+    ap.add_argument("--puerto", type=int, default=8765, help="puerto del visor (por defecto 8765)")
     args = ap.parse_args(argv)
     sin_tabla = args.sin_tabla
     partes = tuple(args.partes)
     enfoques = not args.sin_enfoques
 
-    casos = Path(args.casos).resolve()
+    carpetas = [Path(c).resolve() for c in args.casos]
     salida = Path(args.salida).resolve()
-    if not casos.is_dir():
-        sys.exit("No existe el directorio de casos: %s" % args.casos)
-    if salida == casos:
-        sys.exit("--salida no puede ser el mismo directorio que --casos (casos/ es de solo lectura).")
-    archivos = sorted(p for p in casos.iterdir() if p.is_file() and p.suffix.lower() in EXTENSIONES)
-    if not archivos:
-        sys.exit("No hay casos .json ni .txt en %s" % args.casos)
+    for texto, carpeta in zip(args.casos, carpetas):
+        if not carpeta.is_dir():
+            sys.exit("No existe el directorio de casos: %s" % texto)
+        if salida == carpeta:
+            sys.exit("--salida no puede ser el mismo directorio que --casos (casos/ es de solo lectura).")
+    nombres_carpetas = " ".join(args.casos)
+    archivos = listar_archivos_de_casos(carpetas)
     if args.lista:
         try:
             pedidos = [l.split("#")[0].strip() for l in Path(args.lista).read_text(encoding="utf-8").splitlines()]
@@ -616,7 +655,7 @@ def main(argv=None):
         por_nombre = {p.stem: p for p in archivos}
         faltan = [n for n in pedidos if n not in por_nombre]
         if faltan or not pedidos:
-            sys.exit("La lista %s %s" % (args.lista, ("pide casos que no están en %s: %s" % (args.casos, ", ".join(faltan))) if faltan else "está vacía"))
+            sys.exit("La lista %s %s" % (args.lista, ("pide casos que no están en %s: %s" % (nombres_carpetas, ", ".join(faltan))) if faltan else "está vacía"))
         archivos = [por_nombre[n] for n in sorted(set(pedidos))]
 
     salida.mkdir(parents=True, exist_ok=True)
@@ -662,7 +701,7 @@ def main(argv=None):
     (salida / "version.txt").write_text(
         "Commit: %s\nCambios sin commit en src/ o run_all.py: %s\nFecha: %s\nPython: %s\nComando: %s\nCasos: %d\n"
         % (commit, "sí" if sucio else "no", fecha, platform.python_version(),
-           "python3 run_all.py --casos %s --salida %s%s%s" % (args.casos, args.salida,
+           "python3 run_all.py --casos %s --salida %s%s%s" % (nombres_carpetas, args.salida,
                                                                    "" if partes == PARTES else " --partes " + " ".join(partes),
                                                                    (" --sin-enfoques" if args.sin_enfoques else "")
                                                                    + (" --mediciones" if args.mediciones else "")), len(archivos)),
@@ -674,8 +713,10 @@ def main(argv=None):
           % (len(archivos), len(filas), errores, Path(args.salida) / "resumen.csv"))
     if sucio:
         print("Aviso: hay cambios sin commit; para la entrega, haz commit y vuelve a correr.")
+    if visor and not args.sin_visor and sys.stdout.isatty():
+        abrir_visor(args.puerto)
     return 1 if errores else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(visor=True))

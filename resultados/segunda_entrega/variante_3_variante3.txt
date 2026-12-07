@@ -1,0 +1,43 @@
+Versión del código: 63f5858 | Generado: 2026-12-06 20:46:52 | Archivo: variante_3.json
+==============================================================================
+Caso: variante_3
+Variante 3: etapas en paralelo (n = 10, m = 11, B = 20)
+Duración sin acelerar: 69
+Ruta crítica sin acelerar: E01 -> E02 -> E03 -> E04 -> E10
+
+Exacto (enumeración de subconjuntos)
+  Etapas aceleradas: E01, E02, E07, E10
+  Costo: 19 de 20
+  Duración final: 48 (ahorro 21)
+  Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E10
+  Comprobación de la solución: correcta
+  Tiempo: 0.003534 s
+
+Heurística (mejor d/c en la ruta crítica; sin garantía)
+  Etapas aceleradas: E02, E03, E06, E07
+  Costo: 17 de 20
+  Duración final: 57 (ahorro 12)
+  Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E10
+  Comprobación de la solución: correcta
+  Tiempo: 0.000135 s
+
+Brecha de la heurística (duración menos la óptima): 9
+
+Traza de la heurística
+  Paso 1
+    Ruta crítica (duración 69): E01 -> E02 -> E03 -> E04 -> E10
+    Candidatas: E01 (d=3, c=4), E02 (d=8, c=5), E03 (d=4, c=3), E04 (d=7, c=6), E10 (d=10, c=8)
+    Se acelera E02: duración 65, presupuesto restante 15
+  Paso 2
+    Ruta crítica (duración 65): E01 -> E05 -> E06 -> E07 -> E10
+    Candidatas: E01 (d=3, c=4), E05 (d=5, c=4), E06 (d=9, c=7), E07 (d=4, c=2), E10 (d=10, c=8)
+    Se acelera E07: duración 61, presupuesto restante 13
+  Paso 3
+    Ruta crítica (duración 61): E01 -> E02 -> E03 -> E04 -> E10
+    Candidatas: E01 (d=3, c=4), E03 (d=4, c=3), E04 (d=7, c=6), E10 (d=10, c=8)
+    Se acelera E03: duración 61, presupuesto restante 10
+  Paso 4
+    Ruta crítica (duración 61): E01 -> E05 -> E06 -> E07 -> E10
+    Candidatas: E01 (d=3, c=4), E05 (d=5, c=4), E06 (d=9, c=7), E10 (d=10, c=8)
+    Se acelera E06: duración 57, presupuesto restante 3
+  Fin: ninguna etapa de la ruta crítica actual reduce algo y cabe en el presupuesto restante (3).

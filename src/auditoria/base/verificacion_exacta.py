@@ -15,7 +15,7 @@ alguna opción, así que no se pierde ninguna. Los estados se procesan en orden 
 Con costos iguales a 1 da el mínimo número de interacciones (Parte 2); con costos a_j, el mínimo costo (variante 1).
 
 Costo: a lo sumo 2^r estados y, en cada uno, las opciones que cubren la primera categoría que falta, o sea
-O(2^r · m) con m opciones (en la práctica mucho menos: solo se visitan los estados alcanzables).
+O(2^r · q) con q opciones (en la práctica mucho menos: solo se visitan los estados alcanzables).
 """
 
 from typing import List, Optional, Sequence, Set, Tuple

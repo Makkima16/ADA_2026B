@@ -1,0 +1,16 @@
+Versión del código: 63f5858 | Generado: 2026-12-06 21:14:04 | Archivo: 07_empates.json
+==============================================================================
+Caso: 07_empates   (n = 6 etapas, B = 5, D = suma de ahorros = 18)
+
+Límite de celdas por tabla: 10000000
+
+DP por presupuesto (base): 42 celdas, cabe
+    etapas aceleradas [1, 2] | costo 4 de B = 5 | ahorro 6 | duración 36 -> 30 | tiempo 0.020 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 6 (coincide)
+DP por valor: 133 celdas, cabe
+    etapas aceleradas [1, 2] | costo 4 de B = 5 | ahorro 6 | duración 36 -> 30 | tiempo 0.021 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 6 (coincide)
+
+Las dos tablas dieron el mismo ahorro (6).
+Más rápida en este caso: DP por presupuesto. Menos celdas: DP por presupuesto.
+Solución del caso (la que se reporta en la evidencia de la Parte 1): DP por presupuesto (base).

@@ -1,0 +1,4 @@
+Versión del código: 63f5858 | Generado: 2026-12-06 21:14:07 | Archivo: 17_n30_r10.json
+==============================================================================
+Caso: 17_n30_r10
+El caso no trae costos de auditoría (campo 'variaciones_auditoria' con las variaciones parcial y completa, o 'costo_auditoria' en cada etapa del .json, o línea '# costos: ...' en el .txt). La variante ponderada no se ejecutó.

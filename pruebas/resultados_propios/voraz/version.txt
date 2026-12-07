@@ -1,0 +1,6 @@
+Commit: 63f5858
+Cambios sin commit en src/ o run_all.py: no
+Fecha: 2026-12-06 21:14:07
+Python: 3.12.3
+Comando: python3 run_all.py --casos pruebas/casos_propios/voraz --salida pruebas/resultados_propios/voraz
+Casos: 20

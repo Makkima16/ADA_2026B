@@ -1,0 +1,5 @@
+Versión del código: 63f5858 | Generado: 2026-12-06 21:14:07 | Archivo: 01_no_factible.json
+==============================================================================
+Caso: 01_no_factible   (n = 3 interacciones, r = 5 categorías)
+
+El caso no es factible: ninguna interacción cubre {R05}. No se corrió ningún enfoque.

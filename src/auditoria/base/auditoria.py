@@ -95,7 +95,10 @@ def cobertura_final(S: Sequence[Set[int]], J: Sequence[int]) -> Dict[int, int]:
 
 def cubre_todo(r: int, S: Sequence[Set[int]], J: Sequence[int]) -> bool:
     """Comprobación independiente: ¿las interacciones de J cubren U?"""
-    return set(cobertura_final(S, J)) == set(range(1, r + 1))
+    cubiertas: Set[int] = set()
+    for j in J:
+        cubiertas.update(S[j - 1])
+    return cubiertas == set(range(1, r + 1))
 
 
 def fuerza_bruta(r: int, S: Sequence[Set[int]]) -> List[int]:
@@ -145,8 +148,13 @@ def cota_aproximacion(S: Sequence[Set[int]]) -> float:
 #   O(n·r²) también es correcta, pero esta es más ajustada. La factibilidad previa
 #   (O(n·r)) no cambia el orden.
 #
-# cobertura_final / cubre_todo -> O(n·r)
-#   Por qué: recorren las interacciones de J (a lo sumo min(n, r)) y sus categorías.
+# cobertura_final -> O(n·r·log r)
+#   Por qué: recorre las interacciones de J (a lo sumo n) y ordena las categorías de cada
+#   una (a lo sumo r), para que la traza salga siempre en el mismo orden.
+#
+# cubre_todo -> O(n·r)
+#   Por qué: une los conjuntos S_j de J (a lo sumo n uniones de a lo sumo r elementos), sin
+#   ordenar nada, y compara el resultado con U (O(r)).
 #
 # fuerza_bruta -> O(2^n·n·r)
 #   Por qué: prueba los 2^n subconjuntos y cada comprobación (cubre_todo) cuesta O(n·r).

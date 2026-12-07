@@ -275,5 +275,6 @@ def resolver_variante2(
 #   T(n, r, q, B) = T_a*(q', r') + O(q · r) + O(n · B), es decir
 #   O(2^q' · q' · r' + q · r + n · B) si q' <= 12, y O(2^r' · q' + q · r + n · B) si q' > 12 (con r' <= 16).
 #   La comparación con el voraz (fuera del tiempo medido) suma O(q · r · min(q, r)).
-#   Espacio: O(2^q' + n · (B - a*)) o O(2^r' + n · (B - a*)) según el caso de a*, más O(q + r) para la reducción.
+#   Espacio: O(n · (B - a*)) de la tabla, más O(q' + r') si a* sale por fuerza bruta (solo guarda la mejor) u O(2^r') si
+#   sale por la programación dinámica sobre categorías, más O(q · r) para la reducción.
 # ---------------------------------------------------------------------------
