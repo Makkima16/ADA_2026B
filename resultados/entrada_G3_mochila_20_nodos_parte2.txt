@@ -1,4 +1,4 @@
-Versión del código: 57f6aef | Generado: 2026-12-06 23:22:24 | Archivo: entrada_G3_mochila_20_nodos.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:04 | Archivo: entrada_G3_mochila_20_nodos.json
 ==============================================================================
 Caso: entrada_G3_mochila_20_nodos
 Voraz — traza de elecciones

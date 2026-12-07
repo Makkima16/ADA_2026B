@@ -1,4 +1,4 @@
-Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: variante_4.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: variante_4.json
 ==============================================================================
 Caso: variante_4
 Voraz ponderado — traza de elecciones

@@ -1,6 +1,6 @@
 {
- "version": "67489de (con cambios sin commit)",
- "fecha": "2026-12-07 07:25:15",
+ "version": "db0cc6c",
+ "fecha": "2026-12-07 07:28:07",
  "casos": 2,
  "parte1": {
   "parametros": {
@@ -33,9 +33,9 @@
     "corridas": 2,
     "celdas_presupuesto": 112,
     "celdas_valor": 504,
-    "tiempo_presupuesto": 4.9353999202139676e-05,
-    "tiempo_valor": 8.414899639319628e-05,
-    "regla_mas_rapida": 2,
+    "tiempo_presupuesto": 6.643599772360176e-05,
+    "tiempo_valor": 8.834600157570094e-05,
+    "regla_mas_rapida": 1,
     "regla_valida": 2
    },
    "B igual a D": {

@@ -1,4 +1,4 @@
-Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: simulado_cruces.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:07 | Archivo: simulado_cruces.json
 ==============================================================================
 Caso: simulado_cruces
 Variante 4: etapas en paralelo con cruces (n = 6, m = 8, B = 7)
@@ -11,7 +11,7 @@ Exacto (enumeración de subconjuntos)
   Duración final: 16 (ahorro 21)
   Ruta crítica final: A -> B -> D -> F
   Comprobación de la solución: correcta
-  Tiempo: 0.000225 s
+  Tiempo: 0.000255 s
 
 Heurística (mejor d/c en la ruta crítica; sin garantía)
   Etapas aceleradas: A, B, D, E
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 22 (ahorro 15)
   Ruta crítica final: A -> C -> D -> F
   Comprobación de la solución: correcta
-  Tiempo: 0.000043 s
+  Tiempo: 0.000044 s
 
 Brecha de la heurística (duración menos la óptima): 6
 

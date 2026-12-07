@@ -1,4 +1,4 @@
-Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: simulado_sin_cruce.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: simulado_sin_cruce.json
 ==============================================================================
 Caso: simulado_sin_cruce   (n = 4 etapas, B = 4)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [3]   (C)
 Costo usado: 4 de B = 4
 Ahorro: 8
 Duración final: 37 (original 45)
-Tiempo de la DP: 0.000013 s
+Tiempo de la DP: 0.000014 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 8 (coincide)
 

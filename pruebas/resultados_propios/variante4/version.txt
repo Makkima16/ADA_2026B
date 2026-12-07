@@ -1,6 +1,6 @@
-Commit: 67489de
-Cambios sin commit en src/ o run_all.py: sí
-Fecha: 2026-12-07 07:25:15
+Commit: db0cc6c
+Cambios sin commit en src/ o run_all.py: no
+Fecha: 2026-12-07 07:28:07
 Python: 3.12.3
 Comando: python3 run_all.py --casos pruebas/casos_propios/variante4 --salida pruebas/resultados_propios/variante4
 Casos: 2

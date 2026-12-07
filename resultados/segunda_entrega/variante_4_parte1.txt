@@ -1,4 +1,4 @@
-Versión del código: 57f6aef | Generado: 2026-12-06 23:22:26 | Archivo: variante_4.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: variante_4.json
 ==============================================================================
 AVISO: el flujo no es una cadena: esta suma de duraciones no es la del flujo (ver Variante 3 o 4)
 
@@ -8,7 +8,7 @@ Etapas aceleradas: [1, 3, 4, 7, 9, 10]   (E01, E03, E04, E07, E09, E10)
 Costo usado: 24 de B = 24
 Ahorro: 34
 Duración final: 77 (original 111)
-Tiempo de la DP: 0.000064 s
+Tiempo de la DP: 0.000062 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 34 (coincide)
 

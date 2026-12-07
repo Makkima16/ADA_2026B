@@ -1,4 +1,4 @@
-Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: guia_sin_cruce_valores_propios.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: guia_sin_cruce_valores_propios.json
 ==============================================================================
 Caso: guia_sin_cruce_valores_propios
 Variante 3: etapas en paralelo (n = 4, m = 4, B = 4)
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 35 (ahorro 3)
   Ruta crítica final: A -> B -> C -> D
   Comprobación de la solución: correcta
-  Tiempo: 0.000023 s
+  Tiempo: 0.000024 s
 
 Brecha de la heurística (duración menos la óptima): 7
 

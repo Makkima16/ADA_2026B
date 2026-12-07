@@ -1,16 +1,16 @@
-Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: guia_cruces_valores_propios.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:07 | Archivo: guia_cruces_valores_propios.json
 ==============================================================================
 Caso: guia_cruces_valores_propios   (n = 6 etapas, B = 7, D = suma de ahorros = 23)
 
 Límite de celdas por tabla: 10000000
 
 DP por presupuesto (base): 56 celdas, cabe
-    etapas aceleradas [1, 3] | costo 7 de B = 7 | ahorro 9 | duración 34 -> 25 | tiempo 0.030 ms | válida: sí
+    etapas aceleradas [1, 3] | costo 7 de B = 7 | ahorro 9 | duración 34 -> 25 | tiempo 0.042 ms | válida: sí
     fuerza bruta (n <= 12): ahorro 9 (coincide)
 DP por valor: 168 celdas, cabe
-    etapas aceleradas [2, 6] | costo 6 de B = 7 | ahorro 9 | duración 34 -> 25 | tiempo 0.040 ms | válida: sí
+    etapas aceleradas [2, 6] | costo 6 de B = 7 | ahorro 9 | duración 34 -> 25 | tiempo 0.030 ms | válida: sí
     fuerza bruta (n <= 12): ahorro 9 (coincide)
 
 Las dos tablas dieron el mismo ahorro (9).
-Más rápida en este caso: DP por presupuesto. Menos celdas: DP por presupuesto.
+Más rápida en este caso: DP por valor. Menos celdas: DP por presupuesto.
 Solución del caso (la que se reporta en la evidencia de la Parte 1): DP por presupuesto (base).

@@ -1,4 +1,4 @@
-Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: guia_sin_cruce_valores_propios.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:06 | Archivo: guia_sin_cruce_valores_propios.json
 ==============================================================================
 Caso: guia_sin_cruce_valores_propios   (n = 4 etapas, B = 4)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [3]   (C)
 Costo usado: 4 de B = 4
 Ahorro: 10
 Duración final: 28 (original 38)
-Tiempo de la DP: 0.000044 s
+Tiempo de la DP: 0.000023 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 10 (coincide)
 

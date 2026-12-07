@@ -1,4 +1,4 @@
-Versión del código: 67489de (con cambios sin commit) | Generado: 2026-12-07 07:25:15 | Archivo: guia_cruces_valores_propios.json
+Versión del código: db0cc6c | Generado: 2026-12-07 07:28:07 | Archivo: guia_cruces_valores_propios.json
 ==============================================================================
 Caso: guia_cruces_valores_propios
 Variante 4: etapas en paralelo con cruces (n = 6, m = 8, B = 7)
@@ -11,7 +11,7 @@ Exacto (enumeración de subconjuntos)
   Duración final: 15 (ahorro 9)
   Ruta crítica final: A -> B -> E -> F
   Comprobación de la solución: correcta
-  Tiempo: 0.000107 s
+  Tiempo: 0.000200 s
 
 Heurística (mejor d/c en la ruta crítica; sin garantía)
   Etapas aceleradas: B, F
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 22 (ahorro 2)
   Ruta crítica final: A -> C -> E -> F
   Comprobación de la solución: correcta
-  Tiempo: 0.000035 s
+  Tiempo: 0.000056 s
 
 Brecha de la heurística (duración menos la óptima): 7
 
@@ -43,7 +43,7 @@ Sobre la ruta crítica sin acelerar
   Duración de esa ruta después: 15
   Duración del flujo completo: 22
   Ruta crítica del flujo: A -> C -> E -> F
-  Tiempo: 0.000025 s
+  Tiempo: 0.000032 s
   La ruta promete 15, pero el flujo dura 22 (7 más): otra ruta quedó siendo la crítica.
 
 Sobre la ruta crítica final de la heurística
@@ -53,7 +53,7 @@ Sobre la ruta crítica final de la heurística
   Duración de esa ruta después: 14
   Duración del flujo completo: 20
   Ruta crítica del flujo: A -> B -> E -> F
-  Tiempo: 0.000019 s
+  Tiempo: 0.000023 s
   La ruta promete 14, pero el flujo dura 20 (6 más): otra ruta quedó siendo la crítica.
 
 Rutas completas del flujo: 4
