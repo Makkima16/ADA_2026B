@@ -1,0 +1,130 @@
+{
+  "caso": "05_b_cero",
+  "descripcion": "Presupuesto B = 0 en un DAG con ramas: no se acelera nada y la duración es la ruta más larga.",
+  "parametros": {
+    "numero_etapas": 5,
+    "numero_categorias_riesgo": 1,
+    "presupuesto_aceleracion_B": 0
+  },
+  "flujo": [
+    {
+      "origen": "E01",
+      "destino": "E02"
+    },
+    {
+      "origen": "E01",
+      "destino": "E03"
+    },
+    {
+      "origen": "E02",
+      "destino": "E04"
+    },
+    {
+      "origen": "E03",
+      "destino": "E04"
+    },
+    {
+      "origen": "E04",
+      "destino": "E05"
+    }
+  ],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "riesgo 1",
+      "importancia": 1
+    }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "duracion_normal": 5,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "duracion_normal": 7,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 2,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "duracion_normal": 3,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "duracion_normal": 6,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 2,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "duracion_normal": 4,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    }
+  ]
+}

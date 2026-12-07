@@ -1,0 +1,108 @@
+{
+  "caso": "08_con_ciclo",
+  "descripcion": "A propósito MAL FORMADO: el flujo tiene un ciclo E02 -> E03 -> E04 -> E02. La lectura debe avisarlo (la evidencia de la Variante 3 dice ERROR y nombra el ciclo).",
+  "parametros": {
+    "numero_etapas": 4,
+    "numero_categorias_riesgo": 1,
+    "presupuesto_aceleracion_B": 2
+  },
+  "flujo": [
+    {
+      "origen": "E01",
+      "destino": "E02"
+    },
+    {
+      "origen": "E02",
+      "destino": "E03"
+    },
+    {
+      "origen": "E03",
+      "destino": "E04"
+    },
+    {
+      "origen": "E04",
+      "destino": "E02"
+    }
+  ],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "riesgo 1",
+      "importancia": 1
+    }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "duracion_normal": 4,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "duracion_normal": 5,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "duracion_normal": 6,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "duracion_normal": 7,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    }
+  ]
+}

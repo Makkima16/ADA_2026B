@@ -150,7 +150,7 @@ def test_run_all_mide_los_enfoques_y_resuelve_por_valor_lo_que_la_base_no_cabe(t
     for c in (normal, enorme, imposible):
         (casos / (c["nombre"] + ".json")).write_text(json.dumps(c), encoding="utf-8")
     salida = tmp_path / "resultados"
-    codigo = run_all.main(["--casos", str(casos), "--salida", str(salida), "--sin-tabla"])
+    codigo = run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida), "--sin-tabla"])
 
     filas = {(f["caso"], f["parte"]): f for f in csv.DictReader(open(salida / "resumen.csv", encoding="utf-8"))}
     assert filas[("a_normal", "parte1")]["resultado"].startswith("A=")
@@ -181,7 +181,7 @@ def test_run_all_regenera_los_archivos_de_enfoques(tmp_path):
     salida = tmp_path / "res"
     salida.mkdir()
     (salida / "viejo_parte2_enfoques.txt").write_text("viejo", encoding="utf-8")
-    run_all.main(["--casos", str(casos), "--salida", str(salida), "--sin-tabla"])
+    run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida), "--sin-tabla"])
     assert not (salida / "viejo_parte2_enfoques.txt").exists() and (salida / "a_parte2_enfoques.txt").exists()
 
 
@@ -205,7 +205,7 @@ def test_los_archivos_de_una_sola_parte_no_dan_error_en_la_parte_que_no_traen(tm
     assert (trae1(casos / "c_solo_voraz.json"), trae2(casos / "c_solo_voraz.json")) == (False, True)
 
     salida = tmp_path / "res"
-    codigo = run_all.main(["--casos", str(casos), "--salida", str(salida), "--sin-tabla"])
+    codigo = run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida), "--sin-tabla"])
     filas = {(f["caso"], f["parte"]): f["resultado"] for f in csv.DictReader(open(salida / "resumen.csv", encoding="utf-8"))}
     assert filas[("b_solo_pd", "parte1")].startswith("A=")
     assert filas[("b_solo_pd", "parte2")].startswith("no aplica") and filas[("b_solo_pd", "variante1")].startswith("no aplica")
@@ -231,15 +231,15 @@ def test_la_opcion_lista_corre_solo_los_casos_pedidos(tmp_path):
     lista = tmp_path / "lista.txt"
     lista.write_text("# comentario\nc   # el último\na\n\n", encoding="utf-8")
     salida = tmp_path / "res"
-    assert run_all.main(["--casos", str(casos), "--salida", str(salida), "--lista", str(lista), "--sin-tabla"]) == 0
+    assert run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida), "--lista", str(lista), "--sin-tabla"]) == 0
     assert {f["caso"] for f in csv.DictReader(open(salida / "resumen.csv", encoding="utf-8"))} == {"a", "c"}
     assert not (salida / "b_parte1.txt").exists()
     lista.write_text("a\nno_existe\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="no_existe"):
-        run_all.main(["--casos", str(casos), "--salida", str(salida), "--lista", str(lista)])
+        run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida), "--lista", str(lista)])
     lista.write_text("# nada\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="vacía"):
-        run_all.main(["--casos", str(casos), "--salida", str(salida), "--lista", str(lista)])
+        run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida), "--lista", str(lista)])
 
 
 # ------------------------------------------------------------------ elegir qué revisar: --partes y --sin-enfoques
@@ -249,7 +249,7 @@ def _salida_de(tmp_path, *opciones):
     casos.mkdir(exist_ok=True)
     (casos / "a.json").write_text(json.dumps(_caso("a")), encoding="utf-8")
     salida = tmp_path / ("res" + str(abs(hash(opciones)) % 10000))
-    assert run_all.main(["--casos", str(casos), "--salida", str(salida), "--sin-tabla", *opciones]) == 0
+    assert run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida), "--sin-tabla", *opciones]) == 0
     filas = list(csv.DictReader(open(salida / "resumen.csv", encoding="utf-8")))
     return salida, {f["parte"] for f in filas}
 
@@ -277,7 +277,7 @@ def test_solo_parte_1_y_solo_parte_2(tmp_path):
 
 def test_sin_enfoques_deja_solo_la_solucion_base(tmp_path):
     salida, partes = _salida_de(tmp_path, "--sin-enfoques")
-    assert partes == {"parte1", "parte2", "variante1", "variante1_parcial"}               # sin las filas de los enfoques
+    assert partes == {"parte1", "parte2", "variante1", "variante1_parcial", "variante2", "variante3"}   # sin las filas de los enfoques (V2 y V3: «no aplica»)
     archivos = {p.name for p in salida.iterdir()}
     assert "a_parte1.txt" in archivos and "a_parte2.txt" in archivos
     assert "a_parte1_enfoques.txt" not in archivos and "a_parte2_enfoques.txt" not in archivos
@@ -289,4 +289,4 @@ def test_partes_invalidas_se_rechazan(tmp_path):
     casos.mkdir()
     (casos / "a.json").write_text(json.dumps(_caso("a")), encoding="utf-8")
     with pytest.raises(SystemExit):
-        run_all.main(["--casos", str(casos), "--salida", str(tmp_path / "r"), "--partes", "parte3"])
+        run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(tmp_path / "r"), "--partes", "parte3"])

@@ -1,4 +1,4 @@
-Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: variante_2.json
+Versión del código: 6dc8d73 (con cambios sin commit) | Generado: 2026-12-06 20:34:25 | Archivo: variante_2.json
 ==============================================================================
 Caso: variante_2   (Variante 2 — Presupuesto conjunto: única)
 n = 10 etapas | r = 6 categorías | q = 10 opciones de auditoría | B conjunto = 30
@@ -21,7 +21,7 @@ n = 10 etapas | r = 6 categorías | q = 10 opciones de auditoría | B conjunto =
    - Pérdida real de ahorro por usar voraz en vez de a*: 4
    - Cota teórica máxima de pérdida: 11
 
-Tiempo total Variante 2 (a* + DP): 0.002591 s
+Tiempo total Variante 2 (a* + DP): 0.003998 s
 
 Decisiones de la DP (sobre presupuesto restante B_dp = 23):
 Etapa 10 (E10): no se acelera (DP[10][23] = DP[9][23] = 31)

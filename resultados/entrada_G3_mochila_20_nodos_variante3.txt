@@ -1,4 +1,4 @@
-Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: entrada_G3_mochila_20_nodos.json
+Versión del código: 6dc8d73 (con cambios sin commit) | Generado: 2026-12-06 20:34:25 | Archivo: entrada_G3_mochila_20_nodos.json
 ==============================================================================
 Caso: entrada_G3_mochila_20_nodos
 Variante 3: etapas en paralelo (n = 20, m = 19, B = 72)
@@ -11,7 +11,7 @@ Exacto (enumeración de subconjuntos)
   Duración final: 446 (ahorro 55)
   Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
   Comprobación de la solución: correcta
-  Tiempo: 2.002811 s
+  Tiempo: 2.015656 s
 
 Heurística (mejor d/c en la ruta crítica; sin garantía)
   Etapas aceleradas: E02, E03, E04, E06, E08, E12
@@ -19,7 +19,7 @@ Heurística (mejor d/c en la ruta crítica; sin garantía)
   Duración final: 446 (ahorro 55)
   Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10 -> E11 -> E12 -> E13 -> E14 -> E15 -> E16 -> E17 -> E18 -> E19 -> E20
   Comprobación de la solución: correcta
-  Tiempo: 0.000114 s
+  Tiempo: 0.000188 s
 
 Brecha de la heurística (duración menos la óptima): 0
 

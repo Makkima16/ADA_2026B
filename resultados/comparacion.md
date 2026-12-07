@@ -1,6 +1,6 @@
 # Comparación de resultados
 
-Versión del código: 6e79d9d (con cambios sin commit) · Generado: 2026-12-06 19:16:39 · Casos: 5
+Versión del código: 6dc8d73 (con cambios sin commit) · Generado: 2026-12-06 20:34:25 · Casos: 5
 
 El mínimo real (óptimo) de la Parte 2 y de la variante se calcula por fuerza bruta con n ≤ 12 y, si no, por subconjuntos de categorías con r ≤ 16; en la Parte 1 solo por fuerza bruta con n ≤ 12. Donde no se puede calcular aparece «—».
 
@@ -23,7 +23,7 @@ No aplica la Parte 1 en 1 casos (no traen sus datos; se analizan solo con la otr
 
 | Relación | Casos | Con las dos tablas | Celdas (presupuesto) | Celdas (valor) | Tiempo presupuesto (ms) | Tiempo valor (ms) | La de menos celdas fue más rápida |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| B menor que D | 4 | 4 | 512 | 1268 | 0.084 | 0.152 | 4 de 4 |
+| B menor que D | 4 | 4 | 512 | 1268 | 0.108 | 0.188 | 4 de 4 |
 | B igual a D | 0 | 0 | — | — | — | — | — |
 | B mayor que D | 0 | 0 | — | — | — | — | — |
 
@@ -35,14 +35,14 @@ No aplica la Parte 1 en 1 casos (no traen sus datos; se analizan solo con la otr
 
 | Enfoque | No llegó al mínimo | Contra el voraz base (mejor / igual / peor) | Razón máxima al óptimo | Pasó de H(d) | Tiempo medio (ms) |
 | --- | :---: | :---: | ---: | ---: | ---: |
-| Voraz base | 0 de 5 | — (es la referencia) | 1.000 | 0 | 0.021 |
-| Esenciales | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.017 |
-| Rareza | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.050 |
-| Parejas | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.069 |
-| Esenciales + rareza | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.048 |
-| Esenciales + parejas | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.050 |
-| Rareza + parejas | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.196 |
-| Los tres (enfoque D) | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.177 |
+| Voraz base | 0 de 5 | — (es la referencia) | 1.000 | 0 | 0.026 |
+| Esenciales | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.021 |
+| Rareza | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.062 |
+| Parejas | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.083 |
+| Esenciales + rareza | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.052 |
+| Esenciales + parejas | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.063 |
+| Rareza + parejas | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.241 |
+| Los tres (enfoque D) | 0 de 5 | 0 / 5 / 0 | 1.000 | 0 | 0.253 |
 
 No llegó al mínimo, según la densidad (casos con óptimo de cada una):
 
@@ -77,10 +77,10 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | n | B | Tabla usada | Etapas aceleradas | Costo usado | Presupuesto usado | Ahorro DP | Ahorro fuerza bruta | ¿Coinciden? | Duración inicial → final | Reducción | Tiempo DP (ms) |
 | --- | ---: | ---: | :---: | --- | ---: | ---: | ---: | ---: | :---: | --- | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 20 | 72 | presupuesto | [2, 3, 4, 6, 8, 12] | 72 | 100 % | 55 | — | — | 501 → 446 | 11.0 % | 0.224 |
-| variante_1 | 10 | 0 | presupuesto | [] | 0 | — | 0 | 0 | sí | 90 → 90 | 0.0 % | 0.018 |
-| variante_3 | 10 | 20 | presupuesto | [2, 3, 4, 5, 7] | 20 | 100 % | 28 | 28 | sí | 127 → 99 | 22.0 % | 0.041 |
-| variante_4 | 10 | 24 | presupuesto | [1, 3, 4, 7, 9, 10] | 24 | 100 % | 34 | 34 | sí | 111 → 77 | 30.6 % | 0.051 |
+| entrada_G3_mochila_20_nodos | 20 | 72 | presupuesto | [2, 3, 4, 6, 8, 12] | 72 | 100 % | 55 | — | — | 501 → 446 | 11.0 % | 0.244 |
+| variante_1 | 10 | 0 | presupuesto | [] | 0 | — | 0 | 0 | sí | 90 → 90 | 0.0 % | 0.024 |
+| variante_3 | 10 | 20 | presupuesto | [2, 3, 4, 5, 7] | 20 | 100 % | 28 | 28 | sí | 127 → 99 | 22.0 % | 0.073 |
+| variante_4 | 10 | 24 | presupuesto | [1, 3, 4, 7, 9, 10] | 24 | 100 % | 34 | 34 | sí | 111 → 77 | 30.6 % | 0.089 |
 
 ## Parte 2 (mínimo número) vs Variante 1 (mínimo costo)
 
@@ -88,11 +88,11 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | n | r | d | H(d) | P2: \|J\| | P2: óptimo | P2: razón | V1: \|J\| | V1: costo | V1: óptimo | V1: razón | Costo del J de la P2 | Ahorro de la V1 | P2 (ms) | V1 (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 20 | 12 | 4 | 2.083 | 4 | 4 | 1.000 | 4 | 27 | 26 | 1.038 | 29 | 2 (7 %) | 0.034 | 0.033 |
-| variante_1 | 10 | 8 | 3 | 1.833 | 3 | 3 | 1.000 | 4 | 14 | 13 | 1.077 | 13 | -1 (-8 %) | 0.044 | 0.024 |
-| variante_2 | 10 | 6 | 4 | 2.083 | 2 | 2 | 1.000 | 3 | 10 | 7 | 1.429 | 12 | 2 (17 %) | 0.009 | 0.015 |
-| variante_3 | 10 | 1 | 1 | 1.000 | 1 | 1 | 1.000 | 1 | 1 | 1 | 1.000 | 1 | 0 (0 %) | 0.007 | 0.009 |
-| variante_4 | 10 | 1 | 1 | 1.000 | 1 | 1 | 1.000 | 1 | 1 | 1 | 1.000 | 1 | 0 (0 %) | 0.008 | 0.011 |
+| entrada_G3_mochila_20_nodos | 20 | 12 | 4 | 2.083 | 4 | 4 | 1.000 | 4 | 27 | 26 | 1.038 | 29 | 2 (7 %) | 0.046 | 0.037 |
+| variante_1 | 10 | 8 | 3 | 1.833 | 3 | 3 | 1.000 | 4 | 14 | 13 | 1.077 | 13 | -1 (-8 %) | 0.024 | 0.069 |
+| variante_2 | 10 | 6 | 4 | 2.083 | 2 | 2 | 1.000 | 3 | 10 | 7 | 1.429 | 12 | 2 (17 %) | 0.017 | 0.026 |
+| variante_3 | 10 | 1 | 1 | 1.000 | 1 | 1 | 1.000 | 1 | 1 | 1 | 1.000 | 1 | 0 (0 %) | 0.010 | 0.014 |
+| variante_4 | 10 | 1 | 1 | 1.000 | 1 | 1 | 1.000 | 1 | 1 | 1 | 1.000 | 1 | 0 (0 %) | 0.010 | 0.019 |
 
 
 ## Variante 2 — Presupuesto conjunto (a* primero y DP con B − a*)
@@ -101,9 +101,9 @@ La DP es exacta: su ahorro debe coincidir siempre con el de la fuerza bruta (que
 
 | Caso | Versión | n | q | B conjunto | a* | Voraz | Etapas aceleradas | Ahorro | Duración inicial → final | Pérdida real | Cota de la pérdida | Tiempo (ms) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | --- | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | solo completas | 20 | 20 | 100 | 26 | 27 | [2, 3, 6, 8, 10, 11] | 56 | 501 → 445 | 1 | 22 | 0.607 |
-| entrada_G3_mochila_20_nodos | con parciales | 20 | 35 | 100 | 24 | 26 | [3, 4, 6, 8, 12, 16] | 58 | 501 → 443 | 2 | 20 | 0.642 |
-| variante_2 | única | 10 | 10 | 30 | 7 | 10 | [1, 2, 3, 4, 5, 6] | 31 | 120 → 89 | 4 | 11 | 2.591 |
+| entrada_G3_mochila_20_nodos | solo completas | 20 | 20 | 100 | 26 | 27 | [2, 3, 6, 8, 10, 11] | 56 | 501 → 445 | 1 | 22 | 0.484 |
+| entrada_G3_mochila_20_nodos | con parciales | 20 | 35 | 100 | 24 | 26 | [3, 4, 6, 8, 12, 16] | 58 | 501 → 443 | 2 | 20 | 0.718 |
+| variante_2 | única | 10 | 10 | 30 | 7 | 10 | [1, 2, 3, 4, 5, 6] | 31 | 120 → 89 | 4 | 11 | 3.998 |
 
 ## Variante 3 — Etapas en paralelo (DAG)
 
@@ -111,10 +111,10 @@ El exacto prueba los 2^n subconjuntos (solo n ≤ 20); la heurística acelera en
 
 | Caso | n | m | ¿Cadena? | B | Duración sin acelerar | Exacto | Heurística | Brecha | Exacto (ms) | Heurística (ms) |
 | --- | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 20 | 19 | sí | 72 | 501 | 446 | 446 | 0 | 2002.811 | 0.114 |
-| variante_1 | 10 | 9 | sí | 0 | 90 | 90 | 90 | 0 | 0.610 | 0.018 |
-| variante_3 | 10 | 11 | no | 20 | 69 | 48 | 57 | 9 | 2.428 | 0.048 |
-| variante_4 | 10 | 16 | no | 24 | 75 | 49 | 52 | 3 | 4.958 | 0.072 |
+| entrada_G3_mochila_20_nodos | 20 | 19 | sí | 72 | 501 | 446 | 446 | 0 | 2015.656 | 0.188 |
+| variante_1 | 10 | 9 | sí | 0 | 90 | 90 | 90 | 0 | 1.021 | 0.027 |
+| variante_3 | 10 | 11 | no | 20 | 69 | 48 | 57 | 9 | 4.910 | 0.120 |
+| variante_4 | 10 | 16 | no | 24 | 75 | 49 | 52 | 3 | 8.446 | 0.110 |
 
 ### Parte 1 — DP por presupuesto y por valor, caso por caso
 
@@ -122,10 +122,10 @@ Las dos tablas son exactas: cuando las dos caben deben dar el mismo ahorro. «Ce
 
 | Caso | n | B | D | Celdas presupuesto | Celdas valor | Ahorro presupuesto | Ahorro valor | ¿Coinciden? | Tiempo presupuesto (ms) | Tiempo valor (ms) | Solución del caso |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | ---: | ---: | --- |
-| entrada_G3_mochila_20_nodos | 20 | 72 | 165 | 1533 | 3486 | 55 | 55 | sí | 0.224 | 0.412 | por presupuesto |
-| variante_1 | 10 | 0 | 30 | 11 | 341 | 0 | 0 | sí | 0.018 | 0.053 | por presupuesto |
-| variante_3 | 10 | 20 | 58 | 231 | 649 | 28 | 28 | sí | 0.041 | 0.076 | por presupuesto |
-| variante_4 | 10 | 24 | 53 | 275 | 594 | 34 | 34 | sí | 0.051 | 0.068 | por presupuesto |
+| entrada_G3_mochila_20_nodos | 20 | 72 | 165 | 1533 | 3486 | 55 | 55 | sí | 0.244 | 0.364 | por presupuesto |
+| variante_1 | 10 | 0 | 30 | 11 | 341 | 0 | 0 | sí | 0.024 | 0.076 | por presupuesto |
+| variante_3 | 10 | 20 | 58 | 231 | 649 | 28 | 28 | sí | 0.073 | 0.200 | por presupuesto |
+| variante_4 | 10 | 24 | 53 | 275 | 594 | 34 | 34 | sí | 0.089 | 0.111 | por presupuesto |
 
 ### Parte 2 — tamaño de J de cada enfoque, caso por caso
 
@@ -143,9 +143,9 @@ Cada celda es el número de interacciones que eligió el enfoque; menos es mejor
 
 | Caso | Voraz base | Esenciales | Rareza | Parejas | Esenciales + rareza | Esenciales + parejas | Rareza + parejas | Los tres (enfoque D) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| entrada_G3_mochila_20_nodos | 0.040 | 0.039 | 0.114 | 0.242 | 0.103 | 0.153 | 0.631 | 0.583 |
-| variante_1 | 0.030 | 0.016 | 0.057 | 0.045 | 0.078 | 0.045 | 0.166 | 0.131 |
-| variante_2 | 0.014 | 0.011 | 0.032 | 0.025 | 0.029 | 0.024 | 0.080 | 0.074 |
-| variante_3 | 0.010 | 0.007 | 0.020 | 0.012 | 0.014 | 0.011 | 0.046 | 0.044 |
-| variante_4 | 0.012 | 0.010 | 0.024 | 0.020 | 0.017 | 0.015 | 0.060 | 0.056 |
+| entrada_G3_mochila_20_nodos | 0.048 | 0.042 | 0.131 | 0.269 | 0.115 | 0.175 | 0.692 | 0.677 |
+| variante_1 | 0.028 | 0.023 | 0.068 | 0.061 | 0.058 | 0.063 | 0.199 | 0.185 |
+| variante_2 | 0.024 | 0.018 | 0.051 | 0.043 | 0.044 | 0.041 | 0.132 | 0.260 |
+| variante_3 | 0.016 | 0.011 | 0.030 | 0.019 | 0.021 | 0.018 | 0.098 | 0.072 |
+| variante_4 | 0.015 | 0.011 | 0.029 | 0.025 | 0.021 | 0.017 | 0.083 | 0.071 |
 

@@ -13,7 +13,7 @@
       "perdida_real": 0,
       "cota_teorica": 0,
       "H_d": 2.283333333333333,
-      "tiempo_s": 6.220000796020031e-05
+      "tiempo_s": 0.0001533001195639372
     },
     {
       "caso": "sintetico_brecha",
@@ -26,7 +26,7 @@
       "perdida_real": 6,
       "cota_teorica": 14,
       "H_d": 2.283333333333333,
-      "tiempo_s": 5.020014941692352e-05
+      "tiempo_s": 0.00017859996296465397
     },
     {
       "caso": "sintetico_brecha",
@@ -39,7 +39,7 @@
       "perdida_real": 14,
       "cota_teorica": 41,
       "H_d": 2.283333333333333,
-      "tiempo_s": 5.789985880255699e-05
+      "tiempo_s": 0.00018749991431832314
     },
     {
       "caso": "sintetico_brecha",
@@ -52,7 +52,7 @@
       "perdida_real": 8,
       "cota_teorica": 62,
       "H_d": 2.283333333333333,
-      "tiempo_s": 6.430014036595821e-05
+      "tiempo_s": 0.0002117999829351902
     },
     {
       "caso": "sintetico_brecha",
@@ -65,7 +65,7 @@
       "perdida_real": 8,
       "cota_teorica": 61,
       "H_d": 2.283333333333333,
-      "tiempo_s": 7.619988173246384e-05
+      "tiempo_s": 0.00024500000290572643
     },
     {
       "caso": "sintetico_brecha",
@@ -78,7 +78,7 @@
       "perdida_real": 13,
       "cota_teorica": 51,
       "H_d": 2.283333333333333,
-      "tiempo_s": 9.26000066101551e-05
+      "tiempo_s": 0.00028709997422993183
     },
     {
       "caso": "sintetico_brecha",
@@ -91,7 +91,7 @@
       "perdida_real": 0,
       "cota_teorica": 38,
       "H_d": 2.283333333333333,
-      "tiempo_s": 9.560002945363522e-05
+      "tiempo_s": 0.00031800009310245514
     },
     {
       "caso": "sintetico_brecha",
@@ -104,7 +104,7 @@
       "perdida_real": 8,
       "cota_teorica": 42,
       "H_d": 2.283333333333333,
-      "tiempo_s": 0.00010599987581372261
+      "tiempo_s": 0.0003704000264406204
     },
     {
       "caso": "sintetico_brecha",
@@ -117,7 +117,7 @@
       "perdida_real": 2,
       "cota_teorica": 33,
       "H_d": 2.283333333333333,
-      "tiempo_s": 0.00011600018478929996
+      "tiempo_s": 0.000394799979403615
     },
     {
       "caso": "sintetico_brecha",
@@ -130,7 +130,7 @@
       "perdida_real": 8,
       "cota_teorica": 40,
       "H_d": 2.283333333333333,
-      "tiempo_s": 0.0001270999200642109
+      "tiempo_s": 0.00042930012568831444
     },
     {
       "caso": "sintetico_brecha",
@@ -143,7 +143,7 @@
       "perdida_real": 8,
       "cota_teorica": 31,
       "H_d": 2.283333333333333,
-      "tiempo_s": 0.0001346999779343605
+      "tiempo_s": 0.0009159999899566174
     },
     {
       "caso": "sintetico_brecha",
@@ -156,7 +156,7 @@
       "perdida_real": 4,
       "cota_teorica": 27,
       "H_d": 2.283333333333333,
-      "tiempo_s": 0.0001462001819163561
+      "tiempo_s": 0.00023540016263723373
     },
     {
       "caso": "sintetico_brecha",
@@ -169,7 +169,7 @@
       "perdida_real": 8,
       "cota_teorica": 20,
       "H_d": 2.283333333333333,
-      "tiempo_s": 0.00016409996896982193
+      "tiempo_s": 0.00022109993733465672
     },
     {
       "caso": "sintetico_brecha",
@@ -182,7 +182,7 @@
       "perdida_real": 2,
       "cota_teorica": 14,
       "H_d": 2.283333333333333,
-      "tiempo_s": 0.00018070009537041187
+      "tiempo_s": 0.00024550012312829494
     },
     {
       "caso": "caso_profesora_completas",
@@ -195,7 +195,7 @@
       "perdida_real": 1,
       "cota_teorica": 7,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.00024749990552663803
+      "tiempo_s": 0.0004298000130802393
     },
     {
       "caso": "caso_profesora_completas",
@@ -208,7 +208,7 @@
       "perdida_real": 0,
       "cota_teorica": 14,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0002834999468177557
+      "tiempo_s": 0.0005013998597860336
     },
     {
       "caso": "caso_profesora_completas",
@@ -221,7 +221,7 @@
       "perdida_real": 1,
       "cota_teorica": 22,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0002999999560415745
+      "tiempo_s": 0.0005225001368671656
     },
     {
       "caso": "caso_profesora_completas",
@@ -234,7 +234,7 @@
       "perdida_real": 1,
       "cota_teorica": 23,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0003233999013900757
+      "tiempo_s": 0.0005662001203745604
     },
     {
       "caso": "caso_profesora_completas",
@@ -247,7 +247,7 @@
       "perdida_real": 1,
       "cota_teorica": 22,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0003549999091774225
+      "tiempo_s": 0.0006359000690281391
     },
     {
       "caso": "caso_profesora_completas",
@@ -260,7 +260,7 @@
       "perdida_real": 1,
       "cota_teorica": 22,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.00037850020453333855
+      "tiempo_s": 0.0006935000419616699
     },
     {
       "caso": "caso_profesora_completas",
@@ -273,7 +273,7 @@
       "perdida_real": 0,
       "cota_teorica": 22,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0004118999931961298
+      "tiempo_s": 0.0009067000355571508
     },
     {
       "caso": "caso_profesora_completas",
@@ -286,7 +286,7 @@
       "perdida_real": 1,
       "cota_teorica": 22,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.00043240003287792206
+      "tiempo_s": 0.0007404000498354435
     },
     {
       "caso": "caso_profesora_completas",
@@ -299,7 +299,7 @@
       "perdida_real": 0,
       "cota_teorica": 21,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0005449999589473009
+      "tiempo_s": 0.0007556001655757427
     },
     {
       "caso": "caso_profesora_completas",
@@ -312,7 +312,7 @@
       "perdida_real": 1,
       "cota_teorica": 22,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0005020999815315008
+      "tiempo_s": 0.0013049999251961708
     },
     {
       "caso": "caso_profesora_completas",
@@ -325,7 +325,7 @@
       "perdida_real": 0,
       "cota_teorica": 21,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0005391999147832394
+      "tiempo_s": 0.0011829000432044268
     },
     {
       "caso": "caso_profesora_parciales",
@@ -338,7 +338,7 @@
       "perdida_real": 0,
       "cota_teorica": 0,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0004222998395562172
+      "tiempo_s": 0.001060799928382039
     },
     {
       "caso": "caso_profesora_parciales",
@@ -351,7 +351,7 @@
       "perdida_real": 1,
       "cota_teorica": 8,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.00039769988507032394
+      "tiempo_s": 0.0006743001285940409
     },
     {
       "caso": "caso_profesora_parciales",
@@ -364,7 +364,7 @@
       "perdida_real": 2,
       "cota_teorica": 16,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0009280000813305378
+      "tiempo_s": 0.0011685998179018497
     },
     {
       "caso": "caso_profesora_parciales",
@@ -377,7 +377,7 @@
       "perdida_real": 2,
       "cota_teorica": 20,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0004384000785648823
+      "tiempo_s": 0.0007947999984025955
     },
     {
       "caso": "caso_profesora_parciales",
@@ -390,7 +390,7 @@
       "perdida_real": 1,
       "cota_teorica": 20,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0005414001643657684
+      "tiempo_s": 0.0004887999966740608
     },
     {
       "caso": "caso_profesora_parciales",
@@ -403,7 +403,7 @@
       "perdida_real": 2,
       "cota_teorica": 20,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0004887001123279333
+      "tiempo_s": 0.000664600171148777
     },
     {
       "caso": "caso_profesora_parciales",
@@ -416,7 +416,7 @@
       "perdida_real": 1,
       "cota_teorica": 19,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0005793999880552292
+      "tiempo_s": 0.0014714000280946493
     },
     {
       "caso": "caso_profesora_parciales",
@@ -429,7 +429,7 @@
       "perdida_real": 2,
       "cota_teorica": 20,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0005576000548899174
+      "tiempo_s": 0.002288399962708354
     },
     {
       "caso": "caso_profesora_parciales",
@@ -442,7 +442,7 @@
       "perdida_real": 1,
       "cota_teorica": 19,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0005882999394088984
+      "tiempo_s": 0.0014796999748796225
     },
     {
       "caso": "caso_profesora_parciales",
@@ -455,7 +455,7 @@
       "perdida_real": 2,
       "cota_teorica": 20,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0006211001891642809
+      "tiempo_s": 0.0012512998655438423
     },
     {
       "caso": "caso_profesora_parciales",
@@ -468,7 +468,7 @@
       "perdida_real": 1,
       "cota_teorica": 19,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0006329999305307865
+      "tiempo_s": 0.0008399998769164085
     },
     {
       "caso": "caso_profesora_parciales",
@@ -481,8 +481,8 @@
       "perdida_real": 2,
       "cota_teorica": 20,
       "H_d": 2.0833333333333335,
-      "tiempo_s": 0.0006711001042276621
+      "tiempo_s": 0.0017998002003878355
     }
   ],
-  "version": "6e79d9d+cambios"
+  "version": "6dc8d73+cambios"
 }

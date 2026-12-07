@@ -1,0 +1,202 @@
+{
+  "caso": "05_con_parciales",
+  "descripcion": "Con parciales: la parcial de E01 abarata la auditoría; se miden las dos versiones (solo completas y con parciales).",
+  "parametros": {
+    "numero_etapas": 6,
+    "numero_categorias_riesgo": 6,
+    "presupuesto_conjunto_aceleracion_y_auditoria": 30
+  },
+  "flujo": [
+    {
+      "origen": "E01",
+      "destino": "E02"
+    },
+    {
+      "origen": "E02",
+      "destino": "E03"
+    },
+    {
+      "origen": "E03",
+      "destino": "E04"
+    },
+    {
+      "origen": "E04",
+      "destino": "E05"
+    },
+    {
+      "origen": "E05",
+      "destino": "E06"
+    }
+  ],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "riesgo 1",
+      "importancia": 1
+    },
+    {
+      "id": "R02",
+      "categoria": "riesgo 2",
+      "importancia": 1
+    },
+    {
+      "id": "R03",
+      "categoria": "riesgo 3",
+      "importancia": 1
+    },
+    {
+      "id": "R04",
+      "categoria": "riesgo 4",
+      "importancia": 1
+    },
+    {
+      "id": "R05",
+      "categoria": "riesgo 5",
+      "importancia": 1
+    },
+    {
+      "id": "R06",
+      "categoria": "riesgo 6",
+      "importancia": 1
+    }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "duracion_normal": 20,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 6,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "parcial",
+          "costo": 4,
+          "riesgos_cubiertos": [
+            "R01",
+            "R04"
+          ]
+        },
+        {
+          "id": "completa",
+          "costo": 9,
+          "riesgos_cubiertos": [
+            "R01",
+            "R02",
+            "R03",
+            "R04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "duracion_normal": 18,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 5,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R02",
+        "R05"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 5,
+          "riesgos_cubiertos": [
+            "R02",
+            "R05"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "duracion_normal": 16,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 7,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R03",
+        "R06"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 5,
+          "riesgos_cubiertos": [
+            "R03",
+            "R06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "duracion_normal": 14,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 4,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "parcial",
+          "costo": 2,
+          "riesgos_cubiertos": [
+            "R05"
+          ]
+        },
+        {
+          "id": "completa",
+          "costo": 7,
+          "riesgos_cubiertos": [
+            "R04",
+            "R05",
+            "R06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "duracion_normal": 12,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 3,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 2,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "duracion_normal": 10,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 5,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R06"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 2,
+          "riesgos_cubiertos": [
+            "R06"
+          ]
+        }
+      ]
+    }
+  ]
+}

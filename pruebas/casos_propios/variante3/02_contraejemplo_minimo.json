@@ -1,0 +1,60 @@
+{
+  "caso": "02_contraejemplo_minimo",
+  "descripcion": "Contraejemplo más simple hallado (clase «cualquiera»): la mejor razón d/c no es la mejor elección.",
+  "parametros": {
+    "numero_etapas": 2,
+    "numero_categorias_riesgo": 1,
+    "presupuesto_aceleracion_B": 2
+  },
+  "flujo": [
+    {
+      "origen": "E01",
+      "destino": "E02"
+    }
+  ],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "riesgo 1",
+      "importancia": 1
+    }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "duracion_normal": 5,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "duracion_normal": 2,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 2,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    }
+  ]
+}

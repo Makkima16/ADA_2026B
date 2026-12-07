@@ -22,7 +22,8 @@ def probar(casos: Path = CASOS_TEMPORALES, salida: Path = RESULTADOS_TEMPORALES)
     if not listar_casos(casos):
         raise ValueError("no hay casos que probar en %s; genera primero" % casos)
     vaciar(salida)
-    return subprocess.run([sys.executable, str(RAIZ / "run_all.py"), "--casos", str(casos), "--salida", str(salida),
+    return subprocess.run([sys.executable, str(RAIZ / "run_all.py"), "--sin-mediciones", "--sin-visor", "--partes", "parte1", "parte2", "variante",
+                           "--casos", str(casos), "--salida", str(salida),
                            "--sin-tabla"], cwd=str(RAIZ), capture_output=True, text=True, timeout=TIEMPO_MAXIMO_S)
 
 

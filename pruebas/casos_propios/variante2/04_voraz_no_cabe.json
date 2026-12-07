@@ -1,0 +1,127 @@
+{
+  "caso": "04_voraz_no_cabe",
+  "descripcion": "El voraz ponderado toma E02 (1,5 por categoría), luego E03 y E04: cuesta 9 > B = 8, mientras que a* = 8 (solo E01) cabe justo. El exacto tiene solución y la pérdida con el voraz no se puede medir.",
+  "parametros": {
+    "numero_etapas": 4,
+    "numero_categorias_riesgo": 4,
+    "presupuesto_conjunto_aceleracion_y_auditoria": 8
+  },
+  "flujo": [
+    {
+      "origen": "E01",
+      "destino": "E02"
+    },
+    {
+      "origen": "E02",
+      "destino": "E03"
+    },
+    {
+      "origen": "E03",
+      "destino": "E04"
+    }
+  ],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "riesgo 1",
+      "importancia": 1
+    },
+    {
+      "id": "R02",
+      "categoria": "riesgo 2",
+      "importancia": 1
+    },
+    {
+      "id": "R03",
+      "categoria": "riesgo 3",
+      "importancia": 1
+    },
+    {
+      "id": "R04",
+      "categoria": "riesgo 4",
+      "importancia": 1
+    }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "duracion_normal": 6,
+      "costo_aceleracion": 0,
+      "reduccion_tiempo_si_acelera": 3,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01",
+        "R02",
+        "R03",
+        "R04"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 8,
+          "riesgos_cubiertos": [
+            "R01",
+            "R02",
+            "R03",
+            "R04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "duracion_normal": 6,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 3,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01",
+        "R02"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 3,
+          "riesgos_cubiertos": [
+            "R01",
+            "R02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "duracion_normal": 6,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 3,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R03"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 3,
+          "riesgos_cubiertos": [
+            "R03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "duracion_normal": 6,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 3,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R04"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 3,
+          "riesgos_cubiertos": [
+            "R04"
+          ]
+        }
+      ]
+    }
+  ]
+}

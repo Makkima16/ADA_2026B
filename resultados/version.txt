@@ -1,6 +1,6 @@
-Commit: 6e79d9d
+Commit: 6dc8d73
 Cambios sin commit en src/ o run_all.py: sí
-Fecha: 2026-12-06 19:16:39
+Fecha: 2026-12-06 20:34:25
 Python: 3.12.10
 Comando: python3 run_all.py --casos casos/ data/data-segunda-entrega/g3/ --salida resultados/
 Casos: 5

@@ -1,4 +1,4 @@
-Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: variante_2.json
+Versión del código: 6dc8d73 (con cambios sin commit) | Generado: 2026-12-06 20:34:25 | Archivo: variante_2.json
 ==============================================================================
 Caso: variante_2
 Voraz — traza de elecciones
@@ -13,7 +13,7 @@ Cobertura final (categoría -> interacción):
   categoría R6 (r6) -> interacción E10
 Interacciones auditadas: [3, 10] (2): E03, E10
 Cubre todas las categorías: sí
-Tiempo: 0.000009 s
+Tiempo: 0.000017 s
 Óptimo (fuerza bruta): [1, 2] (2): E01, E02
 Razón voraz / óptimo: 1.0000
 Cota H(d): 2.0833

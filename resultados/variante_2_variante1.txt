@@ -1,4 +1,4 @@
-Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: variante_2.json
+Versión del código: 6dc8d73 (con cambios sin commit) | Generado: 2026-12-06 20:34:25 | Archivo: variante_2.json
 ==============================================================================
 Caso: variante_2
 Voraz ponderado — traza de elecciones
@@ -15,7 +15,7 @@ Cobertura final (categoría -> interacción):
 Interacciones auditadas: [3, 1, 2] (3): E03, E01, E02
 Costo total: 10
 Cubre todas las categorías: sí
-Tiempo: 0.000015 s
+Tiempo: 0.000026 s
 Óptimo (fuerza bruta): costo 7 con [1, 2]: E01, E02
 Razón voraz / óptimo: 1.4286
 Cota H(d): 2.0833

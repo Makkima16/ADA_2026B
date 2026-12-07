@@ -1,0 +1,91 @@
+{
+  "caso": "04_todo_en_paralelo",
+  "descripcion": "Sin aristas: todas las etapas en paralelo; la duración es la de la etapa más larga y solo conviene acelerar esa.",
+  "parametros": {
+    "numero_etapas": 4,
+    "numero_categorias_riesgo": 1,
+    "presupuesto_aceleracion_B": 6
+  },
+  "flujo": [],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "riesgo 1",
+      "importancia": 1
+    }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "duracion_normal": 10,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 5,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "duracion_normal": 30,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 10,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "duracion_normal": 20,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 8,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "duracion_normal": 25,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 9,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    }
+  ]
+}

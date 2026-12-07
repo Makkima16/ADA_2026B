@@ -34,7 +34,7 @@ def _preparar(tmp_path):
 def test_run_all_genera_todo(tmp_path):
     casos, salida = _preparar(tmp_path)
     antes = sorted(p.name for p in casos.iterdir())
-    codigo = run_all.main(["--casos", str(casos), "--salida", str(salida)])
+    codigo = run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida)])
 
     assert sorted(p.name for p in casos.iterdir()) == antes            # casos/ no se toca
     for nombre in ("a_json_parte1.txt", "a_json_parte2.txt", "a_json_variante1.txt",
@@ -57,6 +57,6 @@ def test_run_all_regenera_y_no_borra_ajenos(tmp_path):
     salida.mkdir()
     (salida / "viejo_parte2.txt").write_text("evidencia vieja", encoding="utf-8")
     (salida / "notas.md").write_text("no es de run_all", encoding="utf-8")
-    run_all.main(["--casos", str(casos), "--salida", str(salida)])
+    run_all.main(["--sin-mediciones", "--casos", str(casos), "--salida", str(salida)])
     assert not (salida / "viejo_parte2.txt").exists()                    # lo generado antes se regenera
     assert (salida / "notas.md").exists()                                # lo ajeno no se borra

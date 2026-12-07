@@ -292,7 +292,7 @@ function panelBarras(g, destino) {
   el("text", { x: 16, y: 22, "font-family": FUENTE, "font-size": 15, "font-weight": 750, fill: PALETA.texto }, svg)
     .textContent = g.titulo.split("·").pop().trim();
   el("text", { x: 16, y: 40, "font-family": FUENTE, "font-size": 11.5, "font-weight": 650, fill: PALETA.texto2 }, svg)
-    .textContent = "% de instancias con tamaño óptimo";
+    .textContent = g.eje_y || "% de instancias con tamaño óptimo";
   const py = (v) => H - M.f - v / 100 * (H - M.s - M.f);
   const p = pasoBueno(100, 5);
   for (let v = 0; v <= 100; v += p) {
@@ -322,7 +322,8 @@ function panelBarras(g, destino) {
     el("text", { x: cx, y: H - M.f + 53, "text-anchor": "middle", "font-family": FUENTE, "font-size": 10.5, fill: PALETA.texto3 }, svg)
       .textContent = f.instancias + " instancias";
   });
-  destino.appendChild(bloqueGraf("Proporción de instancias en que el voraz da el tamaño óptimo; bajo cada barra, la razón máxima frente a H(d)", svg, g.id));
+  const queOptimo = g.id.startsWith("variante1_optimas") ? "el costo óptimo" : "el tamaño óptimo";
+  destino.appendChild(bloqueGraf("Proporción de instancias en que el voraz da " + queOptimo + "; bajo cada barra, la razón máxima frente a H(d)", svg, g.id));
 }
 
 function panelLineas(g, destino, extra) {
@@ -397,6 +398,11 @@ function tarjetaGrafica(g) {
     panelLineas(g, cuerpo, { descripcion: "Pérdida real de ahorro frente a la cota teórica, contra B; los valores están en unidades de tiempo (d_i)" });
   } else if (g.tipo === "puntos") {
     panelLineas(g, cuerpo, {});
+  } else if (g.tipo === "razon") {
+    panelLineas(g, cuerpo, {
+      descripcion: "Peor razón medida para cada d (líneas con puntos) frente a la cota H(d) (discontinua); ninguna debe pasar por encima",
+      tip: (p, s) => [["H(d)", p.x], [s.nombre, p.y]],
+    });
   } else if (g.tipo === "comparacion_log") {
     const maxSeg = Math.max(...g.series.flatMap((s) => s.puntos.map((p) => p.y)));
     const u = tiempoUnidad(maxSeg);

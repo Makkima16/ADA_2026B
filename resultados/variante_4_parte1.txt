@@ -1,4 +1,4 @@
-Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: variante_4.json
+Versión del código: 6dc8d73 (con cambios sin commit) | Generado: 2026-12-06 20:34:25 | Archivo: variante_4.json
 ==============================================================================
 Caso: variante_4   (n = 10 etapas, B = 24)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: [1, 3, 4, 7, 9, 10]   (E01, E03, E04, E07, E09, E10)
 Costo usado: 24 de B = 24
 Ahorro: 34
 Duración final: 77 (original 111)
-Tiempo de la DP: 0.000051 s
+Tiempo de la DP: 0.000089 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 34 (coincide)
 

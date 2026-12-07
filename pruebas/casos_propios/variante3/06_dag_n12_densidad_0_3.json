@@ -1,0 +1,296 @@
+{
+  "caso": "06_dag_n12_densidad_0_3",
+  "descripcion": "DAG aleatorio de generador_dag.generar_dag(n = 12, densidad = 0,3, semilla = 2026), presupuesto de la mitad del costo total.",
+  "parametros": {
+    "numero_etapas": 12,
+    "numero_categorias_riesgo": 1,
+    "presupuesto_aceleracion_B": 25
+  },
+  "flujo": [
+    {
+      "origen": "E01",
+      "destino": "E04"
+    },
+    {
+      "origen": "E01",
+      "destino": "E05"
+    },
+    {
+      "origen": "E01",
+      "destino": "E02"
+    },
+    {
+      "origen": "E07",
+      "destino": "E03"
+    },
+    {
+      "origen": "E07",
+      "destino": "E10"
+    },
+    {
+      "origen": "E07",
+      "destino": "E02"
+    },
+    {
+      "origen": "E03",
+      "destino": "E12"
+    },
+    {
+      "origen": "E04",
+      "destino": "E08"
+    },
+    {
+      "origen": "E11",
+      "destino": "E05"
+    },
+    {
+      "origen": "E11",
+      "destino": "E06"
+    },
+    {
+      "origen": "E11",
+      "destino": "E02"
+    },
+    {
+      "origen": "E05",
+      "destino": "E08"
+    },
+    {
+      "origen": "E05",
+      "destino": "E12"
+    },
+    {
+      "origen": "E05",
+      "destino": "E06"
+    },
+    {
+      "origen": "E08",
+      "destino": "E09"
+    }
+  ],
+  "categorias_riesgo": [
+    {
+      "id": "R01",
+      "categoria": "riesgo 1",
+      "importancia": 1
+    }
+  ],
+  "etapas": [
+    {
+      "id": "E01",
+      "duracion_normal": 6,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 2,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "duracion_normal": 13,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 5,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "duracion_normal": 19,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 12,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "duracion_normal": 19,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 16,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "duracion_normal": 6,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 5,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "duracion_normal": 10,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo_si_acelera": 1,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "duracion_normal": 20,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 10,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "duracion_normal": 16,
+      "costo_aceleracion": 8,
+      "reduccion_tiempo_si_acelera": 2,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "duracion_normal": 20,
+      "costo_aceleracion": 6,
+      "reduccion_tiempo_si_acelera": 17,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "duracion_normal": 18,
+      "costo_aceleracion": 4,
+      "reduccion_tiempo_si_acelera": 17,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "duracion_normal": 17,
+      "costo_aceleracion": 7,
+      "reduccion_tiempo_si_acelera": 9,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "duracion_normal": 10,
+      "costo_aceleracion": 5,
+      "reduccion_tiempo_si_acelera": 4,
+      "riesgos_cubiertos_auditoria_completa": [
+        "R01"
+      ],
+      "variaciones_auditoria": [
+        {
+          "id": "completa",
+          "costo": 1,
+          "riesgos_cubiertos": [
+            "R01"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -153,8 +153,8 @@ def test_datos_faltantes(tmp_path):
 
     assert partes["parte1"]["disponible"] is False
     assert partes["parte2"]["disponible"] is False
-    assert "tiempos.csv" in partes["parte2"]["graficas"]["tiempo_voraz"]["mensaje"]
-    assert "resumen.json" in partes["parte2"]["graficas"]["optimas"]["mensaje"]
+    assert "parte2_tiempo.json" in partes["parte2"]["graficas"]["tiempo_voraz"]["mensaje"]
+    assert "parte2_razon.json" in partes["parte2"]["graficas"]["optimas"]["mensaje"]
 
     assert partes["variante2"]["disponible"] is False
     assert "variante2_perdida_vs_B.json" in partes["variante2"]["mensaje"]

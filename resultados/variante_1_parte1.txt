@@ -1,4 +1,4 @@
-Versión del código: 6e79d9d (con cambios sin commit) | Generado: 2026-12-06 19:16:39 | Archivo: variante_1.json
+Versión del código: 6dc8d73 (con cambios sin commit) | Generado: 2026-12-06 20:34:25 | Archivo: variante_1.json
 ==============================================================================
 Caso: variante_1   (n = 10 etapas, B = 0)
 
@@ -6,7 +6,7 @@ Etapas aceleradas: []   (ninguna)
 Costo usado: 0 de B = 0
 Ahorro: 0
 Duración final: 90 (original 90)
-Tiempo de la DP: 0.000018 s
+Tiempo de la DP: 0.000024 s
 Solución válida (costo <= B y sumas coherentes): sí
 Ahorro por fuerza bruta: 0 (coincide)
 

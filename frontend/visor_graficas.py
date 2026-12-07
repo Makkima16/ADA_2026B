@@ -8,7 +8,12 @@ Fuentes (rutas relativas a la raíz del proyecto):
   resultados/mediciones/parte1_tiempo_vs_n.json y parte1_tiempo_vs_B.json    -> src/aceleracion/experimento_graficas.py
   resultados/mediciones/variante2_perdida_vs_B.json                          -> src/aceleracion/experimento_graficas.py
   resultados/mediciones/v3_exacto.json, v3_heuristica.json, v3_brecha.json   -> src/cadena_paralela/experimento_graficas.py
-  pruebas/resultados_propios/parte2_graficas/tiempos.csv y resumen.json      -> src/auditoria/experimento_graficas.py
+  resultados/mediciones/parte2_tiempo.json y parte2_razon.json               -> src/auditoria/experimento_graficas.py
+    (respaldo, si faltan: pruebas/resultados_propios/parte2_graficas/tiempos.csv y resumen.json)
+  resultados/mediciones/variante1_tiempo.json y variante1_razon.json         -> src/auditoria/experimento_graficas_variante1.py
+
+`python3 run_all.py --casos casos/ data/data-segunda-entrega/g3/ --salida resultados/` vacía
+resultados/mediciones/ y corre todos esos experimentos de una vez.
 
 Cada gráfica lleva su semilla y la versión del código con la que se midió
 (los JSON de resultados/mediciones/ la traen; los CSV de pruebas/ no).
@@ -31,21 +36,24 @@ ARCHIVOS = {
     "v3_exacto": "resultados/mediciones/v3_exacto.json",
     "v3_heuristica": "resultados/mediciones/v3_heuristica.json",
     "v3_brecha": "resultados/mediciones/v3_brecha.json",
+    "p2_tiempo": "resultados/mediciones/parte2_tiempo.json",
+    "p2_razon": "resultados/mediciones/parte2_razon.json",
     "p2_tiempos": "pruebas/resultados_propios/parte2_graficas/tiempos.csv",
     "p2_resumen": "pruebas/resultados_propios/parte2_graficas/resumen.json",
+    "v1_tiempo": "resultados/mediciones/variante1_tiempo.json",
+    "v1_razon": "resultados/mediciones/variante1_razon.json",
 }
 
 COMANDO_ACCELERACION = "python3 src/aceleracion/experimento_graficas.py"
 COMANDO_AUDITORIA = "python3 src/auditoria/experimento_graficas.py"
 COMANDO_PARALELA = "python3 src/cadena_paralela/experimento_graficas.py"
-
-MENSAJE_V1 = ("Aún sin gráficas: todavía no hay datos medidos de la Variante 1 (auditoría ponderada por costo). "
-              "Cuando se generen, sus gráficas van aquí.")
+COMANDO_V1 = "python3 src/auditoria/experimento_graficas_variante1.py"
 
 # Colores fijos de serie en todas las gráficas (los usa la página tal cual).
 COLOR_MEDIDO = "#4E7A1E"
 COLOR_TEORICO = "#2A6FB0"
 COLOR_TERCERO = "#B5571E"
+COLOR_CUARTO = "#7D3C98"
 
 ETIQUETAS_FAMILIA = {"ralo": "Rala", "medio": "Media", "denso": "Densa",
                      "total": "Total (las tres familias)"}
@@ -234,14 +242,33 @@ def _seccion_parte1(raiz: Path) -> dict:
 
 # ------------------------------------------------------------------ Parte 2
 
+def _filas_p2_desde_json(datos_json):
+    """Los puntos de parte2_tiempo.json con las columnas del CSV de respaldo (o None si no hay puntos)."""
+    puntos = (datos_json or {}).get("puntos") or []
+    if not puntos:
+        return None
+    return [{"familia": p.get("familia", "familia"), "n": p.get("n", p.get("tamano")), "r": p.get("r"),
+             "pasos": p.get("pasos"), "trabajo": p["valor_teorico"], "tiempo_s": p["tiempo_s"],
+             "tiempo_por_trabajo": p.get("cociente", p["tiempo_s"] / p["valor_teorico"])} for p in puntos]
+
+
 def _grafico_tiempo_voraz(raiz: Path) -> dict:
-    """Tiempo del voraz contra el trabajo teórico n·r·min(n, r); una serie por familia."""
-    archivo = ARCHIVOS["p2_tiempos"]
+    """Tiempo del voraz contra el trabajo teórico n·r·min(n, r); una serie por familia.
+
+    Lee resultados/mediciones/parte2_tiempo.json; si falta, el CSV de pruebas/ (respaldo).
+    """
     titulo = "Parte 2 · Tiempo del voraz contra el trabajo teórico n · r · min(n, r)"
-    filas = _leer_filas_csv(raiz / archivo)
-    if not filas:
-        return _no_disponible("parte2_tiempo_voraz", titulo, archivo, COMANDO_AUDITORIA)
-    resumen = _leer_json(raiz / ARCHIVOS["p2_resumen"]) or {}
+    datos_json = _leer_json(raiz / ARCHIVOS["p2_tiempo"])
+    filas = _filas_p2_desde_json(datos_json)
+    if filas:
+        archivo, version = ARCHIVOS["p2_tiempo"], datos_json.get("version")
+        resumen = datos_json
+    else:
+        archivo, version = ARCHIVOS["p2_tiempos"], None
+        filas = _leer_filas_csv(raiz / archivo)
+        if not filas:
+            return _no_disponible("parte2_tiempo_voraz", titulo, ARCHIVOS["p2_tiempo"], COMANDO_AUDITORIA)
+        resumen = _leer_json(raiz / ARCHIVOS["p2_resumen"]) or {}
     por_familia = {}
     for fila in filas:
         por_familia.setdefault(fila.get("familia", "familia"), []).append(fila)
@@ -266,7 +293,7 @@ def _grafico_tiempo_voraz(raiz: Path) -> dict:
         "id": "parte2_tiempo_voraz", "tipo": "tiempo", "titulo": titulo,
         "eje_x": "trabajo teórico n · r · min(n, r)", "eje_y": "tiempo",
         "fuente": archivo, "comando": COMANDO_AUDITORIA,
-        "semilla": resumen.get("semilla"), "version": None,
+        "semilla": resumen.get("semilla"), "version": version,
         "fijo": None, "disponible": True, "mensaje": None,
         "series": series, "filas": filas,
         "conclusion": _conclusion_tiempo(todos, "el trabajo teórico"),
@@ -276,11 +303,14 @@ def _grafico_tiempo_voraz(raiz: Path) -> dict:
 
 def _grafico_optimas(raiz: Path) -> dict:
     """Proporción de instancias en que el voraz da el óptimo, por familia, con la razón máxima frente a H(d)."""
-    archivo = ARCHIVOS["p2_resumen"]
     titulo = "Parte 2 · Proporción de instancias óptimas por familia"
+    archivo = ARCHIVOS["p2_razon"]
     resumen = _leer_json(raiz / archivo)
     if not resumen or not resumen.get("resumen"):
-        return _no_disponible("parte2_optimas", titulo, archivo, COMANDO_AUDITORIA)
+        archivo = ARCHIVOS["p2_resumen"]
+        resumen = _leer_json(raiz / archivo)
+    if not resumen or not resumen.get("resumen"):
+        return _no_disponible("parte2_optimas", titulo, ARCHIVOS["p2_razon"], COMANDO_AUDITORIA)
     familias = []
     for clave, fila in resumen["resumen"].items():
         proporcion = fila["optimas"] / fila["instancias"] if fila["instancias"] else 0.0
@@ -307,7 +337,7 @@ def _grafico_optimas(raiz: Path) -> dict:
         "id": "parte2_optimas", "tipo": "barras_optimas", "titulo": titulo,
         "eje_x": "familia de instancias", "eje_y": "% de instancias con tamaño óptimo",
         "fuente": archivo, "comando": COMANDO_AUDITORIA,
-        "semilla": resumen.get("semilla"), "version": None,
+        "semilla": resumen.get("semilla"), "version": resumen.get("version"),
         "instancias_por_familia": resumen.get("instancias_por_familia"),
         "disponible": True, "mensaje": None, "familias": familias,
         "filas": resumen["resumen"], "conclusion": conclusion, "nota": nota,
@@ -317,6 +347,146 @@ def _grafico_optimas(raiz: Path) -> dict:
 def _seccion_parte2(raiz: Path) -> dict:
     graficas = {"tiempo_voraz": _grafico_tiempo_voraz(raiz), "optimas": _grafico_optimas(raiz)}
     return _seccion("Parte 2 · Cobertura mínima de auditoría (voraz)", graficas)
+
+
+# ------------------------------------------------------------------ Variante 1
+
+ETIQUETAS_VERSION = {"solo completas": "Solo completas", "con parciales": "Con parciales"}
+
+
+TITULOS_FAMILIA_V1 = {"aleatoria": "familia aleatoria (n = r)", "peor": "peor caso (r = 2n − 1)"}
+
+
+def _grafico_tiempo_v1(raiz: Path, familia: str) -> dict:
+    """Tiempo del voraz ponderado contra el trabajo q·r·min(q, r) en una familia; una serie por versión."""
+    archivo = ARCHIVOS["v1_tiempo"]
+    titulo = ("Variante 1 · Tiempo del voraz ponderado contra q · r · min(q, r), %s"
+              % TITULOS_FAMILIA_V1.get(familia, familia))
+    id_grafica = "variante1_tiempo_%s" % familia
+    datos_json = _leer_json(raiz / archivo)
+    puntos_json = [p for p in ((datos_json or {}).get("puntos") or []) if p.get("familia", "aleatoria") == familia]
+    if not puntos_json:
+        return _no_disponible(id_grafica, titulo, archivo, COMANDO_V1)
+    grupos = {}
+    for p in puntos_json:
+        grupos.setdefault((p.get("familia", "aleatoria"), p.get("version", "solo completas")), []).append(p)
+    series, estadisticas = [], {}
+    for i, (clave, pts) in enumerate(grupos.items()):
+        nombre = ETIQUETAS_VERSION.get(clave[1], clave[1])
+        puntos = [{"x": p["valor_teorico"], "tiempo_s": p["tiempo_s"], "valor_teorico": p["valor_teorico"],
+                   "cociente": p.get("cociente", p["tiempo_s"] / p["valor_teorico"]),
+                   "detalles": {k: p.get(k) for k in ("n", "r", "q", "pasos")}} for p in pts]
+        puntos.sort(key=lambda p: p["x"])
+        cocientes = [p["cociente"] for p in puntos]
+        series.append({"nombre": nombre, "color": (COLOR_MEDIDO, COLOR_TERCERO)[i % 2], "puntos": puntos,
+                       "mediana_cociente": statistics.median(cocientes),
+                       "cociente_min": min(cocientes), "cociente_max": max(cocientes)})
+        estadisticas[nombre] = _estadisticas_ns(cocientes)
+    todos = sorted((p for s in series for p in s["puntos"]), key=lambda p: p["x"])
+    return {
+        "id": id_grafica, "tipo": "tiempo", "titulo": titulo,
+        "eje_x": "trabajo teórico q · r · min(q, r)", "eje_y": "tiempo",
+        "fuente": archivo, "comando": COMANDO_V1,
+        "semilla": datos_json.get("semilla"), "version": datos_json.get("version"),
+        "fijo": None, "disponible": True, "mensaje": None,
+        "series": series, "filas": puntos_json,
+        "conclusion": _conclusion_tiempo(todos, "el trabajo teórico"),
+        "nota": _nota_cociente(estadisticas),
+    }
+
+
+def _grafico_razon_v1(raiz: Path) -> dict:
+    """Razón máxima costo voraz / costo óptimo contra H(d), por versión, con la cota y = H(d)."""
+    archivo = ARCHIVOS["v1_razon"]
+    titulo = "Variante 1 · Razón costo del voraz ÷ costo óptimo contra H(d)"
+    datos_json = _leer_json(raiz / archivo)
+    por_d = (datos_json or {}).get("por_d") or {}
+    if not por_d:
+        return _no_disponible("variante1_razon", titulo, archivo, COMANDO_V1)
+    series, filas = [], []
+    colores = {"solo completas": COLOR_MEDIDO, "con parciales": COLOR_TERCERO}
+    for version, grupos in por_d.items():
+        etiqueta = ETIQUETAS_VERSION.get(version, version)
+        series.append({"nombre": "Razón máxima, %s" % etiqueta.lower(), "color": colores.get(version, COLOR_CUARTO),
+                       "puntos": [{"x": g["H_d"], "y": g["razon_maxima"]} for g in grupos]})
+        for g in grupos:
+            filas.append({"version": version, "d": g["d"], "H_d": g["H_d"], "instancias": g["instancias"],
+                          "optimas": g["optimas"], "razon_media": g["razon_media"],
+                          "razon_maxima": g["razon_maxima"], "superan_H_d": g["superan_H_d"]})
+    hs = sorted({g["H_d"] for grupos in por_d.values() for g in grupos})
+    series.append({"nombre": "Cota H(d)", "color": COLOR_TEORICO, "discontinua": True,
+                   "puntos": [{"x": h, "y": h} for h in hs]})
+    totales = {v: datos_json["por_version"][v]["total"] for v in datos_json.get("por_version", {})}
+    superan = sum(t["superan_H_d"] for t in totales.values())
+    instancias = sum(t["instancias"] for t in totales.values())
+    partes = ["%s: óptimo en %s de %s (%s), razón máxima %s"
+              % (ETIQUETAS_VERSION.get(v, v), _fmt(t["optimas"]), _fmt(t["instancias"]),
+                 _fmt_pct(100.0 * t["optimas"] / t["instancias"]), _fmt(t["razon_maxima"])) for v, t in totales.items()]
+    if superan == 0:
+        conclusion = ("En ninguna de las %s mediciones la razón pasó de H(d): la cota de Chvátal (1979) se cumple "
+                      "con solo completas y con parciales." % _fmt(instancias))
+    else:
+        conclusion = ("En %s de %s mediciones la razón pasó de H(d): eso no debería pasar y conviene revisar los datos."
+                      % (_fmt(superan), _fmt(instancias)))
+    nota = ("Mira la distancia entre cada línea con puntos y la discontinua: la línea discontinua es la cota H(d) "
+            "y las otras son la peor razón medida para cada d. %s." % "; ".join(partes))
+    return {
+        "id": "variante1_razon", "tipo": "razon", "titulo": titulo,
+        "eje_x": "H(d) = 1 + 1/2 + … + 1/d", "eje_y": "costo del voraz ÷ costo óptimo",
+        "fuente": archivo, "comando": COMANDO_V1,
+        "semilla": datos_json.get("semilla"), "version": datos_json.get("version"),
+        "disponible": True, "mensaje": None, "series": series, "filas": filas,
+        "conclusion": conclusion, "nota": nota,
+    }
+
+
+def _grafico_optimas_v1(raiz: Path, version: str) -> dict:
+    """Proporción de instancias en que el voraz ponderado da el costo óptimo, por familia, en una versión."""
+    archivo = ARCHIVOS["v1_razon"]
+    corta = "completas" if version == "solo completas" else "parciales"
+    titulo = "Variante 1 · Proporción de instancias con costo óptimo (%s)" % version
+    id_grafica = "variante1_optimas_%s" % corta
+    datos_json = _leer_json(raiz / archivo)
+    por_version = {k: v for k, v in ((datos_json or {}).get("por_version") or {}).items() if k == version}
+    if not por_version:
+        return _no_disponible(id_grafica, titulo, archivo, COMANDO_V1)
+    familias, filas = [], {}
+    for version, por_familia in por_version.items():
+        for clave, fila in por_familia.items():
+            if clave == "total":
+                continue
+            proporcion = fila["optimas"] / fila["instancias"] if fila["instancias"] else 0.0
+            familias.append({"nombre": "%s_%s" % (clave, corta),
+                             "etiqueta": ETIQUETAS_FAMILIA.get(clave, clave),
+                             "instancias": fila["instancias"], "optimas": fila["optimas"], "proporcion": proporcion,
+                             "razon_maxima": fila["razon_maxima"], "H_d_maxima": fila["H_d_maxima"],
+                             "superan_H_d": fila["superan_H_d"]})
+            filas["%s · %s" % (clave, version)] = fila
+    proporciones = [f["proporcion"] for f in familias]
+    conclusion = ("Con %s, el voraz ponderado da el costo óptimo en entre %s y %s de las instancias, según la familia."
+                  % (version, _fmt_pct(min(proporciones) * 100), _fmt_pct(max(proporciones) * 100)))
+    return {
+        "id": id_grafica, "tipo": "barras_optimas", "titulo": titulo,
+        "eje_x": "familia de instancias", "eje_y": "% de instancias con costo óptimo",
+        "fuente": archivo, "comando": COMANDO_V1,
+        "semilla": datos_json.get("semilla"), "version": datos_json.get("version"),
+        "instancias_por_familia": datos_json.get("instancias_por_familia"),
+        "disponible": True, "mensaje": None, "familias": familias, "filas": filas,
+        "conclusion": conclusion, "nota": conclusion,
+    }
+
+
+def _seccion_variante1(raiz: Path) -> dict:
+    graficas = {"tiempo_aleatoria": _grafico_tiempo_v1(raiz, "aleatoria"),
+                "tiempo_peor": _grafico_tiempo_v1(raiz, "peor"),
+                "razon": _grafico_razon_v1(raiz),
+                "optimas_completas": _grafico_optimas_v1(raiz, "solo completas"),
+                "optimas_parciales": _grafico_optimas_v1(raiz, "con parciales")}
+    mensaje = None
+    if not any(g.get("disponible") for g in graficas.values()):
+        mensaje = ("Aún no hay mediciones de la Variante 1. Genéralas con: %s (o con run_all.py, que corre "
+                   "todos los experimentos)." % COMANDO_V1)
+    return _seccion("Variante 1 · Auditoría ponderada por costo (voraz ponderado)", graficas, mensaje)
 
 
 # ------------------------------------------------------------------ Variante 2
@@ -482,8 +652,7 @@ def datos(raiz=None) -> dict:
     return {"partes": {
         "parte1": _seccion_parte1(base),
         "parte2": _seccion_parte2(base),
-        "variante1": {"titulo": "Variante 1 · Auditoría ponderada por costo",
-                      "disponible": False, "mensaje": MENSAJE_V1, "graficas": {}},
+        "variante1": _seccion_variante1(base),
         "variante2": _seccion_variante2(base),
         "variante3": _seccion_variante3(base),
     }}
