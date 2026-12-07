@@ -280,11 +280,14 @@ async function analizar(texto, nombre, desdeFormulario) {
     });
   }
   if (tipo && tipo.ponderada) {
+    TipoCaso.guardarCasoEnSesion(texto, nombre);
     TipoCaso.aviso("#avisos-tipo", {
-      texto: "Este caso trae costos: el objetivo es gastar lo menos posible.",
+      texto: "Este caso trae costos de auditoría. Esta página resuelve la Parte 2, sin costos.",
+      href: "/ponderada?caso=sesion",
+      enlace: "Ver la Variante 1, que gasta lo menos posible",
     });
   }
-  estado.caso = { texto: texto, nombre: nombre };             // lo usa la vista de la variante ponderada (variante.js)
+  estado.caso = { texto: texto, nombre: nombre };
   const { ok, datos } = await pedir("/api/resolver", texto, nombre);
   if (!ok) {
     mostrarErrorServidor(datos.error || "Error desconocido del servidor.", desdeFormulario);
@@ -293,13 +296,7 @@ async function analizar(texto, nombre, desdeFormulario) {
   estado.res = datos;
   estado.pos = 0;
   dibujarSalida();
-  /* Con la variante ponderada se abre sola la vista de los costos, tras analizar. */
-  if (tipo && tipo.ponderada && window.pedirVariantePonderada) window.pedirVariantePonderada();
-  if (window.alAnalizar) window.alAnalizar();                 // variante.js: actualiza la vista de la variante ponderada
-  if (!window.vistaVariante || !window.vistaVariante()) {
-    /* Se baja hasta el selector "Qué quieres ver" para que la variante ponderada quede a la vista. */
-    $("#vista-selector").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  $("#panel-enfoques").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 /* ------------------------- mensajes de error --------------------------- */

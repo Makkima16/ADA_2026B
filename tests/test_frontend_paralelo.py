@@ -68,10 +68,10 @@ def test_ejemplos_se_resuelven(url):
         assert codigo == 200
         resultados[e["nombre"]] = datos
     ramas = resultados["ejemplo_ramas"]
-    assert (ramas["exacto"]["duracion"], ramas["heuristica"]["duracion"]) == (4, 5)
+    assert (ramas["exacto"]["duracion"], ramas["heuristica"]["duracion"]) == (8, 9)
     assert ramas["columnas"] == [0, 0, 1]
     razon = resultados["ejemplo_razon"]
-    assert (razon["exacto"]["duracion"], razon["heuristica"]["duracion"]) == (5, 6)
+    assert (razon["exacto"]["duracion"], razon["heuristica"]["duracion"]) == (8, 9)
     docente = resultados["entrada_G3_mochila_20_nodos"]
     assert (docente["exacto"]["ahorro"], docente["exacto"]["duracion"]) == (55, 446)
 

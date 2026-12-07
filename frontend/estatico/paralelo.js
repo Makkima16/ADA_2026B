@@ -1,9 +1,11 @@
 "use strict";
 
-/* Visor de la Variante 3 (etapas en paralelo). Toda la lógica del problema vive en src/cadena_paralela,
+/* Visor de las Variantes 3 (/paralelo) y 4 (/cruces): la página /cruces marca <body data-variante="4">. Toda la lógica del problema vive en src/aceleracion/variante3_paralelo,
    invocada desde el servidor local: aquí solo se pide el análisis y se dibuja el grafo y el paso a paso. */
 
 const $ = (sel) => document.querySelector(sel);
+const CRUCES = document.body.dataset.variante === "4";
+const API = CRUCES ? "/api/cruces/" : "/api/paralelo/";
 
 const estado = { res: null, vista: "heuristica", cuadros: [], pos: 0, temporizador: null };
 
@@ -39,11 +41,16 @@ async function analizar(texto, nombreCaso) {
     $("#panel-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
     return;
   }
+  if (!CRUCES && tipo && tipo.cruces) {
+    TipoCaso.guardarCasoEnSesion(texto, nombreCaso);
+    TipoCaso.aviso("#avisos-tipo", { texto: "Este caso tiene ramas que se cruzan (Variante 4).",
+      href: "/cruces?caso=sesion", enlace: "Ábrelo en la página de la Variante 4" });
+  }
   $("#calculando").classList.remove("oculto");
   $("#calculando").scrollIntoView({ behavior: "smooth", block: "center" });
   let respuesta, datos;
   try {
-    respuesta = await fetch("/api/paralelo/resolver", {
+    respuesta = await fetch(API + "resolver", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ texto: texto, nombre: nombreCaso }),
@@ -68,6 +75,7 @@ async function analizar(texto, nombreCaso) {
   $("#evidencia").textContent = datos.evidencia;
   document.querySelector('[data-vista="exacto"]').disabled = !datos.exacto;
   dibujarResumen();
+  if (CRUCES) dibujarCruces();
   cambiarVista("heuristica");
   $("#panel-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -95,7 +103,7 @@ function leerArchivo(archivo) {
 async function cargarEjemplos() {
   const caja = $("#ejemplos");
   try {
-    const datos = await (await fetch("/api/paralelo/ejemplos")).json();
+    const datos = await (await fetch(API + "ejemplos")).json();
     caja.innerHTML = "";
     datos.ejemplos.forEach((e) => {
       const boton = document.createElement("button");
@@ -143,16 +151,39 @@ function dibujarResumen() {
   $("#resumen").innerHTML = html;
 }
 
+/* ------------------------- Variante 4: una sola ruta y todas las rutas -- */
+
+function dibujarCruces() {
+  const r = estado.res, m = r.mochila, de_mas = m.duracion - m.promete;
+  let html = '<p class="respuesta">Si se mira <b>solo la ruta ' + lista(m.ruta, " → ") + "</b> y se resuelve como en la Parte 1 " +
+    "(acelerando " + lista(m.aceleradas) + ", costo " + m.costo + " de " + r.B + "), esa ruta queda en <b>" + m.promete + "</b>. " +
+    (de_mas > 0 ? "Pero el proceso completo dura <b>" + m.duracion + "</b>: ahora la ruta más larga es " + lista(m.ruta_critica, " → ") + "."
+      : "El proceso completo también dura " + m.duracion + ": en este caso ninguna otra ruta quedó más larga.") +
+    (r.exacto ? " Lo mejor posible es " + r.exacto.duracion + "." : "") + "</p>";
+  if (r.rutas.filas) {
+    html += '<p class="nota">Duración de cada una de las ' + r.rutas.total + " rutas según lo que se acelere. El proceso dura lo que diga la fila más alta.</p>" +
+      '<div class="desplazable"><table class="tabla-cmp"><thead><tr><th>Ruta</th>' + r.rutas.columnas.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr></thead><tbody>";
+    const maximos = r.rutas.columnas.map((_, k) => Math.max(...r.rutas.filas.map((f) => f.duraciones[k])));
+    html += r.rutas.filas.map((f) => "<tr><td>" + lista(f.ruta, " → ") + "</td>" +
+      f.duraciones.map((v, k) => "<td>" + (v === maximos[k] ? "<b>" + v + "</b>" : v) + "</td>").join("") + "</tr>").join("");
+    html += '<tr class="fila-elegida"><td>Duración del proceso</td>' + maximos.map((v) => "<td><b>" + v + "</b></td>").join("") + "</tr></tbody></table></div>";
+  } else {
+    html += '<p class="nota">Hay ' + r.rutas.total + " rutas: son demasiadas para listarlas.</p>";
+  }
+  $("#cruces").innerHTML = html;
+}
+
 /* ------------------------- cuadros del paso a paso --------------------- */
 
-/* Por qué se elige esa etapa; si hay empate en d / c se dice, porque entonces decide el número. */
+/* Por qué se elige esa etapa; si hay empate en d / c se dice qué lo decidió: el ahorro d o el número. */
 function motivo(p) {
   const r = estado.res, e = p.etapa - 1;
   const empatadas = p.candidatas.filter((i) => i !== p.etapa && r.d[i - 1] * r.c[e] === r.d[e] * r.c[i - 1]);
+  if (!empatadas.length) return "se elige " + nombre(p.etapa) + ": es la que más ahorra por unidad de costo entre las que se pueden pagar.";
   const grupo = [p.etapa].concat(empatadas).map(nombre);
-  return empatadas.length
-    ? "empatan " + grupo.slice(0, -1).join(", ") + " y " + grupo[grupo.length - 1] + " en ahorro por unidad de costo; se elige " + nombre(p.etapa) + " por tener el número menor."
-    : "se elige " + nombre(p.etapa) + ": es la que más ahorra por unidad de costo entre las que se pueden pagar.";
+  const porAhorro = empatadas.every((i) => r.d[i - 1] < r.d[e]);
+  return "empatan " + grupo.slice(0, -1).join(", ") + " y " + grupo[grupo.length - 1] + " en ahorro por unidad de costo; se elige " + nombre(p.etapa) +
+    (porAhorro ? " porque es la que más tiempo ahorra." : " por tener el número menor entre las que más tiempo ahorran.");
 }
 
 function cuadrosDeLaHeuristica() {
@@ -173,7 +204,7 @@ function cuadrosDeLaHeuristica() {
       candidatas: p.candidatas, elegida: p.etapa,
       frase: "En la ruta crítica " + lista(p.ruta, " → ") + " " + motivo(p),
       detalle: '<table class="tabla-cmp"><thead><tr><th>Candidata</th><th>Ahorra (d)</th><th>Cuesta (c)</th><th>Ahorro por unidad de costo (d / c)</th></tr></thead><tbody>' +
-        filas + "</tbody></table><p>Si dos empatan en d / c, gana la de menor número.</p>",
+        filas + "</tbody></table><p>Si dos empatan en d / c, gana la que más ahorra (d); si también empatan, la de menor número.</p>",
     });
     aceleradas.push(p.etapa);
     const siguiente = r.pasos[k + 1];
@@ -202,6 +233,11 @@ function cuadroActual() {
   if (estado.vista === "original") {
     return { aceleradas: [], ruta: r.ruta_original, duracion: r.duracion_original, candidatas: [], elegida: 0,
       frase: "Así dura el proceso sin gastar nada: " + r.duracion_original + ", por la ruta " + lista(r.ruta_original, " → ") + "." };
+  }
+  if (estado.vista === "mochila") {
+    const m = r.mochila;
+    return { aceleradas: m.aceleradas, ruta: m.ruta_critica, duracion: m.duracion, candidatas: [], elegida: 0,
+      frase: "Mirando una sola ruta se acelera " + lista(m.aceleradas) + ". Prometía " + m.promete + " y el proceso dura " + m.duracion + "." };
   }
   const x = r.exacto;
   return { aceleradas: x.aceleradas, ruta: x.ruta, duracion: x.duracion, candidatas: [], elegida: 0,
@@ -343,11 +379,8 @@ zona.addEventListener("drop", (e) => {
 });
 cargarEjemplos();
 
-/* Si se llega desde otra página del visor, la dirección trae ?caso=sesion: el caso viene en sessionStorage. */
-(function cargarCasoDeOtraPagina() {
-  if (new URLSearchParams(location.search).get("caso") !== "sesion") return;
-  const guardado = TipoCaso.casoDeSesion();
-  if (!guardado) return;
-  $("#entrada-texto").value = guardado.texto;
-  analizar(guardado.texto, guardado.nombre);
-})();
+/* El caso puede venir de otra página (?caso=sesion) o de «Pruebas aleatorias» (?caso=NOMBRE). */
+TipoCaso.casoDeLaDireccion((texto, nombre) => {
+  $("#entrada-texto").value = texto;
+  analizar(texto, nombre);
+}, mostrarError);

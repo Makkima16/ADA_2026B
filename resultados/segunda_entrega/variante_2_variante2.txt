@@ -1,0 +1,49 @@
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: variante_2.json
+==============================================================================
+Caso: variante_2   (Variante 2 — Presupuesto conjunto: única)
+n = 10 etapas | r = 6 categorías | q = 10 opciones de auditoría | B conjunto = 30
+
+1. Auditoría óptima (a*):
+   - Costo mínimo a*: 7   (método: fuerza bruta)
+   - Interacciones auditadas (óptimo): E01, E02
+   - Costo del voraz ponderado (depurado): 10   (E03, E01, E02)
+   - Cota teórica H(d): 2.0833   (costo máximo garantizado del voraz: H(d) * a* = 14.5833)
+
+2. Aceleración con presupuesto restante B_dp = B - a* = 23:
+   - Etapas aceleradas: [1, 2, 3, 4, 5, 6]   (E01, E02, E03, E04, E05, E06)
+   - Costo de aceleración usado: 23 de 23
+   - Costo total combinado (a* + aceleración): 30 de B = 30
+   - Ahorro obtenido: 31
+   - Duración final: 89 (original 120)
+
+3. Comparación exacta (a*) vs voraz en auditoría:
+   - Presupuesto restante con voraz: 20 (ahorro DP resultante: 27)
+   - Pérdida real de ahorro por usar voraz en vez de a*: 4
+   - Cota teórica máxima de pérdida: 11
+
+Tiempo total Variante 2 (a* + DP): 0.001890 s
+
+Decisiones de la DP (sobre presupuesto restante B_dp = 23):
+Etapa 10 (E10): no se acelera (DP[10][23] = DP[9][23] = 31)
+Etapa 9 (E09): no se acelera (DP[9][23] = DP[8][23] = 31)
+Etapa 8 (E08): no se acelera (DP[8][23] = DP[7][23] = 31)
+Etapa 7 (E07): no se acelera (DP[7][23] = DP[6][23] = 31)
+Etapa 6 (E06): acelerada, costo 3, ahorro 4; presupuesto restante 23 -> 20
+Etapa 5 (E05): acelerada, costo 6, ahorro 8; presupuesto restante 20 -> 14
+Etapa 4 (E04): acelerada, costo 2, ahorro 3; presupuesto restante 14 -> 12
+Etapa 3 (E03): acelerada, costo 5, ahorro 7; presupuesto restante 12 -> 7
+Etapa 2 (E02): acelerada, costo 3, ahorro 4; presupuesto restante 7 -> 4
+Etapa 1 (E01): acelerada, costo 4, ahorro 5; presupuesto restante 4 -> 0
+
+Tabla DP (b = 0..23):
+i=0: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+i=1: [0, 0, 0, 0, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]
+i=2: [0, 0, 0, 4, 5, 5, 5, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+i=3: [0, 0, 0, 4, 5, 7, 7, 9, 11, 12, 12, 12, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+i=4: [0, 0, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 16, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19]
+i=5: [0, 0, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 24, 24, 27, 27, 27, 27]
+i=6: [0, 0, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 28, 31]
+i=7: [0, 0, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 29, 31]
+i=8: [0, 0, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 29, 31]
+i=9: [0, 0, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 29, 31]
+i=10: [0, 0, 3, 4, 5, 7, 8, 10, 11, 12, 14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 29, 31]

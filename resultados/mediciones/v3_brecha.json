@@ -8,45 +8,45 @@
       "porcentaje_optimo": 91.5,
       "razon_media": 1.010541868536318,
       "razon_maxima": 1.3529411764705883,
-      "tiempo_exacto_s": 0.00015525249909842387,
-      "tiempo_heuristica_s": 2.7276499167783186e-05
+      "tiempo_exacto_s": 0.00016773499373812228,
+      "tiempo_heuristica_s": 2.8629001462832093e-05
     },
     {
       "n": 8,
       "instancias": 200,
-      "porcentaje_optimo": 84.0,
-      "razon_media": 1.0115166085724683,
-      "razon_maxima": 1.2121212121212122,
-      "tiempo_exacto_s": 0.0007463619986083359,
-      "tiempo_heuristica_s": 3.982999987783842e-05
+      "porcentaje_optimo": 83.0,
+      "razon_media": 1.0127454937076035,
+      "razon_maxima": 1.21875,
+      "tiempo_exacto_s": 0.0007874139992054552,
+      "tiempo_heuristica_s": 4.199899558443576e-05
     },
     {
       "n": 10,
       "instancias": 200,
-      "porcentaje_optimo": 78.0,
-      "razon_media": 1.0145475518694382,
+      "porcentaje_optimo": 79.5,
+      "razon_media": 1.012991621169966,
       "razon_maxima": 1.1935483870967742,
-      "tiempo_exacto_s": 0.003973122498791781,
-      "tiempo_heuristica_s": 7.052300134091638e-05
+      "tiempo_exacto_s": 0.003999472493887879,
+      "tiempo_heuristica_s": 6.413099617930129e-05
     },
     {
       "n": 12,
       "instancias": 200,
-      "porcentaje_optimo": 68.5,
-      "razon_media": 1.018547594367992,
+      "porcentaje_optimo": 69.5,
+      "razon_media": 1.0171463663566624,
       "razon_maxima": 1.2333333333333334,
-      "tiempo_exacto_s": 0.01951612000084424,
-      "tiempo_heuristica_s": 9.794949983188417e-05
+      "tiempo_exacto_s": 0.019794646999798715,
+      "tiempo_heuristica_s": 0.00010118498903466389
     },
     {
       "n": 14,
       "instancias": 200,
-      "porcentaje_optimo": 60.0,
-      "razon_media": 1.0216570236862532,
+      "porcentaje_optimo": 61.5,
+      "razon_media": 1.020653197902917,
       "razon_maxima": 1.1914893617021276,
-      "tiempo_exacto_s": 0.09286355650147016,
-      "tiempo_heuristica_s": 0.00012485549814300612
+      "tiempo_exacto_s": 0.09524680150207132,
+      "tiempo_heuristica_s": 0.00013095600297674537
     }
   ],
-  "version": "f5456aa+cambios"
+  "version": "f337dc7"
 }

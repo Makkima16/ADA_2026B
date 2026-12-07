@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 900 560">
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1f2937">Variante 4: mochila sobre una ruta frente a k · B + n + m</text>
+<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Mediana de 7 corridas; dos ramas que se cruzan; ejes logarítmicos</text>
+<rect x="95" y="82" width="775" height="396" fill="#fbfbfb" stroke="#cccccc"/>
+<line x1="97.95" y1="478.00" x2="97.95" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="97.95" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^4</text>
+<line x1="577.99" y1="478.00" x2="577.99" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="577.99" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^5</text>
+<line x1="95.00" y1="310.73" x2="870.00" y2="310.73" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="314.73" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10</text>
+<line x1="95.00" y1="89.45" x2="870.00" y2="89.45" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="93.45" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100</text>
+<line x1="95.00" y1="478.00" x2="870.00" y2="478.00" stroke="#888888" stroke-width="1.20"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#888888" stroke-width="1.20"/>
+<text x="482.50" y="548.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333">Trabajo teórico k · B + n + m</text>
+<text x="24.00" y="280.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" transform="rotate(-90 24.00 280.00)">Tiempo (ms)</text>
+<line x1="154.98" y1="420.55" x2="295.51" y2="352.68" stroke="#D97706" stroke-width="2.00"/>
+<line x1="295.51" y1="352.68" x2="438.00" y2="279.80" stroke="#D97706" stroke-width="2.00"/>
+<line x1="438.00" y1="279.80" x2="581.50" y2="208.41" stroke="#D97706" stroke-width="2.00"/>
+<line x1="581.50" y1="208.41" x2="725.49" y2="138.49" stroke="#D97706" stroke-width="2.00"/>
+<circle cx="154.98" cy="420.55" r="4.2" fill="#D97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="154.98" y="410.55" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 50</text>
+<circle cx="295.51" cy="352.68" r="4.2" fill="#D97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="295.51" y="342.68" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 100</text>
+<circle cx="438.00" cy="279.80" r="4.2" fill="#D97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="438.00" y="269.80" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 200</text>
+<circle cx="581.50" cy="208.41" r="4.2" fill="#D97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="581.50" y="198.41" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 400</text>
+<circle cx="725.49" cy="138.49" r="4.2" fill="#D97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="725.49" y="128.49" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 800</text>
+<line x1="179.53" y1="408.84" x2="785.47" y2="108.04" stroke="#777777" stroke-width="1.80" stroke-dasharray="6 4"/>
+<text x="862.00" y="466.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">Ajuste: pendiente 1,08</text>
+</svg>

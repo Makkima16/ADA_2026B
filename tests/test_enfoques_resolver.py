@@ -10,13 +10,13 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import run_all  # noqa: E402
-from aceleracion.enfoques.resolver_enfoques import (  # noqa: E402
+from aceleracion.base.enfoques.resolver_enfoques import (  # noqa: E402
     agregar_p1, formatear_enfoques_p1, formatear_solucion_p1, resolver_enfoques_p1, resumen_md_p1, tabla_enfoques_p1)
-from aceleracion.enfoques.seleccion import PRESUPUESTO, VALOR  # noqa: E402
-from aceleracion.resolver import InstanciaAceleracion  # noqa: E402
-from auditoria.enfoques.comparacion.resolver_enfoques import (  # noqa: E402
+from aceleracion.base.enfoques.seleccion import PRESUPUESTO, VALOR  # noqa: E402
+from aceleracion.base.resolver import InstanciaAceleracion  # noqa: E402
+from auditoria.base.enfoques.comparacion.resolver_enfoques import (  # noqa: E402
     agregar_p2, formatear_enfoques_p2, resolver_enfoques_p2, resumen_md_p2, tabla_enfoques_p2)
-from auditoria.resolver import Instancia  # noqa: E402
+from auditoria.base.resolver import Instancia  # noqa: E402
 from generacion_casos import generador  # noqa: E402
 
 
@@ -188,8 +188,8 @@ def test_run_all_regenera_los_archivos_de_enfoques(tmp_path):
 # ------------------------------------------------------------------ casos de una sola parte: «no aplica», no error
 
 def test_los_archivos_de_una_sola_parte_no_dan_error_en_la_parte_que_no_traen(tmp_path):
-    from aceleracion.lectura import trae_datos as trae1
-    from auditoria.lectura import trae_datos as trae2
+    from aceleracion.base.lectura import trae_datos as trae1
+    from auditoria.base.lectura import trae_datos as trae2
     casos = tmp_path / "casos"
     casos.mkdir()
     completo = _caso("a_completo")
@@ -277,7 +277,8 @@ def test_solo_parte_1_y_solo_parte_2(tmp_path):
 
 def test_sin_enfoques_deja_solo_la_solucion_base(tmp_path):
     salida, partes = _salida_de(tmp_path, "--sin-enfoques")
-    assert partes == {"parte1", "parte2", "variante1", "variante1_parcial"}               # sin las filas de los enfoques
+    # sin las filas de los enfoques; las Variantes 2 y 3 figuran (como «no aplica» si el caso no trae sus datos)
+    assert partes == {"parte1", "parte2", "variante1", "variante1_parcial", "variante2", "variante3"}
     archivos = {p.name for p in salida.iterdir()}
     assert "a_parte1.txt" in archivos and "a_parte2.txt" in archivos
     assert "a_parte1_enfoques.txt" not in archivos and "a_parte2_enfoques.txt" not in archivos

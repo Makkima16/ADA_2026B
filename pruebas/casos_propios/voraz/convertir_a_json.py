@@ -19,7 +19,7 @@ RAIZ = Path(__file__).resolve().parents[3]
 if str(RAIZ / "src") not in sys.path:
     sys.path.insert(0, str(RAIZ / "src"))
 
-from auditoria.lectura import leer_instancia  # noqa: E402
+from auditoria.base.lectura import leer_instancia  # noqa: E402
 
 CARPETA = Path(__file__).resolve().parent
 

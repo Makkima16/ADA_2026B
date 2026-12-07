@@ -23,11 +23,11 @@ RAIZ = Path(__file__).resolve().parents[3]
 if str(RAIZ / "src") not in sys.path:
     sys.path.insert(0, str(RAIZ / "src"))
 
-from aceleracion.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver  # noqa: E402
-from aceleracion.enfoques.dp_por_valor.dp_por_valor import resolver_valor  # noqa: E402
-from aceleracion.enfoques.seleccion import elegir_enfoque, tamanos_de_tablas  # noqa: E402
-from aceleracion.resolver import InstanciaAceleracion  # noqa: E402
-from aceleracion.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta  # noqa: E402
+from aceleracion.base.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver  # noqa: E402
+from aceleracion.base.enfoques.dp_por_valor.dp_por_valor import resolver_valor  # noqa: E402
+from aceleracion.base.enfoques.seleccion import elegir_enfoque, tamanos_de_tablas  # noqa: E402
+from aceleracion.base.resolver import InstanciaAceleracion  # noqa: E402
+from aceleracion.base.verificacion import N_MAX_FUERZA_BRUTA, fuerza_bruta  # noqa: E402
 
 CASO_DE_ERROR = "19_n400_ninguna_tabla_cabe"
 CELDAS_PARA_CRUZAR = 1_000_000   # solo se corre la otra DP si su tabla tiene a lo sumo estas celdas

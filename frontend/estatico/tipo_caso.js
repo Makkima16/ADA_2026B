@@ -71,6 +71,7 @@
       presupuestoConjunto: tieneConjunto ? params.presupuesto_conjunto_aceleracion_y_auditoria : null,
       flujoNoCadena: !flujoEsCadena(dato.flujo),
       ponderada: params.variante === "auditoria_ponderada",
+      cruces: params.variante === "paralelo_con_cruces",
     };
   }
 
@@ -149,7 +150,23 @@
     }
   }
 
+  /* ?caso=sesion (viene de otra página) o ?caso=NOMBRE (de «Pruebas aleatorias»): entrega el caso a `usar(texto, nombre)`. */
+  function casoDeLaDireccion(usar, fallar) {
+    const nombre = new URLSearchParams(location.search).get("caso");
+    if (!nombre) return;
+    if (nombre === "sesion") {
+      const guardado = casoDeSesion();
+      if (guardado) usar(guardado.texto, guardado.nombre);
+      return;
+    }
+    fetch("/api/aleatorios/caso?nombre=" + encodeURIComponent(nombre))
+      .then((r) => r.json().then((d) => ({ ok: r.ok, d: d })))
+      .then(({ ok, d }) => { if (ok) usar(d.texto, nombre); else fallar(d.error || "No se encontró el caso " + nombre + "."); })
+      .catch(() => fallar("No se pudo contactar el servidor local. ¿Sigue corriendo?"));
+  }
+
   return {
+    casoDeLaDireccion: casoDeLaDireccion,
     detectar: detectar,
     aviso: aviso,
     limpiarAvisos: limpiarAvisos,

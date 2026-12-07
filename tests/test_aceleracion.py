@@ -1,7 +1,7 @@
 import pytest
 
-from aceleracion.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver, verificar_tamano_tabla
-from aceleracion.verificacion import fuerza_bruta, generar_instancia
+from aceleracion.base.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver, verificar_tamano_tabla
+from aceleracion.base.verificacion import fuerza_bruta, generar_instancia
 
 
 def test_dp_igual_a_fuerza_bruta():

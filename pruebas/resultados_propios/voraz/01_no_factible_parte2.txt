@@ -1,0 +1,4 @@
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:33 | Archivo: 01_no_factible.json
+==============================================================================
+Caso: 01_no_factible
+Instancia NO factible: nadie cubre las categorías [5]. No se ejecutó el voraz.

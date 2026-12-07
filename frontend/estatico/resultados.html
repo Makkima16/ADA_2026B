@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultados de la corrida — Visor del proyecto</title>
+  <link rel="stylesheet" href="/estatico/estilos.css">
+  <link rel="stylesheet" href="/estatico/graficas.css">
+  <style>
+    .caso-corrida { display: flex; flex-direction: column; gap: 10px; }
+    .caso-corrida h2 { overflow-wrap: anywhere; }
+    .tabla-datos.corrida td, .tabla-datos.corrida th { text-align: left; white-space: normal; vertical-align: top; }
+    .tabla-datos.corrida td.num { white-space: nowrap; }
+    .tabla-datos.corrida .btn { white-space: nowrap; }
+    .fila-error td { color: #8A1C1C; }
+    .fila-na td { color: var(--texto-3); }
+    .traza-corrida { max-height: 480px; overflow: auto; padding: 14px 16px; border-radius: 14px; background: var(--panel-2);
+      font-size: 13px; white-space: pre; margin: 0; }
+  </style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cabecera">
+    <div class="marca-titulo">
+      <div class="logo" aria-hidden="true"><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span></div>
+      <div>
+        <h1>Resultados de la corrida</h1>
+        <p class="subtitulo">Resultado, tiempo y traza de cada caso · Análisis y Diseño de Algoritmos · Universidad de Caldas</p>
+      </div>
+    </div>
+    <div class="acciones-cab">
+      <nav class="selector-parte" aria-label="Cambiar de parte">
+        <a href="/">Inicio</a>
+        <a href="/resultados" aria-current="page">Resultados</a>
+        <a href="/aceleracion">Parte 1</a>
+        <a href="/auditoria">Parte 2</a>
+        <a href="/ponderada">Variante 1</a>
+        <a href="/conjunto">Variante 2</a>
+        <a href="/paralelo">Variante 3</a>
+        <a href="/cruces">Variante 4</a>
+        <a href="/graficas">Gráficas</a>
+        <a href="/aleatorios">Pruebas aleatorias</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="panel">
+    <p id="origen" class="ayuda-corta">Cargando…</p>
+    <p class="nota">Aquí no se recalcula nada: se muestra lo que <span class="mono">run_all.py</span> dejó escrito en esa carpeta.</p>
+  </section>
+
+  <div id="casos" class="columna-graficas"></div>
+</div>
+<script src="/estatico/resultados.js"></script>
+</body>
+</html>

@@ -21,12 +21,6 @@ def _escribir_json(raiz: Path, ruta: str, contenido: dict) -> None:
     camino.write_text(json.dumps(contenido, ensure_ascii=False), encoding="utf-8")
 
 
-def _escribir_csv(raiz: Path, ruta: str, texto: str) -> None:
-    camino = raiz / ruta
-    camino.parent.mkdir(parents=True, exist_ok=True)
-    camino.write_text(texto, encoding="utf-8")
-
-
 def _raiz_completa(tmp_path: Path) -> Path:
     """Carpeta temporal con un archivo mínimo de cada fuente, con el esquema real."""
     _escribir_json(tmp_path, "resultados/mediciones/parte1_tiempo_vs_n.json", {
@@ -72,19 +66,16 @@ def _raiz_completa(tmp_path: Path) -> Path:
                     "razon_maxima": 1.35, "tiempo_exacto_s": 0.00015, "tiempo_heuristica_s": 2.7e-05}],
         "version": "abc1234",
     })
-    _escribir_csv(tmp_path, "pruebas/resultados_propios/parte2_graficas/tiempos.csv",
-                  "familia,n,r,pasos,trabajo,tiempo_s,tiempo_por_trabajo\n"
-                  "aleatoria,20,20,10,8000,0.00007,8.75e-09\n"
-                  "peor,20,39,20,15600,0.00016,1.025e-08\n")
-    _escribir_json(tmp_path, "pruebas/resultados_propios/parte2_graficas/resumen.json", {
-        "semilla": 2026, "instancias_por_familia": 3000,
-        "resumen": {
-            "ralo": {"instancias": 3000, "optimas": 2864, "no_optimas": 136, "razon_media": 1.011,
-                     "razon_maxima": 1.6, "superan_H_d": 0, "d_maximo": 10, "H_d_maxima": 2.93},
-            "total": {"instancias": 3000, "optimas": 2864, "no_optimas": 136, "razon_media": 1.011,
-                      "razon_maxima": 1.6, "superan_H_d": 0, "d_maximo": 10, "H_d_maxima": 2.93},
-        },
-    })
+    _escribir_json(tmp_path, "resultados/mediciones/parte2_tiempo.json", {
+        "semilla": 2026, "version": "abc1234", "puntos": [
+            {"familia": "aleatoria", "n": 20, "r": 20, "pasos": 10, "trabajo": 8000, "tiempo_s": 0.00007,
+             "tiempo_por_trabajo": 8.75e-09},
+            {"familia": "peor", "n": 20, "r": 39, "pasos": 20, "trabajo": 15600, "tiempo_s": 0.00016,
+             "tiempo_por_trabajo": 1.025e-08}]})
+    resumen = {"instancias": 3000, "optimas": 2864, "razon_media": 1.011, "razon_maxima": 1.6,
+               "superan_H_d": 0, "H_d_maxima": 2.93}
+    _escribir_json(tmp_path, "resultados/mediciones/parte2_razon.json", {
+        "semilla": 2026, "instancias_por_familia": 3000, "resumen": {"ralo": resumen, "total": resumen}})
     return tmp_path
 
 
@@ -120,9 +111,10 @@ def test_datos_completos(tmp_path):
     assert optimas["familias"][0]["razon_maxima"] == 1.6
     assert optimas["nota"]
 
-    # Variante 1: sin datos, con su aviso.
+    # Variante 1 y 4: sin sus archivos, cada gráfica dice cuál falta.
     assert partes["variante1"]["disponible"] is False
-    assert partes["variante1"]["mensaje"]
+    assert "variante1_tiempo.json" in partes["variante1"]["graficas"]["tiempo_voraz"]["mensaje"]
+    assert partes["variante4"]["disponible"] is False
 
     # Variante 2: una gráfica por caso, sin mezclarlos, con pérdida real y cota.
     v2 = partes["variante2"]["graficas"]
@@ -149,12 +141,12 @@ def test_datos_faltantes(tmp_path):
     p1 = partes["parte1"]["graficas"]["vs_n"]
     assert p1["disponible"] is False
     assert "resultados/mediciones/parte1_tiempo_vs_n.json" in p1["mensaje"]
-    assert "python3 src/aceleracion/experimento_graficas.py" in p1["mensaje"]
+    assert "python3 src/aceleracion/base/experimento_graficas.py" in p1["mensaje"]
 
     assert partes["parte1"]["disponible"] is False
     assert partes["parte2"]["disponible"] is False
-    assert "tiempos.csv" in partes["parte2"]["graficas"]["tiempo_voraz"]["mensaje"]
-    assert "resumen.json" in partes["parte2"]["graficas"]["optimas"]["mensaje"]
+    assert "parte2_tiempo.json" in partes["parte2"]["graficas"]["tiempo_voraz"]["mensaje"]
+    assert "parte2_razon.json" in partes["parte2"]["graficas"]["optimas"]["mensaje"]
 
     assert partes["variante2"]["disponible"] is False
     assert "variante2_perdida_vs_B.json" in partes["variante2"]["mensaje"]
@@ -164,7 +156,7 @@ def test_datos_faltantes(tmp_path):
     assert "v3_heuristica.json" in v3["heuristica"]["mensaje"]
     for clave in ("porcentaje_optimo", "razon_media", "razon_maxima", "exacto_vs_heuristica"):
         assert "v3_brecha.json" in v3[clave]["mensaje"]
-    assert "python3 src/cadena_paralela/experimento_graficas.py" in v3["exacto"]["mensaje"]
+    assert "python3 src/aceleracion/variante3_paralelo/experimento_graficas.py" in v3["exacto"]["mensaje"]
 
 
 def test_nota_avisa_variacion_grande():
@@ -178,3 +170,26 @@ def test_nota_avisa_variacion_grande():
     assert "no es exactamente fija" in inestable
     assert "baja un 40 %" in inestable
     assert "casi plano" not in inestable
+
+
+def test_variantes_1_y_4_con_los_datos_de_sus_experimentos(tmp_path):
+    """El visor entiende el esquema real que escriben los experimentos de las Variantes 1 y 4."""
+    from aceleracion.variante4_cruces.experimento_graficas import main as experimento_v4
+    from auditoria.variante1_ponderada import experimento_ponderada as v1
+    import registro_mediciones
+
+    carpeta = tmp_path / "resultados" / "mediciones"
+    assert experimento_v4(["--rapido", "--mediciones", str(carpeta), "--salida", str(tmp_path / "svg")]) == 0
+    registro_mediciones.guardar(carpeta, "variante1_tiempo.json",
+                                {"semilla": 2026, "puntos": v1.medir_series(tamanos=(10, 20), repeticiones=1)})
+    razones = v1.datos_razon(cantidad=20)
+    registro_mediciones.guardar(carpeta, "variante1_razon.json", {
+        "semilla": 2026, "resumen": razones["completas"][1], "resumen_parciales": razones["parciales"][1]})
+
+    partes = visor_graficas.datos(tmp_path)["partes"]
+    for clave in ("variante1", "variante4"):
+        assert all(g["disponible"] for g in partes[clave]["graficas"].values()), clave
+    for clave in ("tiempo_voraz", "tiempo_parciales"):
+        assert len(partes["variante1"]["graficas"][clave]["series"]) == 2
+    assert razones["completas"][1]["total"]["superan_H_d"] == razones["parciales"][1]["total"]["superan_H_d"] == 0
+    assert (tmp_path / "svg" / "figura_v4_mochila_ruta.svg").exists()

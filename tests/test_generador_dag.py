@@ -1,8 +1,8 @@
-"""Pruebas del generador de DAG (src/cadena_paralela/generador_dag.py)."""
+"""Pruebas del generador de DAG (src/aceleracion/variante3_paralelo/generador_dag.py)."""
 
 import pytest
 
-from cadena_paralela.generador_dag import (
+from aceleracion.variante3_paralelo.generador_dag import (
     a_flujo,
     densidad_real,
     desde_flujo,

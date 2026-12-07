@@ -1,9 +1,8 @@
 "use strict";
 
-/* Variante ponderada en /auditoria: cada interacción tiene un costo y el voraz elige, en cada paso, la opción que sale más
-   barata por riesgo nuevo. La página no calcula nada: pide al servidor (POST /api/auditoria/variante) lo que dan las funciones
-   del proyecto (`leer_opciones`, `resolver_caso_ponderado`, `depurar`) y lo muestra paso a paso.
-   Funciona con app.js: este usa `estado.caso` (el último caso analizado) y llama a `window.alAnalizar()` al terminar. */
+/* Variante 1 (/ponderada): cada interacción tiene un costo y el voraz elige, en cada paso, la opción que sale más barata
+   por riesgo nuevo. La página no calcula nada: pide al servidor (POST /api/auditoria/variante) lo que dan las funciones del
+   proyecto (`leer_opciones`, `resolver_caso_ponderado`, `depurar`) y lo muestra paso a paso. */
 
 (function () {
   const $ = (sel) => document.querySelector(sel);
@@ -12,61 +11,42 @@
   const dec = (x, d) => Number(x).toFixed(d).replace(".", ",");
   const plural = (n, uno, varios) => num(n) + " " + (n === 1 ? uno : varios);
 
-  const S = { vista: "voraz", datos: null, version: "completas", pos: 0, temporizador: null, pedido: 0, desdeAnalizar: false };
-  const params = new URLSearchParams(location.search);
-  let vistaInicial = params.get("modo") === "variante" ? "variante" : null;       // desde /aleatorios: «ver la variante paso a paso»
-  window.pedirVariantePonderada = function () { vistaInicial = "variante"; };     // app.js: abrir la variante cuando el caso trae costos
+  const S = { datos: null, version: "completas", pos: 0, temporizador: null, pedido: 0 };
+  const EJEMPLO = "# costos: 6 6 4\n6 3\n1 2 3\n4 5 6\n1 2 4 5\n";
 
   const cat = (c) => esc(S.datos && S.datos.ids_categoria ? S.datos.ids_categoria[c - 1] : c);
   const v = () => (S.datos ? (S.version === "parciales" && S.datos.parciales ? S.datos.parciales : S.datos.completas) : null);
 
-  // ------------------------------------------------------------------ vista: voraz normal o variante
-  function activarVista(nombre) {
-    S.vista = nombre;
-    document.querySelectorAll("#vista-selector .btn-voraz").forEach((b) => b.classList.toggle("activo", b.dataset.vista === nombre));
-    $("#panel-resultado").classList.toggle("oculto", nombre !== "voraz");
-    $("#panel-variante").classList.toggle("oculto", nombre !== "variante");
-    if (nombre !== "variante") detener();
-    if (nombre === "variante") { cargar(); $("#panel-variante").scrollIntoView({ behavior: "smooth", block: "start" }); }
-  }
-  window.vistaVariante = () => S.vista === "variante";
-  document.querySelectorAll("#vista-selector .btn-voraz").forEach((b) => b.addEventListener("click", () => activarVista(b.dataset.vista)));
-
-  // ------------------------------------------------------------------ carga desde el servidor
-  window.alAnalizar = function () {
-    S.datos = null;
+  // ------------------------------------------------------------------ carga del caso
+  async function cargar(texto, nombre) {
     detener();
-    S.desdeAnalizar = true;                       // se acaba de analizar un caso nuevo (no es un clic en la pestaña)
-    if (vistaInicial) { const quiere = vistaInicial; vistaInicial = null; S.desdeAnalizar = false; activarVista(quiere); return; }
-    if (S.vista === "variante") cargar();
-  };
-
-  async function cargar() {
-    if (typeof estado === "undefined" || !estado.caso) { mostrarVacio(); return; }
-    if (S.datos && S.datos.nombre !== undefined && S.datos.__texto === estado.caso.texto) { dibujar(); return; }
+    $("#entrada-texto").value = texto;
     const mio = ++S.pedido;
     let ok, datos;
     try {
-      const r = await fetch("/api/auditoria/variante", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texto: estado.caso.texto, nombre: estado.caso.nombre }) });
+      const r = await fetch("/api/auditoria/variante", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texto: texto, nombre: nombre }) });
       ok = r.ok; datos = await r.json();
     } catch (e) { ok = false; datos = { error: "No se pudo contactar el servidor local. ¿Sigue corriendo?" }; }
     if (mio !== S.pedido) return;                                                   // llegó tarde: ya se pidió otro caso
-    if (!ok) { mostrarVacio(datos.error || "Error desconocido del servidor."); return; }
-    /* Si el caso recién analizado no trae costos, se vuelve a la vista normal (voraz y enfoques). */
-    const volverAVistaNormal = S.desdeAnalizar && datos.sin_costos;
-    S.desdeAnalizar = false;
-    if (volverAVistaNormal) { activarVista("voraz"); return; }
-    datos.__texto = estado.caso.texto;
+    if (!ok) { S.datos = null; mostrarVacio(datos.error || "Error desconocido del servidor."); return; }
     S.datos = datos;
     S.version = "completas";
     S.pos = 0;
     dibujar();
+    $("#panel-variante").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function leerArchivo(archivo) {
+    if (!archivo) return;
+    const lector = new FileReader();
+    lector.onload = () => cargar(lector.result, archivo.name.replace(/\.(json|txt)$/i, ""));
+    lector.readAsText(archivo);
   }
 
   function mostrarVacio(mensaje) {
     ["#var-sin-costos", "#var-no-factible", "#var-salida"].forEach((id) => $(id).classList.add("oculto"));
     $("#var-vacio").classList.remove("oculto");
-    $("#var-vacio").querySelector(".vacio-texto").innerHTML = mensaje ? esc(mensaje) : "Carga un caso arriba y pulsa <strong>Analizar</strong>. Aquí verás la variante con costos, paso a paso.";
+    $("#var-vacio").querySelector(".vacio-texto").innerHTML = mensaje ? esc(mensaje) : "Carga un caso arriba. Aquí verás la variante con costos, paso a paso.";
   }
 
   // ------------------------------------------------------------------ dibujo
@@ -191,8 +171,18 @@
     detener(); S.version = b.dataset.version; S.pos = 0; dibujar();
   }));
   document.addEventListener("keydown", (e) => {
-    if (S.vista !== "variante" || !v() || !v().factible || ["TEXTAREA", "INPUT", "SELECT"].includes(e.target.tagName)) return;
+    if (!v() || !v().factible || ["TEXTAREA", "INPUT", "SELECT"].includes(e.target.tagName)) return;
     if (e.key === "ArrowLeft") { detener(); fijar(S.pos - 1); }
     if (e.key === "ArrowRight") { detener(); fijar(S.pos + 1); }
   });
+  $("#entrada-archivo").addEventListener("change", (e) => { leerArchivo(e.target.files[0]); e.target.value = ""; });
+  const zona = $("#zona-archivo");
+  zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("arrastrando"); });
+  zona.addEventListener("dragleave", () => zona.classList.remove("arrastrando"));
+  zona.addEventListener("drop", (e) => { e.preventDefault(); zona.classList.remove("arrastrando"); leerArchivo(e.dataTransfer.files[0]); });
+  $("#btn-texto").addEventListener("click", () => cargar($("#entrada-texto").value, "caso_texto"));
+  $("#btn-ejemplo").addEventListener("click", () => cargar(EJEMPLO, "ejemplo"));
+  const direccion = $("#direccion");
+  if (direccion) direccion.textContent = location.host || "127.0.0.1";
+  TipoCaso.casoDeLaDireccion(cargar, mostrarVacio);
 })();

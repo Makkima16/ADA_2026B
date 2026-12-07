@@ -1,0 +1,16 @@
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: 01_b_cero.json
+==============================================================================
+Caso: 01_b_cero   (n = 5 etapas, B = 0, D = suma de ahorros = 20)
+
+Límite de celdas por tabla: 10000000
+
+DP por presupuesto (base): 6 celdas, cabe
+    etapas aceleradas [] | costo 0 de B = 0 | ahorro 0 | duración 40 -> 40 | tiempo 0.041 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 0 (coincide)
+DP por valor: 126 celdas, cabe
+    etapas aceleradas [] | costo 0 de B = 0 | ahorro 0 | duración 40 -> 40 | tiempo 0.056 ms | válida: sí
+    fuerza bruta (n <= 12): ahorro 0 (coincide)
+
+Las dos tablas dieron el mismo ahorro (0).
+Más rápida en este caso: DP por presupuesto. Menos celdas: DP por presupuesto.
+Solución del caso (la que se reporta en la evidencia de la Parte 1): DP por presupuesto (base).

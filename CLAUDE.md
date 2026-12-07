@@ -14,7 +14,7 @@ Si dos fuentes se contradicen, manda la de mayor prioridad:
 
 Contradicción conocida y sin resolver: `Proyecto_ADAG3.md` pide ponderar la auditoría por la importancia de las categorías y `Proyecto-2026B.md` por el costo de auditoría. Se implementó el costo; falta confirmarlo con la profesora.
 
-La documentación vive en `docs/`, con dos carpetas: `docs/entregables/` (lo que se entrega: `informe.docx` y `Manual técnico.docx`, siempre de la misma versión) y `docs/documentacion/` (documentos de apoyo de cada integrante, estudios y versiones anteriores; no se entregan).
+La documentación vive en `docs/`, con dos carpetas: `docs/entregables/` (lo que se entrega: `Entregable 2.5v.docx`, que es el informe, y `Manual técnico 2.5v.docx`, siempre de la misma versión; `informe.docx` y `Manual técnico.docx` son la versión anterior) y `docs/documentacion/` (documentos de apoyo de cada integrante, estudios y versiones anteriores; no se entregan).
 
 ## Qué es el proyecto
 
@@ -26,7 +26,7 @@ Dos problemas independientes, ambos NP-difíciles:
 2. **Parte 2 — Cobertura mínima de auditoría (Set Cover).** n interacciones, r categorías de riesgo; cada interacción cubre un subconjunto. Minimizar cuántas se auditan para cubrir las r categorías.
    - Aproximado: voraz (elige la que cubre más categorías aún no cubiertas), garantía H(d) = 1 + 1/2 + … + 1/d ≤ ln r + 1 (Johnson 1974; Chvátal 1979).
    - Eficiencia del voraz: T(n, r) = O(n·r·min(n, r)). Es más ajustada que O(n·r²) y ambas son correctas; usar la ajustada y mencionar la otra.
-   - Exacto (solo para verificar): fuerza bruta con n ≤ 12 y, para n mayor, el mínimo por subconjuntos de categorías con r ≤ 16 (`src/auditoria/verificacion_exacta.py`; coincide con la fuerza bruta donde las dos valen). Además de verificar en las Partes 1/2 y la Variante 1, la Variante 2 usa `optimo_de_referencia` como paso exacto para calcular a* (exponencial en r; con q > 12 requiere r ≤ 16).
+   - Exacto (solo para verificar): fuerza bruta con n ≤ 12 y, para n mayor, el mínimo por subconjuntos de categorías con r ≤ 16 (`src/auditoria/base/verificacion_exacta.py`; coincide con la fuerza bruta donde las dos valen). Además de verificar en las Partes 1/2 y la Variante 1, la Variante 2 usa `optimo_de_referencia` como paso exacto para calcular a* (exponencial en r; con q > 12 requiere r ≤ 16).
    - Reducción de NP-dureza: **desde Cobertura de Vértices** (aristas = categorías, vértices = interacciones, mismo k).
    - Verificar factibilidad (la unión cubre las r categorías) en O(n·r) **antes** de correr cualquier algoritmo.
 
@@ -41,7 +41,7 @@ La primera entrega (problema base y Variante 1) se conserva. Entregables: inform
 - **Validación experimental:** semillas fijas, al menos 5 tamaños por algoritmo, mediana de 7 corridas y gráficas sin matplotlib. Los JSON van en `resultados/mediciones/` mediante `src/registro_mediciones.py`.
 - **Repositorio y manual:** código, dependencias, README, instrucciones de ejecución, estructura, formatos de entrada/salida y limitaciones.
 - **Casos de la profesora:** por caso, resultado, tiempo y traza (DP: decisiones y etapas; voraz: elección en cada paso y cobertura; variantes: lo mismo que corresponda).
-- **Pendiente (integrante 3):** `run_all.py` con las Variantes 2 y 3, gráficas de la Variante 1, página de gráficas del visor, README y evidencias. Detalle en `docs/documentacion/Pendientes integrante 3.md`.
+- **Visor:** una página por cada parte y variante (`/ponderada` es la 1 y `/cruces` la 4) y las pruebas aleatorias con resultados de las cuatro variantes. Si cambia `src/` o `run_all.py`, regenerar `resultados/`.
 - **Reparto:** la integrante 1 sigue en el grupo, pero ahora se encarga de unos talleres; el integrante 2 asumió lo que faltaba de su parte (2026-12-05).
 
 **Formato de los casos:** llegó un ejemplo (`entrada_G3_mochila_20_nodos.json`) y se lee tal cual para las dos partes y la variante. Si los casos finales cambian, se adapta solo la lectura. `flujo` (aristas del DAG, V3) y `presupuesto_conjunto_aceleracion_y_auditoria` (V2) se leen; la `importancia` de las categorías se lee y se guarda, sin usar. Un caso que trae el presupuesto conjunto y no `presupuesto_aceleracion_B` es solo de la Variante 2 (más la Parte 2 y la Variante 1): la Parte 1 y la Variante 3 figuran como «no aplica».
@@ -54,16 +54,19 @@ La primera entrega (problema base y Variante 1) se conserva. Entregables: inform
 CLAUDE.md
 README.md
 requirements.txt
-run_all.py            # corre los casos y genera evidencias (Parte 1, Parte 2 y Variante 1; faltan las Variantes 2 y 3)
+run_all.py            # corre los casos y genera evidencias (Parte 1, Parte 2 y Variantes 1 a 4)
 context/              # enunciado, guías de entrega y reparto de tareas
-src/aceleracion/      # Parte 1 (DP, resolver, fuerza bruta, lectura y traza) y Variante 2 (variante2.py, lectura_variante2.py, traza_variante2.py); experimento_graficas.py (Parte 1 y V2)
-src/aceleracion/enfoques/ # enfoques aparte de la DP base (Parte 1): DP por valor y elección automática; no reemplazan a src/aceleracion/aceleracion.py
-src/auditoria/        # Parte 2 completa: voraz, fuerza bruta, lectura de casos, resolución, traza y variante ponderada; verificacion_exacta.py (mínimo real por subconjuntos de categorías), experimento_ponderada.py (verificación experimental de la variante) y experimento_graficas.py (Parte 2)
-src/auditoria/enfoques/  # enfoques aparte del voraz base (Parte 2) y su experimento; no reemplazan a src/auditoria/auditoria.py
+src/aceleracion/      # lo que decide qué etapas acelerar, una carpeta por problema
+  base/               #   Parte 1: DP, resolver, fuerza bruta, lectura, traza, experimento_graficas.py (Parte 1 y V2) y enfoques/ (DP por valor y elección automática; no reemplazan a aceleracion.py)
+  variante2_presupuesto/ # Variante 2: variante2.py, lectura_variante2.py y traza_variante2.py
+  variante3_paralelo/ #   Variante 3 (DAG): lectura, ruta más larga, exacto, heurística, traza, contraejemplos, generador_dag.py y experimento_graficas.py
+  variante4_cruces/   #   Variante 4 (ramas que se cruzan): variante4.py (mochila sobre una sola ruta, medida en el flujo) y traza.py; reutiliza la lectura, el exacto y la heurística de la Variante 3
+src/auditoria/        # lo que decide qué interacciones auditar
+  base/               #   Parte 2: voraz, fuerza bruta, lectura, resolver, traza, verificacion_exacta.py (mínimo real por subconjuntos de categorías), experimento_graficas.py y enfoques/ (aparte del voraz base; no reemplazan a auditoria.py)
+  variante1_ponderada/ #  Variante 1: ponderada.py, opciones, lectura, resolver, traza y experimento_ponderada.py
 src/generacion_casos/ # generador de casos aleatorios (formato JSON de la profesora), vaciado seguro de las carpetas temporales y prueba vía run_all.py
-src/cadena_paralela/  # Variante 3 (DAG): lectura, ruta más larga, exacto, heurística, traza, contraejemplos, generador_dag.py y experimento_graficas.py
 src/registro_mediciones.py # guarda los JSON de mediciones con la versión del código y arma indice.json
-frontend/             # visor local de apoyo (inicio, Parte 1, Parte 2, Variante 3 y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/, src/cadena_paralela/ y src/generacion_casos/
+frontend/             # visor local de apoyo (inicio, resultados, dos partes, cuatro variantes, gráficas y pruebas aleatorias); solo importa de src/aceleracion/, src/auditoria/ y src/generacion_casos/
 casos/                # casos de la profesora (SOLO LECTURA)
 data/                 # datos de prueba de la segunda entrega (SOLO LECTURA)
 resultados/           # salida, tiempo y traza por caso (se regenera completo)
@@ -85,7 +88,7 @@ tests/                # pruebas (DP vs fuerza bruta, voraz vs óptimo y cota H(d
 - Medir tiempos con `time.perf_counter()`. Cada caso se identifica por nombre en la salida.
 - Fuerza bruta solo para verificar, con n ≤ ~12. Con n mayor y r ≤ 16, el mínimo real se obtiene por subconjuntos de categorías (`verificacion_exacta.py`), también solo para verificar: no es un algoritmo de la entrega ni un enfoque del voraz.
 - Separar siempre algoritmo, lectura de entrada y escritura de traza, para poder reutilizarlos en las variantes.
-- **Costo de los algoritmos** (archivos de algoritmo, como `src/aceleracion/aceleracion.py`, `src/auditoria/auditoria.py`, `variante2.py` y los de `src/cadena_paralela/`): sin comentarios de costo línea por línea. Al final de cada uno de esos archivos va un bloque corto con el costo de cada función (T(n, B) o T(n, r)) y **por qué** sale ese costo. Los demás archivos (lectura, traza, verificación) no llevan análisis de costo; `resolver.py` solo una nota breve. Son comentarios: no cambian la lógica.
+- **Costo de los algoritmos** (archivos de algoritmo, como `src/aceleracion/base/aceleracion.py`, `src/auditoria/base/auditoria.py`, `variante2.py` y los de `src/aceleracion/variante3_paralelo/`): sin comentarios de costo línea por línea. Al final de cada uno de esos archivos va un bloque corto con el costo de cada función (T(n, B) o T(n, r)) y **por qué** sale ese costo. Los demás archivos (lectura, traza, verificación) no llevan análisis de costo; `resolver.py` solo una nota breve. Son comentarios: no cambian la lógica.
 - Notación única en todo el proyecto: n, B, r, t_i, c_i, d_i, S_j, a_j (costo de auditar j), A (etapas aceleradas), J (interacciones auditadas), m (aristas del DAG), q (opciones de auditoría contando las parciales).
 
 ## Comandos
@@ -94,16 +97,20 @@ tests/                # pruebas (DP vs fuerza bruta, voraz vs óptimo y cota H(d
 python3 run_all.py --casos casos/ --salida resultados/    # todas las evidencias
 python3 -m pytest tests/                                   # pruebas
 python3 probar_aleatorios.py                               # genera casos aleatorios y los prueba (carpetas temporales)
-python3 src/aceleracion/experimento_graficas.py            # mediciones y gráficas de la Parte 1 y la Variante 2
-python3 src/auditoria/experimento_graficas.py              # gráficas de la Parte 2
-python3 src/cadena_paralela/experimento_graficas.py        # mediciones y gráficas de la Variante 3
+python3 src/aceleracion/base/experimento_graficas.py            # mediciones y gráficas de la Parte 1 y la Variante 2
+python3 src/auditoria/base/experimento_graficas.py              # gráficas de la Parte 2
+python3 src/aceleracion/variante3_paralelo/experimento_graficas.py        # mediciones y gráficas de la Variante 3
+python3 src/auditoria/variante1_ponderada/experimento_ponderada.py         # verificación, mediciones y gráficas de la Variante 1
+python3 src/aceleracion/variante4_cruces/experimento_graficas.py           # mediciones y gráficas de la Variante 4
+python3 run_all.py --casos casos/ --salida resultados/ --mediciones        # evidencias y todas las mediciones
 ```
 
 Si un comando no existe todavía, créalo siguiendo esta convención en vez de inventar otra. **Excepción: `run_all.py`.** Lo creó el integrante 3; los demás integrantes no deben crear su propia versión. Debe cumplir esto:
-- Usa solo las funciones públicas de cada parte: `src/aceleracion/` (`leer_instancia`, `resolver_caso`, `formatear_caso` y, para los enfoques, `enfoques/resolver_enfoques`: `resolver_enfoques_p1`, `formatear_solucion_p1`, `formatear_enfoques_p1`, `tabla_enfoques_p1`) y `src/auditoria/` (`leer_instancia`, `resolver_caso`, `formatear_resultado`; los enfoques del voraz con `enfoques/comparacion/resolver_enfoques`; la variante con `leer_opciones`, `resolver_caso_ponderado`, `depurar` y `formatear_opciones`). No reimplementa algoritmos ni lectura.
-- Recibe `--casos` (directorio de entrada, solo lectura) y `--salida` (directorio donde regenera **todo** `resultados/`). Opcionales: `--lista` (solo los casos nombrados en un archivo), `--partes parte1 parte2 variante` (qué revisar; por defecto las tres) y `--sin-enfoques` (solo las soluciones base).
+- Usa solo las funciones públicas de cada parte: `src/aceleracion/base/` (`leer_instancia`, `resolver_caso`, `formatear_caso` y, para los enfoques, `enfoques/resolver_enfoques`: `resolver_enfoques_p1`, `formatear_solucion_p1`, `formatear_enfoques_p1`, `tabla_enfoques_p1`) y `src/auditoria/base/` (`leer_instancia`, `resolver_caso`, `formatear_resultado`; los enfoques del voraz con `enfoques/comparacion/resolver_enfoques`; la variante con `leer_opciones`, `resolver_caso_ponderado`, `depurar` y `formatear_opciones`). No reimplementa algoritmos ni lectura.
+- Recibe `--casos` (una o varias carpetas de entrada, solo lectura; nombres de caso sin repetir) y `--salida` (directorio donde regenera **todo** `resultados/`). Desde una terminal abre al terminar la página `/resultados` del visor (`--sin-visor`, `--puerto`); llamado por otro programa o prueba, no. Opcionales: `--lista` (solo los casos nombrados en un archivo), `--partes parte1 parte2 variante variante2 variante3 variante4` (qué revisar; por defecto todo; `variante` es la 1) y `--sin-enfoques` (solo las soluciones base).
 - Por caso escribe resultado, tiempo y traza, identificados por nombre de caso. Parte 1 y Parte 2 (y la variante ponderada) deben quedar en la misma versión.
 - **Mide todos los enfoques, no solo la base.** Parte 1: la DP por presupuesto (base) y la DP por valor, cada una si cabe en memoria; si la base no cabe, el caso se resuelve solo por valor y la evidencia lo dice; si ninguna cabe, el mensaje es que la tabla es demasiado grande. Parte 2: las ocho combinaciones del voraz (base, esenciales, rareza, parejas y sus combinaciones; «todo junto» es la última). Los resultados quedan en `resumen.csv`, en los archivos `*_enfoques.txt` y en las tablas de `comparacion.md`, y se ven también en el visor (`/aleatorios`).
+- **Variantes 2, 3 y 4:** la 2 corre si el caso trae el presupuesto conjunto (solo completas y, si hay parciales, con parciales); la 3, si trae `flujo`; la 4 reemplaza a la 3 cuando `parametros.variante` es `paralelo_con_cruces` (o si se pide `--partes variante4` sin `variante3`). Si el `flujo` no es una cadena, la fila de la Parte 1 lo advierte.
 - **Casos de una sola parte:** si un caso no trae los datos de una parte (solo PD o solo voraz), esa parte figura como «no aplica» y no cuenta como error; un archivo mal formado o sin datos de ninguna parte sí da `ERROR`. Además de `resumen.csv` y `comparacion.md` (que empieza por el resumen) escribe `resumen_enfoques.json`, que usa el visor.
 - `run_all.py` ya está en el repositorio. La lectura de la variante ponderada soporta el formato de la profesora (`variaciones_auditoria` con `completa` y `parcial`) y, como respaldo, `costo_auditoria` por etapa o `# costos:` en `.txt`.
 

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 900 560">
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="450" y="30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1f2937">Variante 4: exacto frente a 2^n · (n + m)</text>
+<text x="450" y="52" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#555555">Mediana de 7 corridas; dos ramas que se cruzan; ejes logarítmicos</text>
+<rect x="95" y="82" width="775" height="396" fill="#fbfbfb" stroke="#cccccc"/>
+<line x1="179.02" y1="478.00" x2="179.02" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="179.02" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^4</text>
+<line x1="381.15" y1="478.00" x2="381.15" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="381.15" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^5</text>
+<line x1="583.27" y1="478.00" x2="583.27" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="583.27" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^6</text>
+<line x1="785.40" y1="478.00" x2="785.40" y2="82.00" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="785.40" y="496.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^7</text>
+<line x1="95.00" y1="443.75" x2="870.00" y2="443.75" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="447.75" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">1</text>
+<line x1="95.00" y1="340.89" x2="870.00" y2="340.89" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="344.89" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10</text>
+<line x1="95.00" y1="238.02" x2="870.00" y2="238.02" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="242.02" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">100</text>
+<line x1="95.00" y1="135.16" x2="870.00" y2="135.16" stroke="#e5e7eb" stroke-width="1.00"/>
+<text x="85.00" y="139.16" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">10^3</text>
+<line x1="95.00" y1="478.00" x2="870.00" y2="478.00" stroke="#888888" stroke-width="1.20"/>
+<line x1="95.00" y1="478.00" x2="95.00" y2="82.00" stroke="#888888" stroke-width="1.20"/>
+<text x="482.50" y="548.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333">Trabajo teórico 2^n · (n + m)</text>
+<text x="24.00" y="280.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13.0" fill="#333333" transform="rotate(-90 24.00 280.00)">Tiempo (ms)</text>
+<line x1="120.25" y1="451.29" x2="264.98" y2="382.94" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="264.98" y1="382.94" x2="404.90" y2="310.65" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="404.90" y1="310.65" x2="541.68" y2="242.70" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="541.68" y1="242.70" x2="676.24" y2="175.28" stroke="#2F6DB2" stroke-width="2.00"/>
+<line x1="676.24" y1="175.28" x2="809.15" y2="108.26" stroke="#2F6DB2" stroke-width="2.00"/>
+<circle cx="120.25" cy="451.29" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="120.25" y="441.29" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 8</text>
+<circle cx="264.98" cy="382.94" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="264.98" y="372.94" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 10</text>
+<circle cx="404.90" cy="310.65" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="404.90" y="300.65" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 12</text>
+<circle cx="541.68" cy="242.70" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="541.68" y="232.70" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 14</text>
+<circle cx="676.24" cy="175.28" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="676.24" y="165.28" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 16</text>
+<circle cx="809.15" cy="108.26" r="4.2" fill="#2F6DB2" stroke="#ffffff" stroke-width="1.2"/>
+<text x="809.15" y="98.26" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="10.0" fill="#555555">n = 18</text>
+<line x1="130.59" y1="447.87" x2="834.41" y2="96.21" stroke="#777777" stroke-width="1.80" stroke-dasharray="6 4"/>
+<text x="862.00" y="466.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="11.0" fill="#555555">Ajuste: pendiente 0,98</text>
+</svg>

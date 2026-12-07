@@ -1,0 +1,48 @@
+{
+  "algoritmo": "voraz_vs_optimo",
+  "semilla": 2026,
+  "instancias_por_familia": 3000,
+  "resumen": {
+    "ralo": {
+      "instancias": 3000,
+      "optimas": 2864,
+      "no_optimas": 136,
+      "razon_media": 1.011431746031746,
+      "razon_maxima": 1.6,
+      "superan_H_d": 0,
+      "d_maximo": 10,
+      "H_d_maxima": 2.9289682539682538
+    },
+    "medio": {
+      "instancias": 3000,
+      "optimas": 2777,
+      "no_optimas": 223,
+      "razon_media": 1.0259222222222224,
+      "razon_maxima": 2.0,
+      "superan_H_d": 0,
+      "d_maximo": 12,
+      "H_d_maxima": 3.103210678210678
+    },
+    "denso": {
+      "instancias": 3000,
+      "optimas": 2846,
+      "no_optimas": 154,
+      "razon_media": 1.0244722222222222,
+      "razon_maxima": 1.5,
+      "superan_H_d": 0,
+      "d_maximo": 13,
+      "H_d_maxima": 3.180133755133755
+    },
+    "total": {
+      "instancias": 9000,
+      "optimas": 8487,
+      "no_optimas": 513,
+      "razon_media": 1.02060873015873,
+      "razon_maxima": 2.0,
+      "superan_H_d": 0,
+      "d_maximo": 13,
+      "H_d_maxima": 3.180133755133755
+    }
+  },
+  "version": "f337dc7"
+}

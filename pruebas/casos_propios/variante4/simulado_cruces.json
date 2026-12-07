@@ -1,0 +1,81 @@
+{
+  "caso": "simulado_cruces",
+  "descripcion": "Caso SIMULADO: usa el grafo con cruces de la guía de la segunda entrega, con valores propios. No es el caso de control de la profesora.",
+  "parametros": {
+    "variante": "paralelo_con_cruces",
+    "numero_etapas": 6,
+    "presupuesto_aceleracion_B": 7
+  },
+  "flujo": [
+    {
+      "origen": "A",
+      "destino": "B"
+    },
+    {
+      "origen": "A",
+      "destino": "C"
+    },
+    {
+      "origen": "B",
+      "destino": "D"
+    },
+    {
+      "origen": "C",
+      "destino": "E"
+    },
+    {
+      "origen": "B",
+      "destino": "E"
+    },
+    {
+      "origen": "C",
+      "destino": "D"
+    },
+    {
+      "origen": "E",
+      "destino": "F"
+    },
+    {
+      "origen": "D",
+      "destino": "F"
+    }
+  ],
+  "etapas": [
+    {
+      "id": "A",
+      "duracion_normal": 7,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 6
+    },
+    {
+      "id": "B",
+      "duracion_normal": 11,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 10
+    },
+    {
+      "id": "C",
+      "duracion_normal": 11,
+      "costo_aceleracion": 3,
+      "reduccion_tiempo_si_acelera": 8
+    },
+    {
+      "id": "D",
+      "duracion_normal": 10,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 9
+    },
+    {
+      "id": "E",
+      "duracion_normal": 9,
+      "costo_aceleracion": 1,
+      "reduccion_tiempo_si_acelera": 8
+    },
+    {
+      "id": "F",
+      "duracion_normal": 9,
+      "costo_aceleracion": 2,
+      "reduccion_tiempo_si_acelera": 6
+    }
+  ]
+}

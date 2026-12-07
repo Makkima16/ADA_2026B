@@ -94,7 +94,7 @@ def test_probar_de_punta_a_punta_y_sin_acumular(tmp_path):
         proceso = probar.probar(casos, salida)
         assert proceso.returncode == 0, proceso.stderr
         filas = probar.leer_resumen(salida)
-        assert len(filas) == 4 * 14                             # por caso: parte1 (+2 tablas), parte2 (+8 enfoques), variante1 y variante1_parcial
+        assert len(filas) == 4 * 16                             # por caso: parte1 (+2 tablas), parte2 (+8 enfoques), variante1, variante1_parcial, variante2 y variante3
         partes = {f["parte"] for f in filas}
         assert {"parte1", "parte1_presupuesto", "parte1_valor", "parte2", "parte2_voraz", "parte2_todo", "variante1", "variante1_parcial"} <= partes
     assert "Parte 1" in probar.leer_comparacion(salida)
@@ -126,3 +126,32 @@ def test_subir_archivos_malos_no_borran_lo_que_habia(tmp_path):
         with pytest.raises(carpetas.ErrorDeArchivos):
             carpetas.escribir_archivos(malos, temporal)
     assert len(carpetas.listar_casos(temporal)) == 3
+
+
+def test_las_variantes_no_cambian_los_datos_de_las_dos_partes():
+    sin = generador.generar_lote(10, semilla=4)
+    con = generador.generar_lote(10, semilla=4, flujo="mezclados")
+    for a, b in zip(sin, con):
+        assert a["etapas"] == b["etapas"] and a["categorias_riesgo"] == b["categorias_riesgo"]
+        assert a["parametros"]["presupuesto_aceleracion_B"] == b["parametros"]["presupuesto_aceleracion_B"]
+        assert "flujo" not in a and b["flujo"]
+        assert b["parametros"]["presupuesto_conjunto_aceleracion_y_auditoria"] >= b["parametros"]["presupuesto_aceleracion_B"]
+    assert [c["parametros"]["variante"] for c in con[:2]] == ["paralelo_sin_cruces", "paralelo_con_cruces"]
+
+
+@pytest.mark.parametrize("flujo, rutas", [("sin_cruces", 2), ("con_cruces", 8)])
+def test_forma_del_flujo_generado(flujo, rutas):
+    caso = generador.generar_lote(1, semilla=1, n_min=8, n_max=8, flujo=flujo)[0]
+    siguientes = {}
+    for arista in caso["flujo"]:
+        siguientes.setdefault(arista["origen"], []).append(arista["destino"])
+
+    def contar(v):
+        return sum(contar(w) for w in siguientes[v]) if v in siguientes else 1
+
+    assert contar("E01") == rutas
+
+
+def test_flujo_desconocido():
+    with pytest.raises(generador.ErrorDeParametros):
+        generador.generar_lote(2, flujo="en_circulo")

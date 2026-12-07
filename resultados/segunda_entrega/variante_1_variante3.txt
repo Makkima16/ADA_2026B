@@ -1,0 +1,27 @@
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: variante_1.json
+==============================================================================
+Caso: variante_1
+Variante 3: etapas en paralelo (n = 10, m = 9, B = 0)
+Duración sin acelerar: 90
+Ruta crítica sin acelerar: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10
+
+Exacto (enumeración de subconjuntos)
+  Etapas aceleradas: (ninguna)
+  Costo: 0 de 0
+  Duración final: 90 (ahorro 0)
+  Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10
+  Comprobación de la solución: correcta
+  Tiempo: 0.000795 s
+
+Heurística (mejor d/c en la ruta crítica; sin garantía)
+  Etapas aceleradas: (ninguna)
+  Costo: 0 de 0
+  Duración final: 90 (ahorro 0)
+  Ruta crítica final: E01 -> E02 -> E03 -> E04 -> E05 -> E06 -> E07 -> E08 -> E09 -> E10
+  Comprobación de la solución: correcta
+  Tiempo: 0.000027 s
+
+Brecha de la heurística (duración menos la óptima): 0
+
+Traza de la heurística
+  Fin: ninguna etapa de la ruta crítica actual reduce algo y cabe en el presupuesto restante (0).

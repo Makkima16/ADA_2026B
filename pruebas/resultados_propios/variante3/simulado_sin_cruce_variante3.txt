@@ -1,0 +1,31 @@
+Versión del código: f337dc7 | Generado: 2026-12-06 22:02:30 | Archivo: simulado_sin_cruce.json
+==============================================================================
+Caso: simulado_sin_cruce
+Variante 3: etapas en paralelo (n = 4, m = 4, B = 4)
+Duración sin acelerar: 45
+Ruta crítica sin acelerar: A -> B -> C -> D
+
+Exacto (enumeración de subconjuntos)
+  Etapas aceleradas: C
+  Costo: 4 de 4
+  Duración final: 37 (ahorro 8)
+  Ruta crítica final: A -> B -> C -> D
+  Comprobación de la solución: correcta
+  Tiempo: 0.000027 s
+
+Heurística (mejor d/c en la ruta crítica; sin garantía)
+  Etapas aceleradas: B
+  Costo: 1 de 4
+  Duración final: 42 (ahorro 3)
+  Ruta crítica final: A -> B -> C -> D
+  Comprobación de la solución: correcta
+  Tiempo: 0.000031 s
+
+Brecha de la heurística (duración menos la óptima): 5
+
+Traza de la heurística
+  Paso 1
+    Ruta crítica (duración 45): A -> B -> C -> D
+    Candidatas: B (d=3, c=1), C (d=8, c=4)
+    Se acelera B: duración 42, presupuesto restante 3
+  Fin: ninguna etapa de la ruta crítica actual reduce algo y cabe en el presupuesto restante (3).

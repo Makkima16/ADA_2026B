@@ -4,14 +4,14 @@ import random
 
 import pytest
 
-from aceleracion.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver
-from aceleracion.enfoques.dp_por_valor.dp_por_valor import (
+from aceleracion.base.aceleracion import MAX_CELDAS_TABLA, ErrorDeEntrada, resolver
+from aceleracion.base.enfoques.dp_por_valor.dp_por_valor import (
     llenar_tabla_valor, mejor_ahorro, reconstruir_valor, resolver_valor)
-from aceleracion.enfoques.dp_por_valor.resolver import resolver_caso_valor
-from aceleracion.enfoques.dp_por_valor.traza import formatear_caso_valor
-from aceleracion.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, resolver_auto, tamanos_de_tablas
-from aceleracion.resolver import InstanciaAceleracion, resolver_caso
-from aceleracion.verificacion import fuerza_bruta, generar_instancia
+from aceleracion.base.enfoques.dp_por_valor.resolver import resolver_caso_valor
+from aceleracion.base.enfoques.dp_por_valor.traza import formatear_caso_valor
+from aceleracion.base.enfoques.seleccion import PRESUPUESTO, VALOR, elegir_enfoque, resolver_auto, tamanos_de_tablas
+from aceleracion.base.resolver import InstanciaAceleracion, resolver_caso
+from aceleracion.base.verificacion import fuerza_bruta, generar_instancia
 
 
 def _inst(t, c, d, B, nombre="x"):

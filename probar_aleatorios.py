@@ -8,7 +8,8 @@ vacían y se reescriben en cada corrida y están en .gitignore). Las evidencias 
     python3 probar_aleatorios.py                              # 20 casos aleatorios y los prueba
     python3 probar_aleatorios.py --cantidad 50 --semilla 7
     python3 probar_aleatorios.py --n-min 5 --n-max 12 --r-min 6 --r-max 10 --densidades ralo denso
-    python3 probar_aleatorios.py --fijo                       # el juego fijo de 22 casos (n 10..20)
+    python3 probar_aleatorios.py --flujo con_cruces           # etapas con ramas que se cruzan (Variante 4)
+    python3 probar_aleatorios.py --fijo                       # el juego fijo de 22 casos (n 10..20), solo Partes 1 y 2 y Variante 1
     python3 probar_aleatorios.py --fijo --malla               # 110 casos: todo n de 10..20 con todo r de 6..15
     python3 probar_aleatorios.py --solo-generar               # solo escribe los casos, no los prueba
 
@@ -35,6 +36,8 @@ def main(argv=None):
     ap.add_argument("--r-max", type=int, default=15)
     ap.add_argument("--densidades", nargs="+", default=list(generador.DENSIDADES), choices=list(generador.DENSIDADES),
                     help="densidades a sortear (por defecto todas)")
+    ap.add_argument("--flujo", default="mezclados", choices=list(generador.FLUJOS),
+                    help="cómo se conectan las etapas, para las Variantes 3 y 4 (por defecto mezclados)")
     ap.add_argument("--fijo", action="store_true", help="usar el juego fijo de 22 casos en vez de sortear")
     ap.add_argument("--malla", action="store_true", help="con --fijo: las 110 combinaciones n x r")
     ap.add_argument("--solo-generar", action="store_true", help="no probar, solo escribir los casos")
@@ -45,7 +48,7 @@ def main(argv=None):
             lote = generador.generar_juego_fijo(args.semilla, args.malla)
         else:
             lote = generador.generar_lote(args.cantidad, args.semilla, args.n_min, args.n_max,
-                                          args.r_min, args.r_max, args.densidades)
+                                          args.r_min, args.r_max, args.densidades, args.flujo)
     except generador.ErrorDeParametros as e:
         sys.exit("Parámetros inválidos: %s" % e)
     carpetas.escribir_casos(lote)
