@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence
 
 from auditoria.base.auditoria import cobertura_final, cota_aproximacion, cubre_todo, verificar_factibilidad
-from .ponderada import PasoPonderado, validar_costos, voraz_ponderado
+from .ponderada import NOTAS_REGLA, PasoPonderado, regla_activa, validar_costos, voraz_ponderado
 from auditoria.base.resolver import Instancia
 from auditoria.base.verificacion_exacta import optimo_de_referencia
 
@@ -37,6 +37,8 @@ class ResultadoPonderado:
     optimo_J: Optional[List[int]]
     instancia: Optional[Instancia] = None  # para que la traza muestre los nombres
     optimo_metodo: str = ""                # cómo se obtuvo el óptimo: fuerza bruta (<= 12 opciones) o subconjuntos de categorías (r <= 16)
+    regla: int = 0                         # regla de la sustentación (0 = voraz normal)
+    notas_regla: tuple = ()                # lo que hizo la regla, para la traza
 
 
 def resolver_caso_ponderado(inst: Instancia, costos: Sequence[float],
@@ -57,6 +59,7 @@ def resolver_caso_ponderado(inst: Instancia, costos: Sequence[float],
     t0 = time.perf_counter()                                         # C (1)
     J, costo, pasos = voraz_ponderado(inst.r, inst.S, a)             # O(n·r·min(n, r)): el algoritmo, dentro de la medición
     tiempo = time.perf_counter() - t0                                # C (1)
+    regla, notas = regla_activa(), tuple(NOTAS_REGLA)                # se copian antes de que otra corrida las borre
 
     opt_costo, opt_J, metodo = None, None, ""                        # C (3)
     if comparar_con_optimo:                                          # C (1)
@@ -65,4 +68,5 @@ def resolver_caso_ponderado(inst: Instancia, costos: Sequence[float],
             opt_costo, opt_J, metodo = ref
     return ResultadoPonderado(inst.nombre, n, inst.r, True, frozenset(), a, J, costo, pasos,
                               cobertura_final(inst.S, J), cubre_todo(inst.r, inst.S, J),
-                              tiempo, cota, opt_costo, opt_J, inst, metodo)  # O(n·r)
+                              tiempo, cota, opt_costo, opt_J, inst, metodo,
+                              regla, notas)                          # O(n·r)

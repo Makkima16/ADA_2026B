@@ -39,7 +39,10 @@ def formatear_resultado_ponderado(res: ResultadoPonderado) -> str:
     def rotulo(j: int) -> str:
         return str(j) + (" (%s)" % etq_j(j) if con_ids else "")     # C (3)
 
-    lineas = ["Caso: %s" % res.nombre, "Voraz ponderado — traza de elecciones"]   # C (2)
+    lineas = ["Caso: %s" % res.nombre]                               # C (1)
+    if res.regla:                                                    # solo si se usó una regla
+        lineas.append("Regla de la sustentación individual: %d" % res.regla)
+    lineas.append("Voraz ponderado — traza de elecciones")           # C (1)
     for i, p in enumerate(res.pasos, start=1):                       # |J| <= min(n, r) vueltas
         lineas.append(
             "  Paso %d: interacción %s | costo %s | categorías nuevas %s (%d) | costo por categoría %.4f"
@@ -47,6 +50,9 @@ def formatear_resultado_ponderado(res: ResultadoPonderado) -> str:
             % (i, rotulo(p.j), _num(p.costo), _lista(p.nuevas, inst), len(p.nuevas),
                p.costo_por_categoria, _num(p.acumulado), _lista(p.faltan, inst))
         )                                                            # |J| veces · O(r)
+    if res.notas_regla:                                              # qué hizo la regla
+        lineas.append("Qué hizo la regla %d:" % res.regla)
+        lineas.extend("  " + nota for nota in res.notas_regla)
     lineas.append("Cobertura final (categoría -> interacción):")     # C (1)
     for c in sorted(res.cobertura):                                  # O(r log r)
         if inst and inst.ids_categoria:                              # C (1)
